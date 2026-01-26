@@ -22,35 +22,38 @@ export function ConditionalAccordion({
   const bodyClass = getTextSizeClass("body", largeTextMode);
 
   return (
-    <section className="mb-10">
+    <section className="mb-6">
       <h2
         className={cn(
-          "font-semibold text-foreground mb-4 flex items-center gap-2",
-          headingClass
+          "font-medium text-muted-foreground mb-3 flex items-center gap-2",
+          headingClass,
         )}
       >
-        <Lightbulb className="h-5 w-5 text-primary shrink-0" aria-hidden="true" />
+        <Lightbulb
+          className="h-5 w-5 text-primary/70 shrink-0"
+          aria-hidden="true"
+        />
         If this happens…
       </h2>
 
-      <Accordion type="single" collapsible className="space-y-2">
+      <Accordion type="single" collapsible className="space-y-1.5">
         {conditionals.map((conditional, idx) => (
           <AccordionItem
             key={idx}
             value={`item-${idx}`}
             className={cn(
-              "border border-border/50 rounded-lg overflow-hidden bg-card",
-              "last:border-b"
+              "border border-border/30 rounded-md overflow-hidden bg-card",
+              "last:border-b",
             )}
           >
             <AccordionTrigger
               className={cn(
-                "px-4 py-2.5",
-                "font-semibold text-foreground",
+                "px-3 py-2",
+                "font-normal text-foreground",
                 "transition-colors motion-reduce:transition-none",
-                "hover:bg-muted/40",
-                "data-[state=open]:bg-muted/30",
-                bodyClass
+                "hover:bg-muted/30 hover:no-underline",
+                "data-[state=open]:bg-primary/5 data-[state=open]:font-medium data-[state=open]:text-primary",
+                bodyClass,
               )}
             >
               {conditional.heading}
@@ -58,8 +61,8 @@ export function ConditionalAccordion({
 
             <AccordionContent
               className={cn(
-                "px-4 py-4",
-                "border-t border-border/50 bg-muted/10"
+                "px-3 pt-3 pb-4",
+                "border-t border-border/30 bg-muted/5",
               )}
             >
               <ul className="space-y-2">
@@ -68,7 +71,7 @@ export function ConditionalAccordion({
                     key={stepIdx}
                     className={cn(
                       "flex gap-3 text-foreground leading-relaxed",
-                      bodyClass
+                      bodyClass,
                     )}
                   >
                     <span className="text-primary font-bold shrink-0">

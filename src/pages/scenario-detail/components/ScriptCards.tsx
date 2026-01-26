@@ -1,5 +1,4 @@
 import { Shield, Copy, CheckCircle2 } from "lucide-react";
-import { Card } from "@/components/ui/card";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
@@ -10,72 +9,77 @@ interface ScriptCardsProps {
   onCopy: (script: string) => void;
 }
 
-export function ScriptCards({ scripts, copiedScript, onCopy }: ScriptCardsProps) {
+export function ScriptCards({
+  scripts,
+  copiedScript,
+  onCopy,
+}: ScriptCardsProps) {
   const { largeTextMode } = useAccessibility();
   const headingClass = getTextSizeClass("heading", largeTextMode);
   const bodyClass = getTextSizeClass("body", largeTextMode);
 
   return (
-    <section className="mb-10">
-      <h2
-        className={cn(
-          "font-semibold text-foreground mb-4 flex items-center gap-2",
-          headingClass
-        )}
-      >
-        <Shield className="h-5 w-5 text-primary shrink-0" aria-hidden="true" />
-        Exact words to say
-      </h2>
+    <section className="mb-8">
+      <div className="mb-2">
+        <h2
+          className={cn(
+            "font-medium text-foreground flex items-center gap-2",
+            headingClass,
+          )}
+        >
+          <Shield className="h-5 w-5 text-primary shrink-0" aria-hidden="true" />
+          Exact words to say
+        </h2>
+        <p className="text-xs text-muted-foreground ml-7 mt-0.5">
+          Tap to copy
+        </p>
+      </div>
 
-      <div className="space-y-3">
+      <div className="space-y-1.5">
         {scripts.map((script, idx) => {
           const isCopied = copiedScript === script;
 
           return (
-            <Card
+            <button
               key={idx}
+              type="button"
+              onClick={() => onCopy(script)}
+              aria-label={`Copy: ${script}`}
               className={cn(
-                "p-4 overflow-hidden",
-                "border border-border/50 bg-muted/10",
+                "w-full text-left",
+                "p-3 overflow-hidden rounded-md",
+                "border-0 shadow-md",
                 "transition-colors motion-reduce:transition-none",
-                "hover:bg-muted/20"
+                "hover:bg-muted/30 active:bg-muted/50",
+                "focus-visible:outline-none focus-visible:ring-2",
+                "focus-visible:ring-primary focus-visible:ring-offset-2",
+                "bg-card"
               )}
             >
               <div className="flex items-center gap-3">
                 <p
                   className={cn(
                     "flex-1 min-w-0 text-foreground font-medium leading-relaxed italic",
-                    bodyClass
+                    bodyClass,
                   )}
                 >
                   "{script}"
                 </p>
-                <button
-                  type="button"
-                  onClick={() => onCopy(script)}
-                  aria-label={`Copy: ${script}`}
+                <span
                   className={cn(
                     "p-2 rounded-md shrink-0",
                     "transition-colors motion-reduce:transition-none",
-                    "hover:bg-muted active:bg-muted/70",
-                    "focus-visible:outline-none focus-visible:ring-2",
-                    "focus-visible:ring-primary focus-visible:ring-offset-2"
                   )}
+                  aria-hidden="true"
                 >
                   {isCopied ? (
-                    <CheckCircle2
-                      className="h-5 w-5 text-primary"
-                      aria-hidden="true"
-                    />
+                    <CheckCircle2 className="h-5 w-5 text-primary" />
                   ) : (
-                    <Copy
-                      className="h-5 w-5 text-muted-foreground"
-                      aria-hidden="true"
-                    />
+                    <Copy className="h-5 w-5 text-muted-foreground" />
                   )}
-                </button>
+                </span>
               </div>
-            </Card>
+            </button>
           );
         })}
       </div>

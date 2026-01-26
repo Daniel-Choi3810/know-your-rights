@@ -20,7 +20,8 @@ export function ScenarioDetailPage() {
   const { go } = useNavigate();
 
   const scenarioId = params.id ?? DEFAULT_SCENARIO_ID;
-  const scenario = SCENARIO_DATA[scenarioId] ?? SCENARIO_DATA[DEFAULT_SCENARIO_ID];
+  const scenario =
+    SCENARIO_DATA[scenarioId] ?? SCENARIO_DATA[DEFAULT_SCENARIO_ID];
 
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
   const [copiedScript, setCopiedScript] = useState<string | null>(null);
@@ -59,6 +60,11 @@ export function ScenarioDetailPage() {
   const handleEmergencyChecklist = () => {
     go(ROUTES.quickRights);
   };
+  useEffect(() => {
+    if (!copiedScript) return;
+    const timer = setTimeout(() => setCopiedScript(null), 2000);
+    return () => clearTimeout(timer);
+  }, [copiedScript]);
 
   return (
     <PageLayout>

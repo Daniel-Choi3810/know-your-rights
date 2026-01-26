@@ -35,43 +35,60 @@ export function Checklist({
         What to do right now
       </h2>
 
-      <div className="space-y-3">
+      <div className="space-y-2">
         {items.map((item, idx) => {
           const key = `${scenarioId}-${idx}`;
           const isChecked = !!checkedItems[key];
 
           return (
-            <button
-              key={key}
-              type="button"
-              onClick={() => onToggle(key)}
-              aria-pressed={isChecked}
-              aria-label={`Checklist item ${idx + 1}: ${item}`}
-              className={cn(
-                "w-full text-left p-4 rounded-lg",
-                "border border-border/50 bg-card",
-                "flex gap-3 items-start min-h-11",
-                "transition-colors motion-reduce:transition-none",
-                "hover:bg-muted/50 active:bg-muted/70",
-                "focus-visible:outline-none focus-visible:ring-2",
-                "focus-visible:ring-primary focus-visible:ring-offset-2",
-                isChecked && "opacity-70",
-              )}
-            >
-              <span className="shrink-0 mt-0.5">
-                {isChecked ? (
-                  <CheckCircle2
-                    className="h-5 w-5 text-primary"
-                    aria-hidden="true"
-                  />
-                ) : (
-                  <span className="inline-flex h-5 w-5 rounded-full border border-border bg-background" />
+            <div key={key} className="grid grid-cols-[1.5rem_1fr] items-start">
+              <span
+                className={cn(
+                  "text-xs font-medium tabular-nums text-right pt-4 pr-2",
+                  isChecked ? "text-gray" : "text-black",
                 )}
+                aria-hidden="true"
+              >
+                {idx + 1}
               </span>
-              <p className={cn("text-foreground leading-relaxed", bodyClass)}>
-                {item}
-              </p>
-            </button>
+              <button
+                type="button"
+                onClick={() => onToggle(key)}
+                aria-pressed={isChecked}
+                aria-label={`Step ${idx + 1}: ${item}`}
+                className={cn(
+                  "text-left p-4 rounded-lg",
+                  "flex gap-3 items-start min-h-11",
+                  "transition-colors motion-reduce:transition-none",
+                  "hover:bg-muted/50 active:bg-muted/70",
+                  "focus-visible:outline-none focus-visible:ring-2",
+                  "focus-visible:ring-primary focus-visible:ring-offset-2",
+                  isChecked
+                    ? "bg-muted/40 border border-primary/20 text-muted-foreground"
+                    : "bg-card border border-border/50",
+                )}
+              >
+                <span className="shrink-0 mt-0.5">
+                  {isChecked ? (
+                    <CheckCircle2
+                      className="h-5 w-5 text-primary"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <span className="inline-flex h-5 w-5 rounded-full border border-border bg-background" />
+                  )}
+                </span>
+                <p
+                  className={cn(
+                    "leading-relaxed",
+                    isChecked ? "text-gray" : "text-black",
+                    bodyClass,
+                  )}
+                >
+                  {item}
+                </p>
+              </button>
+            </div>
           );
         })}
       </div>

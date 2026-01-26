@@ -14,11 +14,11 @@ export function Header() {
         "sticky top-0 z-10",
         // Removed border-b to reduce visual boxing; rely on subtle shadow instead
         "bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80",
-        "shadow-sm"
+        "shadow-sm",
       )}
     >
-      <div className="mx-auto max-w-md px-4 py-4 sm:max-w-2xl sm:px-6">
-        <div className="flex items-start justify-between gap-3">
+      <div className="mx-auto max-w-md px-4 py-2 sm:max-w-2xl sm:px-6">
+        <div className="flex items-center justify-between gap-3">
           <h1 className={cn("font-semibold text-foreground", headingClass)}>
             Know Your Rights
           </h1>
@@ -35,7 +35,9 @@ export function Header() {
               type="button"
               onClick={toggleLargeTextMode}
               aria-label={
-                largeTextMode ? "Disable large text mode" : "Enable large text mode"
+                largeTextMode
+                  ? "Disable large text mode"
+                  : "Enable large text mode"
               }
               aria-pressed={largeTextMode}
               className={cn(
@@ -47,13 +49,13 @@ export function Header() {
                 "focus-visible:outline-none focus-visible:ring-2",
                 "focus-visible:ring-primary focus-visible:ring-offset-2",
                 // Visual indicator when active
-                largeTextMode && "bg-muted"
+                largeTextMode && "bg-muted",
               )}
             >
               <TypeIcon
                 className={cn(
                   "h-4 w-4",
-                  largeTextMode ? "text-primary" : "text-muted-foreground"
+                  largeTextMode ? "text-primary" : "text-muted-foreground",
                 )}
                 aria-hidden="true"
               />
