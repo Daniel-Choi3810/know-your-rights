@@ -1,7 +1,7 @@
 import { render } from "preact";
 import { LocationProvider, Router, Route } from "preact-iso";
 
-import { BottomNav } from "./components/BottomNav";
+import { BottomNavBar } from "./components/BottomNav/BottomNavBar";
 import { HomePage } from "./pages/home";
 import { NotFoundPage } from "./pages/_404";
 import { ScenariosIndexPage } from "./pages/scenarios-index";
@@ -14,7 +14,7 @@ import "./style.css";
 export function App() {
   return (
     <LocationProvider>
-      <BottomNav activeTab="home" />
+      <BottomNavBar />
       <main>
         <Router>
           <Route path="/" component={HomePage} />

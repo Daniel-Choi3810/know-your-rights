@@ -14,7 +14,7 @@ import {
   AlertTriangle as AlertTriangleIcon,
   Type as TypeIcon,
 } from "lucide-react";
-import { BottomNav } from "@/components/BottomNav";
+import { BottomNavBar } from "@/components/BottomNav/BottomNavBar";
 
 // Stub navigate function
 const navigate = (path: string) => {
@@ -165,7 +165,7 @@ export function HomePage() {
       </main>
 
       {/* Bottom Navigation */}
-      <BottomNav activeTab="home" />
+      <BottomNavBar />
     </div>
   );
 }
