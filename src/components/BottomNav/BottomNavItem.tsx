@@ -20,7 +20,9 @@ export function BottomNavItem({
       aria-label={item.label}
       aria-current={isActive ? "page" : undefined}
       className={[
-        "relative flex w-full flex-col items-center justify-center py-3 px-2",
+        "relative h-full w-full",
+        "flex flex-col items-center justify-center",
+        "px-2",
         "transition-colors duration-150 motion-reduce:transition-none",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
         isActive
@@ -28,7 +30,6 @@ export function BottomNavItem({
           : "text-muted-foreground hover:text-foreground hover:bg-muted/50 active:bg-muted",
       ].join(" ")}
     >
-      {/* Active indicator */}
       {isActive && (
         <span
           aria-hidden
@@ -37,7 +38,6 @@ export function BottomNavItem({
       )}
 
       <Icon className="h-6 w-6" strokeWidth={isActive ? 2.5 : 2} />
-
       <span
         className={[
           "mt-1 text-[11px] whitespace-nowrap",
