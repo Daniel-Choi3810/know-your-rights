@@ -1,40 +1,37 @@
 import { Button } from "@/components/ui/button";
+import { useAccessibility } from "@/context/AccessibilityContext";
+import { getTextSizeClass } from "@/lib/textSize";
+import { cn } from "@/lib/utils";
 import { ScenarioButton, type Scenario } from "./ScenarioButton";
 
 interface ScenarioGridProps {
-  scenarios: Scenario[];
-  largeTextMode: boolean;
+  scenarios: readonly Scenario[];
   onScenarioSelect: (id: string) => void;
   onViewAll: () => void;
 }
 
 export function ScenarioGrid({
   scenarios,
-  largeTextMode,
   onScenarioSelect,
   onViewAll,
 }: ScenarioGridProps) {
-  const headingClass = largeTextMode ? "text-2xl" : "text-xl";
+  const { largeTextMode } = useAccessibility();
+  const headingClass = getTextSizeClass("heading", largeTextMode);
 
   return (
     <section aria-labelledby="scenarios-heading">
       <h2
         id="scenarios-heading"
-        className={`font-semibold text-foreground mb-4 ${headingClass}`}
+        className={cn("font-semibold text-foreground mb-4", headingClass)}
       >
         What's happening right now?
       </h2>
 
-      <div
-        className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4"
-        role="list"
-        aria-label="Scenario options"
-      >
+      <div className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
         {scenarios.map((scenario) => (
           <ScenarioButton
             key={scenario.id}
             scenario={scenario}
-            largeTextMode={largeTextMode}
             onNavigate={onScenarioSelect}
           />
         ))}
