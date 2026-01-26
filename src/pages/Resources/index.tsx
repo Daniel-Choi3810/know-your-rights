@@ -1,3 +1,3 @@
-export function Resources() {
+export function ResourcesPage() {
   return <>Resources</>;
 }

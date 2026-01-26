@@ -1,3 +1,3 @@
-export function Settings() {
+export function SettingsPage() {
   return <>Settings</>;
 }

@@ -6,7 +6,7 @@ export function Header() {
   return (
     <header>
       <nav>
-        <a href="/" class={url == "/" && "active"}>
+        <a href="/" class={`${url == "/" && "active"}`}>
           Home
         </a>
         <a href="/scenarios" class={url == "/scenarios" && "active"}>
