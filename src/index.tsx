@@ -1,31 +1,31 @@
 import { render } from "preact";
 import { LocationProvider, Router, Route } from "preact-iso";
 
-import { Header } from "./components/Header";
-import { Home } from "./pages/Home";
-import { NotFound } from "./pages/_404";
-import { ScenariosIndex } from "./pages/ScenariosIndex";
-import { ScenarioDetail } from "./pages/ScenarioDetail";
-import { QuickRights } from "./pages/QuickRights";
-import { Resources } from "./pages/Resources";
-import { Settings } from "./pages/Settings";
+import { AccessibilityProvider } from "./context/AccessibilityContext";
+import { HomePage } from "./pages/home";
+import { NotFoundPage } from "./pages/_404";
+import { ScenariosIndexPage } from "./pages/scenarios-index";
+import { ScenarioDetailPage } from "./pages/scenario-detail";
+import { QuickRightsPage } from "./pages/quick-rights";
+import { ResourcesPage } from "./pages/resources";
+import { SettingsPage } from "./pages/settings";
+import { ROUTES } from "./lib/routes";
 import "./style.css";
 
 export function App() {
   return (
     <LocationProvider>
-      <Header />
-      <main>
+      <AccessibilityProvider>
         <Router>
-          <Route path="/" component={Home} />
-          <Route path="/scenarios" component={ScenariosIndex} />
-          <Route path="/scenarios/:id" component={ScenarioDetail} />
-          <Route path="/quick-rights" component={QuickRights} />
-          <Route path="/resources" component={Resources} />
-          <Route path="/settings" component={Settings} />
-          <Route default component={NotFound} />
+          <Route path={ROUTES.home} component={HomePage} />
+          <Route path={ROUTES.scenarios} component={ScenariosIndexPage} />
+          <Route path="/scenarios/:id" component={ScenarioDetailPage} />
+          <Route path={ROUTES.quickRights} component={QuickRightsPage} />
+          <Route path={ROUTES.resources} component={ResourcesPage} />
+          <Route path={ROUTES.settings} component={SettingsPage} />
+          <Route default component={NotFoundPage} />
         </Router>
-      </main>
+      </AccessibilityProvider>
     </LocationProvider>
   );
 }

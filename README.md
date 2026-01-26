@@ -17,8 +17,9 @@ In high-stress encounters, people need clear answers to "what do I do right now?
 - **Quick Rights**: 2-minute condensed guide for immediate reference
 - **Multilingual**: English and Spanish support
 - **Offline-First**: Full functionality without internet connection
-- **Accessibility**: Large text mode, screen reader support, high contrast
+- **Accessibility**: Large text mode (persisted), screen reader support, reduced motion support
 - **Privacy-Focused**: No tracking, no logging, no personal data stored
+- **Calm UI**: Designed for high-stress situations with minimal visual noise
 
 ## Getting Started
 
@@ -50,12 +51,13 @@ npm run dev
 | `npm run preview` | Preview production build at http://localhost:4173 |
 | `npm run storybook` | Launch Storybook at http://localhost:6006 |
 | `npm run build-storybook` | Build static Storybook |
+| `npm run test` | Run unit tests |
 
 ## Tech Stack
 
-- **Framework**: [Preact](https://preactjs.com/) with preact-iso
+- **Framework**: [Preact](https://preactjs.com/) with preact-iso routing
 - **Build**: [Vite](https://vitejs.dev/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/) v4
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/) v4 + [shadcn/ui](https://ui.shadcn.com/)
 - **Components**: [Storybook](https://storybook.js.org/)
 - **Testing**: Vitest + Playwright
 - **PWA**: Workbox (via vite-plugin-pwa)
@@ -64,22 +66,26 @@ npm run dev
 
 ```
 src/
-├── components/       # Reusable UI components
-├── pages/            # Route-level components
-│   ├── Home/         # Scenario picker
-│   ├── ScenariosIndex/
-│   ├── ScenarioDetail/
-│   ├── QuickRights/  # Condensed rights guide
-│   ├── Resources/    # Hotlines, legal aid
-│   └── Settings/     # Language, accessibility
-├── hooks/            # Custom Preact hooks
-├── stores/           # App state (nanostores)
-└── utils/            # Helper functions
+├── components/          # Reusable UI components
+│   ├── BottomNav/       # Bottom navigation
+│   ├── Layout/          # Page layout wrapper
+│   └── ui/              # shadcn/ui components
+├── context/             # React contexts (accessibility)
+├── lib/                 # Utilities (routes, text sizing, etc.)
+├── pages/               # Route-level components
+│   ├── home/            # Scenario picker
+│   │   └── components/  # Page-specific components
+│   ├── scenarios-index/
+│   ├── scenario-detail/
+│   ├── quick-rights/
+│   ├── resources/
+│   └── settings/
+└── types/               # TypeScript definitions
 
 content/
-├── en/scenarios/     # English content
-├── es/scenarios/     # Spanish content
-└── resources.json    # Hotlines, organizations
+├── en/scenarios/        # English content
+├── es/scenarios/        # Spanish content
+└── resources.json       # Hotlines, organizations
 ```
 
 ## Contributing
@@ -87,7 +93,7 @@ content/
 ### Adding a New Scenario
 
 1. Create a JSON file in `content/en/scenarios/`
-2. Follow the schema in `claude.md`
+2. Follow the schema in `CLAUDE.md`
 3. Add Spanish translation in `content/es/scenarios/`
 4. Test offline functionality
 
@@ -101,6 +107,24 @@ npm run storybook
 
 Include accessibility checks using the a11y addon.
 
+### Code Style
+
+- Use TypeScript strict mode
+- Use `cn()` utility for conditional class names
+- Follow existing patterns for accessibility (aria attributes, focus rings)
+- Add `motion-reduce:` variants for animations
+- Keep components small and focused
+
+## Accessibility
+
+This app is designed for use in high-stress situations:
+
+- **Large text mode**: Toggle in header, persisted across sessions
+- **Reduced motion**: Respects system preferences
+- **Screen readers**: Full ARIA support
+- **Keyboard navigation**: Consistent focus indicators
+- **Tap targets**: Minimum 44x44px for touch
+
 ## Disclaimer
 
 **This app does not provide legal advice.** Information is for educational purposes only. Laws and procedures vary by jurisdiction. When in doubt, consult a licensed attorney.
@@ -112,8 +136,9 @@ Content is reviewed periodically but may not reflect the most recent legal devel
 This app is designed with user safety as the top priority:
 
 - No personal information collected
-- No analytics or tracking by default
+- No analytics or tracking
 - No logging of which scenarios you view
+- Only accessibility preferences stored locally
 - All content stored locally on your device
 
 ## License

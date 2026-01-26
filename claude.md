@@ -12,6 +12,7 @@ Provide immediate, actionable guidance for people encountering law enforcement o
 - **One-hand use**: Large tap targets (min 44px), simple navigation, short screens
 - **Offline-first**: All scenario content packaged and cached for airplane mode
 - **Safety-by-design**: No sensitive data storage, no logging, clear disclaimers
+- **Calm UI**: Reduced visual weight, softened borders, minimal cognitive load
 
 ## Tech Stack
 
@@ -21,7 +22,7 @@ Provide immediate, actionable guidance for people encountering law enforcement o
 | Build | Vite |
 | Language | TypeScript |
 | Styling | Tailwind CSS v4 |
-| Components | Storybook |
+| Components | shadcn/ui + Storybook |
 | Unit Tests | Vitest |
 | E2E Tests | Playwright |
 | PWA | Workbox via vite-plugin-pwa (to be added) |
@@ -30,31 +31,100 @@ Provide immediate, actionable guidance for people encountering law enforcement o
 
 ```
 src/
-├── components/       # Reusable UI components
-├── pages/           # Route-level components
-│   ├── Home/
-│   ├── ScenariosIndex/
-│   ├── ScenarioDetail/
-│   ├── QuickRights/
-│   ├── Resources/
-│   └── Settings/
-├── hooks/           # Custom Preact hooks
-├── stores/          # State management (nanostores)
-├── utils/           # Helper functions
-├── types/           # TypeScript type definitions
-├── index.tsx        # App entry point
-└── style.css        # Global styles
+├── components/          # Reusable UI components
+│   ├── BottomNav/       # Bottom navigation bar
+│   │   ├── BottomNavBar.tsx
+│   │   └── BottomNavItem.tsx
+│   ├── Layout/          # Layout components
+│   │   └── PageLayout.tsx
+│   └── ui/              # shadcn/ui components
+├── context/             # React contexts
+│   └── AccessibilityContext.tsx
+├── lib/                 # Utilities and helpers
+│   ├── routes.ts        # Centralized route definitions
+│   ├── textSize.ts      # Text size utilities for accessibility
+│   ├── useNavigate.ts   # Navigation hook wrapper
+│   └── utils.ts         # General utilities (cn, etc.)
+├── pages/               # Route-level components
+│   ├── home/            # Home page with scenario picker
+│   │   ├── components/  # Page-specific components
+│   │   │   ├── Header.tsx
+│   │   │   ├── QuickRightsCard.tsx
+│   │   │   ├── ScenarioButton.tsx
+│   │   │   ├── ScenarioGrid.tsx
+│   │   │   └── index.ts # Barrel export
+│   │   ├── constants.ts # Scenario data
+│   │   └── index.tsx
+│   ├── scenarios-index/
+│   ├── scenario-detail/
+│   ├── quick-rights/
+│   ├── resources/
+│   └── settings/
+├── types/               # TypeScript type definitions
+├── index.tsx            # App entry point
+└── style.css            # Global styles + CSS variables
 
 content/
 ├── en/
-│   └── scenarios/   # English scenario JSON files
+│   └── scenarios/       # English scenario JSON files
 ├── es/
-│   └── scenarios/   # Spanish scenario JSON files
-└── resources.json   # Hotlines, legal aid, community resources
+│   └── scenarios/       # Spanish scenario JSON files
+└── resources.json       # Hotlines, legal aid, community resources
 
 public/
-├── icons/           # PWA icons
-└── manifest.json    # PWA manifest
+├── icons/               # PWA icons
+└── manifest.json        # PWA manifest
+```
+
+## Architecture Patterns
+
+### Page Layout Pattern
+All pages wrap content in `<PageLayout>` which provides:
+- Fixed bottom navigation
+- Proper padding to prevent nav overlap
+- End-of-content gradient fade for visual separation
+- Safe area support for iOS devices
+
+```tsx
+export function SomePage() {
+  return (
+    <PageLayout>
+      <header>...</header>
+      <main>...</main>
+    </PageLayout>
+  );
+}
+```
+
+### Accessibility Context
+Global accessibility settings managed via React Context:
+- `largeTextMode` - persisted to localStorage
+- `toggleLargeTextMode()` - toggle function
+
+```tsx
+const { largeTextMode, toggleLargeTextMode } = useAccessibility();
+```
+
+### Centralized Routes
+All routes defined in `src/lib/routes.ts`:
+```tsx
+import { ROUTES } from "@/lib/routes";
+go(ROUTES.quickRights);
+go(ROUTES.scenarioDetail(id));
+```
+
+### Barrel Exports
+Page-specific components use barrel exports:
+```tsx
+// Import multiple components from one path
+import { Header, QuickRightsCard, ScenarioGrid } from "./components";
+```
+
+### Class Name Utility
+Use `cn()` for conditional class names:
+```tsx
+import { cn } from "@/lib/utils";
+className={cn("base-class", conditional && "conditional-class")}
 ```
 
 ## Content Schema
@@ -91,20 +161,24 @@ interface Scenario {
 }
 ```
 
-## Key Components to Build
+## Key Components
 
-| Component | Purpose |
-|-----------|---------|
-| `ScenarioCard` | Preview card for scenario list |
-| `ScenarioStepsChecklist` | Interactive step-by-step guide |
-| `ExpandableCallout` | Collapsible Do/Don't/Script sections |
-| `CopyPhraseButton` | Copy text with visual feedback |
-| `OfflineBadge` | Offline status indicator |
-| `LanguageSwitcher` | Toggle English/Spanish |
-| `LargeTextToggle` | Accessibility text size control |
-| `ResourceListItem` | Hotline/link/address display |
-| `UpdateBanner` | "New content available" notification |
-| `SafetyNoticeModal` | First-launch disclaimer |
+| Component | Purpose | Status |
+|-----------|---------|--------|
+| `PageLayout` | Consistent page structure with nav | ✅ Done |
+| `BottomNavBar` | Fixed bottom navigation | ✅ Done |
+| `Header` | Sticky header with title, offline badge, text toggle | ✅ Done |
+| `ScenarioButton` | Scenario card in grid | ✅ Done |
+| `ScenarioGrid` | Grid of scenario buttons | ✅ Done |
+| `QuickRightsCard` | Primary CTA card | ✅ Done |
+| `ScenarioCard` | Preview card for scenario list | 🔲 Todo |
+| `ScenarioStepsChecklist` | Interactive step-by-step guide | 🔲 Todo |
+| `ExpandableCallout` | Collapsible Do/Don't/Script sections | 🔲 Todo |
+| `CopyPhraseButton` | Copy text with visual feedback | 🔲 Todo |
+| `LanguageSwitcher` | Toggle English/Spanish | 🔲 Todo |
+| `ResourceListItem` | Hotline/link/address display | 🔲 Todo |
+| `UpdateBanner` | "New content available" notification | 🔲 Todo |
+| `SafetyNoticeModal` | First-launch disclaimer | 🔲 Todo |
 
 ## Pages Specification
 
@@ -118,7 +192,7 @@ interface Scenario {
   - Helping someone else
 - Quick Rights shortcut button
 - Offline status indicator
-- Update banner (when online with new content)
+- Large text mode toggle (persisted)
 
 ### Scenarios Index (`/scenarios`)
 - Search and filter by situation, risk level, language
@@ -179,9 +253,10 @@ Mark external links clearly (may not work offline)
 - WCAG 2.1 AA compliance
 - Minimum tap target: 44x44px
 - Color contrast: 4.5:1 minimum
-- Screen reader labels on all interactive elements
-- "Read aloud" mode for scripts (Web Speech API)
-- Large text mode: 1.5x base font size
+- Screen reader labels on all interactive elements (`aria-label`, `aria-pressed`, `aria-current`)
+- Large text mode: 1.5x base font size (persisted to localStorage)
+- Reduced motion support (`motion-reduce:*` variants)
+- Consistent focus rings (`focus-visible:ring-2 ring-primary ring-offset-2`)
 - No dense paragraphs (max 3-4 sentences)
 
 ## Privacy & Safety
@@ -193,6 +268,7 @@ Mark external links clearly (may not work offline)
 - **No scenario path logging**: Never record which scenarios users view
 - **Clear disclaimers**: "This is not legal advice" on every scenario
 - **No external requests in offline mode**: All content local
+- **localStorage only for preferences**: Only accessibility settings stored
 
 ## Development Commands
 
@@ -208,16 +284,19 @@ npm run test         # Run Vitest tests
 ## Milestones
 
 ### MVP
-- [ ] Core navigation and routing
+- [x] Core navigation and routing
+- [x] Home page with scenario picker
+- [x] Bottom navigation bar
+- [x] Large text mode (persisted)
+- [x] PageLayout pattern
 - [ ] 5-7 scenarios with full content
-- [ ] Quick Rights page
+- [ ] Quick Rights page content
 - [ ] PWA offline caching (Workbox)
 - [ ] English + Spanish for core screens
 - [ ] Disclaimers and sources
 - [ ] Basic Storybook component library
 
 ### v1.1 (Usability & Trust)
-- [ ] Large text mode
 - [ ] Audio playback for scripts
 - [ ] Content update banner + versioning
 - [ ] Improved resource organization
@@ -229,10 +308,33 @@ npm run test         # Run Vitest tests
 
 ## Code Conventions
 
+### Component Structure
 - Use functional components with hooks
-- Keep components small and focused
-- Colocate component styles when needed
+- Keep components small and focused (<100 lines ideally)
+- Colocate page-specific components in `pages/[page]/components/`
+- Use barrel exports (`index.ts`) for component directories
+
+### Styling
+- Use Tailwind CSS utility classes
+- Use `cn()` utility for conditional classes
+- Softened borders (`border-border/50`) for reduced visual weight
+- Targeted transitions (`transition-colors`) not `transition-all`
+- Always include `motion-reduce:transition-none`
+
+### Accessibility
+- All buttons must have `type="button"`
+- All icons must have `aria-hidden="true"`
+- Interactive elements need `aria-label` or visible text
+- Toggle buttons need `aria-pressed`
+- Use consistent focus ring pattern
+
+### TypeScript
 - Use TypeScript strict mode
-- Write Storybook stories for all components
-- Include axe-core accessibility checks in stories
-- Minimize bundle size (lazy load non-essential content)
+- Define interfaces for all props
+- Use `readonly` for constant arrays
+- Prefer `type` imports where possible
+
+### State Management
+- Use React Context for global state (accessibility, theme)
+- Persist user preferences to localStorage
+- Keep state minimal and colocated
