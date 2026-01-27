@@ -6,9 +6,11 @@ import { cn } from "@/lib/utils";
 
 interface HeaderProps {
   title: string;
+  /** Use "muted" for secondary pages like About where status is less important */
+  statusVariant?: "default" | "muted";
 }
 
-export function Header({ title }: HeaderProps) {
+export function Header({ title, statusVariant = "default" }: HeaderProps) {
   const { largeTextMode, toggleLargeTextMode } = useAccessibility();
   const headingClass = getTextSizeClass("heading", largeTextMode);
 
@@ -30,7 +32,12 @@ export function Header({ title }: HeaderProps) {
           <div className="flex items-center gap-2">
             <Badge
               variant="outline"
-              className="text-xs font-medium rounded-md text-muted-foreground border-gray-300"
+              className={cn(
+                "font-medium rounded-md",
+                statusVariant === "muted"
+                  ? "text-xs text-muted-foreground/60 border-border/50"
+                  : "text-xs text-muted-foreground border-gray-300",
+              )}
             >
               ✓ Offline
             </Badge>
@@ -45,11 +52,13 @@ export function Header({ title }: HeaderProps) {
               }
               aria-pressed={largeTextMode}
               className={cn(
-                "rounded-md p-1.5",
+                // Fixed size for consistent focus ring
+                "h-9 w-9 flex items-center justify-center",
+                "rounded-lg",
                 // Targeted transition with reduced motion support
                 "transition-colors motion-reduce:transition-none",
                 "hover:bg-muted active:bg-muted/70",
-                // Consistent focus ring pattern
+                // Consistent focus ring pattern (centered)
                 "focus-visible:outline-none focus-visible:ring-2",
                 "focus-visible:ring-primary focus-visible:ring-offset-2",
                 // Visual indicator when active

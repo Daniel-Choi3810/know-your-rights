@@ -5,12 +5,12 @@ import { AccessibilityProvider } from "./context/AccessibilityContext";
 import { HomePage } from "./pages/home";
 import { NotFoundPage } from "./pages/_404";
 import { ScenarioDetailPage } from "./pages/scenario-detail";
-import { SettingsPage } from "./pages/settings";
 import { ROUTES } from "./lib/routes";
 import "./style.css";
 import ScenariosIndexPage from "./pages/scenarios-index";
 import QuickRightsPage from "./pages/quick-rights";
 import ResourcesPage from "./pages/resources";
+import AboutPage from "./pages/about";
 
 export function App() {
   return (
@@ -22,7 +22,7 @@ export function App() {
           <Route path="/scenarios/:id" component={ScenarioDetailPage} />
           <Route path={ROUTES.quickRights} component={QuickRightsPage} />
           <Route path={ROUTES.resources} component={ResourcesPage} />
-          <Route path={ROUTES.settings} component={SettingsPage} />
+          <Route path={ROUTES.about} component={AboutPage} />
           <Route default component={NotFoundPage} />
         </Router>
       </AccessibilityProvider>

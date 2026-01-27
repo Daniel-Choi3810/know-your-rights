@@ -22,7 +22,18 @@ export function SearchBar({ value, onChange }: SearchBarProps) {
     >
       <div className="mx-auto max-w-md px-4 py-3 sm:max-w-2xl sm:px-6">
         <div className="relative">
-          <InputGroup noFocusRing>
+          <InputGroup
+            className={cn(
+              "border-border/50 bg-card",
+              "transition-colors motion-reduce:transition-none",
+              "hover:border-primary/50",
+              // Consistent focus ring pattern
+              "has-[[data-slot=input-group-control]:focus-visible]:ring-2",
+              "has-[[data-slot=input-group-control]:focus-visible]:ring-primary",
+              "has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2",
+              "has-[[data-slot=input-group-control]:focus-visible]:border-primary/50"
+            )}
+          >
             <InputGroupInput
               value={value}
               onChange={(e: Event) =>

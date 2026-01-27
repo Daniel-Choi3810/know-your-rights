@@ -24,7 +24,7 @@ export function RightsSection({ rights }: RightsSectionProps) {
         Reference
       </h3>
 
-      <div className="rounded-lg border border-border/20 bg-muted/10 overflow-hidden">
+      <div className="rounded-lg bg-white border border-border/60 bg-muted/10 overflow-hidden">
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
@@ -36,13 +36,13 @@ export function RightsSection({ rights }: RightsSectionProps) {
             "hover:bg-muted/20",
             "focus-visible:outline-none focus-visible:ring-2",
             "focus-visible:ring-primary focus-visible:ring-offset-2",
-            isOpen && "border-b border-border/20"
+            isOpen && "border-b border-border/20",
           )}
         >
           <span
             className={cn(
               "font-medium text-muted-foreground flex items-center gap-2",
-              captionClass
+              captionClass,
             )}
           >
             <Shield
@@ -55,7 +55,7 @@ export function RightsSection({ rights }: RightsSectionProps) {
             className={cn(
               "h-4 w-4 text-muted-foreground/60 shrink-0",
               "transition-transform motion-reduce:transition-none",
-              isOpen && "rotate-180"
+              isOpen && "rotate-180",
             )}
             aria-hidden="true"
           />
@@ -69,7 +69,7 @@ export function RightsSection({ rights }: RightsSectionProps) {
                   key={idx}
                   className={cn(
                     "flex gap-2 text-muted-foreground/80 leading-relaxed",
-                    captionClass
+                    captionClass,
                   )}
                 >
                   <span className="text-primary/40 shrink-0">•</span>

@@ -49,6 +49,8 @@ export function ConditionalAccordion({
             <AccordionTrigger
               className={cn(
                 "px-3 py-2",
+                "flex",
+                "items-center",
                 "font-normal text-foreground",
                 "transition-colors motion-reduce:transition-none",
                 "hover:bg-muted/30 hover:no-underline",

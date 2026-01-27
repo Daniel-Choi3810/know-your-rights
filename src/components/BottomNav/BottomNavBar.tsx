@@ -3,7 +3,7 @@ import {
   Grid2X2 as GridIcon,
   Shield as ShieldIcon,
   BookOpen as BookIcon,
-  Settings as SettingsIcon,
+  Info as InfoIcon,
 } from "lucide-react";
 
 import { BottomNavItem } from "./BottomNavItem";
@@ -33,10 +33,10 @@ const NAV_ITEMS: readonly NavItem[] = [
     path: ROUTES.resources,
   },
   {
-    id: "settings",
-    label: "Settings",
-    icon: SettingsIcon,
-    path: ROUTES.settings,
+    id: "about",
+    label: "About",
+    icon: InfoIcon,
+    path: ROUTES.about,
   },
 ] as const;
 

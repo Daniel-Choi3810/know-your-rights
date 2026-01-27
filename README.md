@@ -16,7 +16,9 @@ In high-stress encounters, people need clear answers to "what do I do right now?
 - **Scenario Guides**: Actionable step-by-step checklists with numbered items
 - **Searchable Index**: Find scenarios quickly with real-time search
 - **Copyable Scripts**: Tap-to-copy phrases with visual feedback
-- **Quick Rights**: 2-minute condensed guide for immediate reference
+- **Quick Rights**: Condensed guide with core rights, warrants info, and reminders
+- **Resources**: External legal help, hotlines, and community support
+- **About**: App info, privacy policy, sources, and feedback contact
 - **Multilingual**: English and Spanish support
 - **Offline-First**: Full functionality without internet connection
 - **Accessibility**: Large text mode (persisted), screen reader support, reduced motion support
@@ -86,8 +88,15 @@ src/
 │   ├── scenario-detail/ # Individual scenario view
 │   │   ├── components/  # Checklist, ScriptCards, RightsSection
 │   │   └── hooks/       # useCopyToClipboard
-│   ├── quick-rights/
-│   ├── resources/
+│   ├── quick-rights/    # Condensed rights reference
+│   │   ├── components/  # RightsList, WarrantGrid, RememberCard
+│   │   └── constants.ts # Rights data
+│   ├── resources/       # External help links
+│   │   ├── components/  # ResourceCard, ResourceSection
+│   │   └── constants.ts # Resource data
+│   ├── about/           # App info, privacy, sources
+│   │   ├── components/  # InfoSection, FeedbackSection, etc.
+│   │   └── constants.ts # Content data
 │   └── settings/
 └── types/               # TypeScript definitions
 

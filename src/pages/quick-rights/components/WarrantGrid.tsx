@@ -20,7 +20,7 @@ export function WarrantGrid({ items }: WarrantGridProps) {
       <h2
         className={cn(
           "font-bold text-foreground mb-4 flex items-center gap-2",
-          headingClass
+          headingClass,
         )}
       >
         <Lock className="h-6 w-6 text-primary" aria-hidden="true" />
@@ -34,15 +34,17 @@ export function WarrantGrid({ items }: WarrantGridProps) {
             className={cn(
               "p-4 border border-border/50 bg-card/50",
               "transition-colors motion-reduce:transition-none",
-              "hover:bg-card/70"
+              "hover:bg-card/70",
             )}
           >
-            <h3 className={cn("font-semibold text-foreground", bodyClass)}>
-              {item.title}
-            </h3>
-            <p className={cn("text-muted-foreground mt-2", captionClass)}>
-              {item.description}
-            </p>
+            <div className="space-y-1">
+              <h3 className={cn("font-semibold text-foreground", bodyClass)}>
+                {item.title}
+              </h3>
+              <p className={cn("text-muted-foreground", captionClass)}>
+                {item.description}
+              </p>
+            </div>
           </Card>
         ))}
       </div>

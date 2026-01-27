@@ -7,5 +7,5 @@ export const ROUTES = {
   scenarios: "/scenarios",
   scenarioDetail: (id: string) => `/scenarios/${id}`,
   resources: "/resources",
-  settings: "/settings",
+  about: "/about",
 } as const;

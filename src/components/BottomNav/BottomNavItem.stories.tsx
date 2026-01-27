@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/preact";
-import { Home as HomeIcon, Settings as SettingsIcon } from "lucide-react";
+import { Home as HomeIcon, Info as InfoIcon } from "lucide-react";
 
 import { BottomNavItem } from "./BottomNavItem";
 
@@ -47,10 +47,10 @@ export const Active: Story = {
 export const Inactive: Story = {
   args: {
     item: {
-      id: "settings",
-      label: "Settings",
-      icon: SettingsIcon,
-      path: "/settings",
+      id: "about",
+      label: "About",
+      icon: InfoIcon,
+      path: "/about",
     },
     isActive: false,
     onNavigate: () => {},
