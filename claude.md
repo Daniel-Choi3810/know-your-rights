@@ -33,30 +33,31 @@ Provide immediate, actionable guidance for people encountering law enforcement o
 src/
 ├── components/          # Reusable UI components
 │   ├── BottomNav/       # Bottom navigation bar
-│   │   ├── BottomNavBar.tsx
-│   │   └── BottomNavItem.tsx
-│   ├── Layout/          # Layout components
-│   │   └── PageLayout.tsx
+│   ├── Header/          # Shared header component
+│   ├── Layout/          # Layout components (PageLayout)
 │   └── ui/              # shadcn/ui components
 ├── context/             # React contexts
 │   └── AccessibilityContext.tsx
 ├── lib/                 # Utilities and helpers
 │   ├── routes.ts        # Centralized route definitions
-│   ├── textSize.ts      # Text size utilities for accessibility
+│   ├── textSize.ts      # Text size utilities (heading/title/body/caption)
 │   ├── useNavigate.ts   # Navigation hook wrapper
 │   └── utils.ts         # General utilities (cn, etc.)
 ├── pages/               # Route-level components
 │   ├── home/            # Home page with scenario picker
-│   │   ├── components/  # Page-specific components
-│   │   │   ├── Header.tsx
-│   │   │   ├── QuickRightsCard.tsx
-│   │   │   ├── ScenarioButton.tsx
-│   │   │   ├── ScenarioGrid.tsx
-│   │   │   └── index.ts # Barrel export
+│   │   ├── components/  # Header, QuickRightsCard, ScenarioButton, ScenarioGrid
 │   │   ├── constants.ts # Scenario data
 │   │   └── index.tsx
-│   ├── scenarios-index/
-│   ├── scenario-detail/
+│   ├── scenarios-index/ # Searchable scenario list
+│   │   ├── components/  # SearchBar, ScenarioCard, ScenarioGroup, EmptyState
+│   │   ├── hooks/       # useScenarioSearch
+│   │   ├── constants.ts # Pre-computed SCENARIOS_BY_CONTEXT, icons
+│   │   └── index.tsx
+│   ├── scenario-detail/ # Individual scenario view
+│   │   ├── components/  # Checklist, ScriptCards, RightsSection, etc.
+│   │   ├── hooks/       # useCopyToClipboard
+│   │   ├── types.ts     # ScenarioData, ScenarioContext types
+│   │   └── index.tsx
 │   ├── quick-rights/
 │   ├── resources/
 │   └── settings/
@@ -127,6 +128,31 @@ import { cn } from "@/lib/utils";
 className={cn("base-class", conditional && "conditional-class")}
 ```
 
+### Pre-computed Data
+For performance, pre-compute lookups at module load rather than per-render:
+```tsx
+// constants.ts - computed once at import
+export const SCENARIOS_BY_CONTEXT = (() => {
+  const grouped: Record<string, ScenarioData[]> = {};
+  // ... grouping logic
+  return grouped;
+})();
+
+// Usage - O(1) lookup
+const scenarios = SCENARIOS_BY_CONTEXT[context];
+```
+
+### Text Size Variants
+Use `getTextSizeClass()` for accessibility-aware text sizing:
+```tsx
+import { getTextSizeClass } from "@/lib/textSize";
+const { largeTextMode } = useAccessibility();
+
+// Available variants: heading, title, body, caption
+const headingClass = getTextSizeClass("heading", largeTextMode);
+const captionClass = getTextSizeClass("caption", largeTextMode);
+```
+
 ## Content Schema
 
 ### Scenario JSON Structure
@@ -167,14 +193,19 @@ interface Scenario {
 |-----------|---------|--------|
 | `PageLayout` | Consistent page structure with nav | ✅ Done |
 | `BottomNavBar` | Fixed bottom navigation | ✅ Done |
-| `Header` | Sticky header with title, offline badge, text toggle | ✅ Done |
-| `ScenarioButton` | Scenario card in grid | ✅ Done |
+| `Header` | Shared sticky header with title | ✅ Done |
+| `ScenarioButton` | Scenario card in home grid | ✅ Done |
 | `ScenarioGrid` | Grid of scenario buttons | ✅ Done |
 | `QuickRightsCard` | Primary CTA card | ✅ Done |
-| `ScenarioCard` | Preview card for scenario list | 🔲 Todo |
-| `ScenarioStepsChecklist` | Interactive step-by-step guide | 🔲 Todo |
-| `ExpandableCallout` | Collapsible Do/Don't/Script sections | 🔲 Todo |
-| `CopyPhraseButton` | Copy text with visual feedback | 🔲 Todo |
+| `ScenarioCard` | Card for scenario list (searchable) | ✅ Done |
+| `ScenarioGroup` | Groups scenarios by context with icon | ✅ Done |
+| `SearchBar` | Sticky search with clear button | ✅ Done |
+| `EmptyState` | No results with suggestions | ✅ Done |
+| `Checklist` | Numbered step checklist with checkboxes | ✅ Done |
+| `ScriptCards` | Tappable copy cards for phrases | ✅ Done |
+| `RightsSection` | Collapsible rights reference | ✅ Done |
+| `ConditionalAccordion` | Expandable conditional branches | ✅ Done |
+| `ActionButtons` | Emergency hotline + share buttons | ✅ Done |
 | `LanguageSwitcher` | Toggle English/Spanish | 🔲 Todo |
 | `ResourceListItem` | Hotline/link/address display | 🔲 Todo |
 | `UpdateBanner` | "New content available" notification | 🔲 Todo |
@@ -195,15 +226,19 @@ interface Scenario {
 - Large text mode toggle (persisted)
 
 ### Scenarios Index (`/scenarios`)
-- Search and filter by situation, risk level, language
-- Cards showing: title, immediate steps preview, estimated read time
+- Sticky search bar with real-time filtering
+- Scenarios grouped by context (At the Door, In Public, etc.) with icons
+- Cards show title and first checklist item as preview
+- Empty state with search suggestions
+- Pre-computed data for O(1) lookups
 
 ### Scenario Detail (`/scenarios/:id`)
-- **Immediate steps**: 3-7 step checklist with expand for details
-- **What to say**: Copyable scripts with optional audio
-- **What not to do**: Clear don'ts list
-- **Conditional branches**: "If you have documents / if you don't"
-- **Resources**: Relevant hotlines and legal aid
+- **Header**: Back button, title, share action
+- **Checklist**: Numbered steps with checkable items, visual feedback on completion
+- **Scripts**: Full-card tappable copy with "Tap to copy" hint, success animation
+- **Rights Reference**: Collapsible section with don'ts list
+- **Conditionals**: Accordion for branching scenarios
+- **Action Buttons**: Emergency hotline + share buttons at bottom
 
 ### Quick Rights (`/quick-rights`)
 Condensed "in the moment" guide:
@@ -289,6 +324,8 @@ npm run test         # Run Vitest tests
 - [x] Bottom navigation bar
 - [x] Large text mode (persisted)
 - [x] PageLayout pattern
+- [x] Scenarios index with search
+- [x] Scenario detail page with checklist, scripts, conditionals
 - [ ] 5-7 scenarios with full content
 - [ ] Quick Rights page content
 - [ ] PWA offline caching (Workbox)
