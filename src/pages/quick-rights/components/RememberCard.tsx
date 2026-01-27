@@ -33,7 +33,7 @@ export function RememberCard({ reminders }: RememberCardProps) {
               className={cn("flex gap-3 text-foreground", bodyClass)}
             >
               <CheckCircle2
-                className="h-5 w-5 text-primary flex-shrink-0 mt-0.5"
+                className="h-5 w-5 text-primary shrink-0 mt-0.5"
                 aria-hidden="true"
               />
               <span>{reminder}</span>

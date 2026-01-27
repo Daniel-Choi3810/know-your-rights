@@ -1,0 +1,107 @@
+import { ExternalLink, Phone } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { useAccessibility } from "@/context/AccessibilityContext";
+import { getTextSizeClass } from "@/lib/textSize";
+import { cn } from "@/lib/utils";
+import type { ResourceItemData } from "../constants";
+
+interface ResourceCardProps extends ResourceItemData {}
+
+export function ResourceCard({
+  name,
+  description,
+  note,
+  phone,
+  website,
+}: ResourceCardProps) {
+  const { largeTextMode } = useAccessibility();
+  const bodyClass = getTextSizeClass("body", largeTextMode);
+  const captionClass = getTextSizeClass("caption", largeTextMode);
+
+  return (
+    <Card
+      className={cn(
+        "p-4 border border-border/50 bg-card",
+        "transition-colors motion-reduce:transition-none",
+        "hover:bg-muted/30",
+      )}
+    >
+      {/* Header: Name and optional note */}
+      <div className="mb-2 flex-col items-start justify-between gap-3">
+        <h3
+          className={cn(
+            "font-semibold text-foreground leading-snug",
+            bodyClass,
+          )}
+        >
+          {name}
+        </h3>
+        {note && (
+          <span
+            className={cn(
+              "text-muted-foreground whitespace-nowrap shrink-0 italic",
+              captionClass,
+            )}
+          >
+            {note}
+          </span>
+        )}
+      </div>
+
+      {/* Optional description */}
+      {description && (
+        <p className={cn("text-muted-foreground mb-3", captionClass)}>
+          {description}
+        </p>
+      )}
+
+      {/* Action buttons */}
+      <div className="flex gap-2 flex-wrap">
+        {phone && (
+          <a
+            href={`tel:${phone}`}
+            aria-label={`Call ${name}`}
+            className={cn(
+              "inline-flex items-center justify-center gap-2",
+              "min-h-11 px-4 rounded-md",
+              "border border-border/50 bg-transparent",
+              "shadow-xs",
+              "text-foreground font-medium",
+              "transition-colors motion-reduce:transition-none",
+              "hover:bg-muted hover:border-primary/50",
+              "focus-visible:outline-none focus-visible:ring-2",
+              "focus-visible:ring-primary focus-visible:ring-offset-2",
+              captionClass,
+            )}
+          >
+            <Phone className="h-4 w-4" aria-hidden="true" />
+            <span>Call</span>
+          </a>
+        )}
+        {website && (
+          <a
+            href={website}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Visit ${name} website`}
+            className={cn(
+              "inline-flex items-center justify-center gap-2",
+              "min-h-11 px-4 rounded-md",
+              "shadow-xs",
+              "border border-border/50 bg-transparent",
+              "text-primary font-medium",
+              "transition-colors motion-reduce:transition-none",
+              "hover:bg-primary/5 hover:border-primary/50",
+              "focus-visible:outline-none focus-visible:ring-2",
+              "focus-visible:ring-primary focus-visible:ring-offset-2",
+              captionClass,
+            )}
+          >
+            <ExternalLink className="h-4 w-4 text-primary" aria-hidden="true" />
+            <span>Website</span>
+          </a>
+        )}
+      </div>
+    </Card>
+  );
+}

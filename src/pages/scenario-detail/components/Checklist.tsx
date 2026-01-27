@@ -1,4 +1,4 @@
-import { AlertCircle, CheckCircle2 } from "lucide-react";
+import { AlertCircle, ArrowDown, CheckCircle2 } from "lucide-react";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
@@ -41,16 +41,26 @@ export function Checklist({
           const isChecked = !!checkedItems[key];
 
           return (
-            <div key={key} className="grid grid-cols-[1.5rem_1fr] items-start">
-              <span
-                className={cn(
-                  "text-xs font-medium tabular-nums text-right pt-4 pr-2",
-                  isChecked ? "text-gray" : "text-black",
+            <div key={key} className="grid grid-cols-[1.5rem_1fr] items-center">
+              <div className="flex flex-col gap-3 items-center justify-center">
+                <span
+                  className={cn(
+                    "text-xs font-medium tabular-nums",
+                    isChecked ? "text-muted-foreground" : "text-foreground",
+                  )}
+                  aria-hidden="true"
+                >
+                  {idx + 1}
+                </span>
+                {idx + 1 < items.length && (
+                  <ArrowDown
+                    strokeWidth={3}
+                    size={12}
+                    className="text-muted-foreground"
+                    aria-hidden="true"
+                  />
                 )}
-                aria-hidden="true"
-              >
-                {idx + 1}
-              </span>
+              </div>
               <button
                 type="button"
                 onClick={() => onToggle(key)}
@@ -81,7 +91,7 @@ export function Checklist({
                 <p
                   className={cn(
                     "leading-relaxed",
-                    isChecked ? "text-gray" : "text-black",
+                    isChecked ? "text-muted-foreground" : "text-foreground",
                     bodyClass,
                   )}
                 >
