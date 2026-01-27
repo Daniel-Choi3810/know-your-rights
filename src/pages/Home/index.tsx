@@ -16,7 +16,7 @@ export function HomePage() {
     (id: string) => {
       go(ROUTES.scenarioDetail(id));
     },
-    [go]
+    [go],
   );
 
   const handleViewAllScenarios = useCallback(() => {
@@ -25,7 +25,7 @@ export function HomePage() {
 
   return (
     <PageLayout>
-      <Header />
+      <Header title="Know Your Rights" />
 
       <main className="flex-1 mx-auto w-full max-w-md px-4 py-6 sm:max-w-2xl sm:px-6">
         <div className="mb-8">

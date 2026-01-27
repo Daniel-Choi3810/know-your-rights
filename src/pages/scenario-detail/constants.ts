@@ -3,6 +3,7 @@ import type { ScenarioData } from "./types";
 export const SCENARIO_DATA: Record<string, ScenarioData> = {
   door: {
     title: "Someone at the door",
+    context: "home",
     checklist: [
       "Step 1 placeholder",
       "Step 2 placeholder",
@@ -66,6 +67,7 @@ export const SCENARIO_DATA: Record<string, ScenarioData> = {
   },
   public: {
     title: "Stopped in public",
+    context: "public",
     checklist: [
       "Step placeholder",
       "Step placeholder",
@@ -92,6 +94,7 @@ export const SCENARIO_DATA: Record<string, ScenarioData> = {
   },
   work: {
     title: "At work",
+    context: "work",
     checklist: [
       "Step placeholder",
       "Step placeholder",
@@ -119,6 +122,7 @@ export const SCENARIO_DATA: Record<string, ScenarioData> = {
   },
   vehicle: {
     title: "In a vehicle",
+    context: "vehicle",
     checklist: [
       "Step placeholder",
       "Step placeholder",
@@ -145,6 +149,7 @@ export const SCENARIO_DATA: Record<string, ScenarioData> = {
   },
   detained: {
     title: "Detained or in custody",
+    context: "custody",
     checklist: [
       "Step placeholder",
       "Step placeholder",
@@ -170,6 +175,7 @@ export const SCENARIO_DATA: Record<string, ScenarioData> = {
   },
   help: {
     title: "Helping someone else",
+    context: "witness",
     checklist: [
       "Step placeholder",
       "Step placeholder",

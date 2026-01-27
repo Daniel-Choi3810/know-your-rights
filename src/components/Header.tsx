@@ -4,7 +4,11 @@ import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
 
-export function Header() {
+interface HeaderProps {
+  title: string;
+}
+
+export function Header({ title }: HeaderProps) {
   const { largeTextMode, toggleLargeTextMode } = useAccessibility();
   const headingClass = getTextSizeClass("heading", largeTextMode);
 
@@ -20,7 +24,7 @@ export function Header() {
       <div className="mx-auto max-w-md px-4 py-2 sm:max-w-2xl sm:px-6">
         <div className="flex items-center justify-between gap-3">
           <h1 className={cn("font-semibold text-foreground", headingClass)}>
-            Know Your Rights
+            {title}
           </h1>
 
           <div className="flex items-center gap-2">
