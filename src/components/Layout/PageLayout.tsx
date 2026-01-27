@@ -15,7 +15,7 @@ interface PageLayoutProps {
  */
 export function PageLayout({ children }: PageLayoutProps) {
   return (
-    <div className="flex min-h-[100dvh] flex-col bg-background text-foreground font-sans">
+    <div className="flex min-h-dvh flex-col bg-background text-foreground font-sans">
       {/* Content wrapper with bottom padding for nav + safe area + breathing room */}
       <div className="flex-1 pb-[calc(4rem+env(safe-area-inset-bottom)+1rem)]">
         {children}
