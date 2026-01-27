@@ -30,7 +30,7 @@ export function ScenarioGroup({
     <section>
       <h3
         className={cn(
-          "text-muted-foreground text-gray-500 mb-4 flex items-center gap-2",
+          "text-muted-foreground mb-4 flex items-center gap-2",
           headingClass,
         )}
       >

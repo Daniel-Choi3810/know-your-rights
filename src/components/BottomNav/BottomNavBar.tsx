@@ -63,7 +63,7 @@ export function BottomNavBar() {
       className={cn(
         "fixed inset-x-0 bottom-0 z-50",
         // Softened border (50% opacity) reduces visual boxing
-        "border-t border-border/50 bg-white shadow-lg",
+        "border-t border-border/50 bg-background shadow-lg",
         // Consistent height with safe area padding
         "h-16 pb-[env(safe-area-inset-bottom)]",
       )}

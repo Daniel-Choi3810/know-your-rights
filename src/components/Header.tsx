@@ -36,7 +36,7 @@ export function Header({ title, statusVariant = "default" }: HeaderProps) {
                 "font-medium rounded-md",
                 statusVariant === "muted"
                   ? "text-xs text-muted-foreground/60 border-border/50"
-                  : "text-xs text-muted-foreground border-gray-300",
+                  : "text-xs text-muted-foreground border-border/50",
               )}
             >
               ✓ Offline
