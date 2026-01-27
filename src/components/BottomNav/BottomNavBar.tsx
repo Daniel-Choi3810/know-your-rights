@@ -15,10 +15,10 @@ import { cn } from "@/lib/utils";
 const NAV_ITEMS: readonly NavItem[] = [
   { id: "home", label: "Home", icon: HomeIcon, path: ROUTES.home },
   {
-    id: "scenarios",
+    id: "situations",
     label: "Search",
     icon: SearchIcon,
-    path: ROUTES.scenarios,
+    path: ROUTES.situations,
   },
   {
     id: "quick-rights",

@@ -19,7 +19,7 @@ export const INFO_SECTIONS: readonly InfoSectionData[] = [
     variant: "default",
     items: [
       {
-        text: "Step-by-step guidance for interactions with law enforcement across different scenarios.",
+        text: "Step-by-step guidance for interactions with law enforcement across different situations.",
       },
       {
         text: "Copyable scripts and talking points to use in high-stress situations.",

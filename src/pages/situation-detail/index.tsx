@@ -13,24 +13,24 @@ import {
   RightsSection,
   ActionButtons,
 } from "./components";
-import { SCENARIO_DATA, DEFAULT_SCENARIO_ID } from "./constants";
+import { SITUATION_DATA, DEFAULT_SITUATION_ID } from "./constants";
 import { useBackNavigate } from "@/lib/hooks/useBackNavigate";
 
-export function ScenarioDetailPage() {
+export function SituationDetailPage() {
   const { params } = useRoute();
   const { go } = useNavigate();
   const handleBack = useBackNavigate();
-  const scenarioId = params.id ?? DEFAULT_SCENARIO_ID;
-  const scenario =
-    SCENARIO_DATA[scenarioId] ?? SCENARIO_DATA[DEFAULT_SCENARIO_ID];
+  const situationId = params.id ?? DEFAULT_SITUATION_ID;
+  const situation =
+    SITUATION_DATA[situationId] ?? SITUATION_DATA[DEFAULT_SITUATION_ID];
 
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
   const [copiedScript, setCopiedScript] = useState<string | null>(null);
 
-  // Reset checklist when scenario changes
+  // Reset checklist when situation changes
   useEffect(() => {
     setCheckedItems({});
-  }, [scenarioId]);
+  }, [situationId]);
 
   const handleToggleChecklistItem = (key: string) => {
     setCheckedItems((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -63,25 +63,25 @@ export function ScenarioDetailPage() {
   return (
     <PageLayout>
       <div className="min-h-screen bg-background text-foreground font-sans">
-        <Header title={scenario.title} onBack={handleBack} />
+        <Header title={situation.title} onBack={handleBack} />
 
         <main className="mx-auto max-w-md px-4 py-6 sm:max-w-2xl sm:px-6 pb-24">
           <Checklist
-            items={scenario.checklist}
+            items={situation.checklist}
             checkedItems={checkedItems}
             onToggle={handleToggleChecklistItem}
-            scenarioId={scenarioId}
+            situationId={situationId}
           />
 
           <ScriptCards
-            scripts={scenario.scripts}
+            scripts={situation.scripts}
             copiedScript={copiedScript}
             onCopy={handleCopyScript}
           />
 
-          <ConditionalAccordion conditionals={scenario.conditionals} />
+          <ConditionalAccordion conditionals={situation.conditionals} />
 
-          <RightsSection rights={scenario.rights} />
+          <RightsSection rights={situation.rights} />
 
           <ActionButtons
             onMoreDetails={handleMoreDetails}

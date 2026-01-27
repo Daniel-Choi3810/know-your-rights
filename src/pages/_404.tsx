@@ -19,7 +19,7 @@ export function NotFoundPage() {
             Go to Home
           </button>
           <button
-            onClick={() => go(ROUTES.scenarios)}
+            onClick={() => go(ROUTES.situations)}
             className="btn-secondary"
           >
             Search situations

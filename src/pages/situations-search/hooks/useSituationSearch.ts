@@ -1,17 +1,17 @@
 import { useMemo } from "preact/hooks";
-import { SCENARIO_CONTEXTS } from "../../scenario-detail/types";
-import type { ScenarioData } from "../../scenario-detail/types";
-import { SCENARIOS_BY_CONTEXT } from "../constants";
+import { SITUATION_CONTEXTS } from "../../situation-detail/types";
+import type { SituationData } from "../../situation-detail/types";
+import { SITUATIONS_BY_CONTEXT } from "../constants";
 
-interface UseScenarioSearchResult {
-  filteredScenarios: Record<string, ScenarioData[]>;
+interface UseSituationSearchResult {
+  filteredSituations: Record<string, SituationData[]>;
   hasResults: boolean;
   totalResults: number;
 }
 
 /**
  * Simple synonyms map to improve search matching.
- * Maps common user terms to scenario-relevant keywords.
+ * Maps common user terms to situation-relevant keywords.
  */
 const SYNONYMS: Record<string, string[]> = {
   cop: ["police", "officer", "law enforcement"],
@@ -46,47 +46,60 @@ function expandQuery(query: string): string[] {
 }
 
 /**
- * Hook to filter scenarios based on search query.
+ * Hook to filter situations based on search query.
  * Searches across title, context label, checklist items, scripts, and conditionals.
  */
-export function useScenarioSearch(searchQuery: string): UseScenarioSearchResult {
-  const filteredScenarios = useMemo(() => {
+export function useSituationSearch(
+  searchQuery: string,
+): UseSituationSearchResult {
+  const filteredSituations = useMemo(() => {
     const trimmedQuery = searchQuery.trim();
 
     if (!trimmedQuery) {
-      return SCENARIOS_BY_CONTEXT;
+      return SITUATIONS_BY_CONTEXT;
     }
 
     const baseQuery = trimmedQuery.toLowerCase();
     const queries = expandQuery(baseQuery);
-    const filtered: Record<string, ScenarioData[]> = {};
+    const filtered: Record<string, SituationData[]> = {};
 
-    Object.entries(SCENARIOS_BY_CONTEXT).forEach(([context, scenarios]) => {
-      const matches = scenarios.filter((scenario) => {
+    Object.entries(SITUATIONS_BY_CONTEXT).forEach(([context, situations]) => {
+      const matches = situations.filter((situation) => {
         // Check if any query variant matches
         return queries.some((query) => {
           // Check title
-          if (scenario.title.toLowerCase().includes(query)) return true;
+          if (situation.title.toLowerCase().includes(query)) return true;
 
           // Check context label
-          const contextLabel = SCENARIO_CONTEXTS[context];
+          const contextLabel = SITUATION_CONTEXTS[context];
           if (contextLabel?.toLowerCase().includes(query)) return true;
 
           // Check checklist items
-          if (scenario.checklist.some((item) => item.toLowerCase().includes(query))) {
+          if (
+            situation.checklist.some((item) =>
+              item.toLowerCase().includes(query),
+            )
+          ) {
             return true;
           }
 
           // Check scripts
-          if (scenario.scripts.some((script) => script.toLowerCase().includes(query))) {
+          if (
+            situation.scripts.some((script) =>
+              script.toLowerCase().includes(query),
+            )
+          ) {
             return true;
           }
 
           // Check conditionals headings and steps
-          if (scenario.conditionals.some((cond) =>
-            cond.heading.toLowerCase().includes(query) ||
-            cond.steps.some((step) => step.toLowerCase().includes(query))
-          )) {
+          if (
+            situation.conditionals.some(
+              (cond) =>
+                cond.heading.toLowerCase().includes(query) ||
+                cond.steps.some((step) => step.toLowerCase().includes(query)),
+            )
+          ) {
             return true;
           }
 
@@ -102,11 +115,11 @@ export function useScenarioSearch(searchQuery: string): UseScenarioSearchResult 
     return filtered;
   }, [searchQuery]);
 
-  const hasResults = Object.keys(filteredScenarios).length > 0;
-  const totalResults = Object.values(filteredScenarios).reduce(
-    (sum, scenarios) => sum + scenarios.length,
-    0
+  const hasResults = Object.keys(filteredSituations).length > 0;
+  const totalResults = Object.values(filteredSituations).reduce(
+    (sum, situations) => sum + situations.length,
+    0,
   );
 
-  return { filteredScenarios, hasResults, totalResults };
+  return { filteredSituations: filteredSituations, hasResults, totalResults };
 }

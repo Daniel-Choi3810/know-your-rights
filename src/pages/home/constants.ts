@@ -6,9 +6,9 @@ import {
   HandHelping as HandHelpingIcon,
   AlertTriangle as AlertTriangleIcon,
 } from "lucide-react";
-import type { Scenario } from "./components/ScenarioButton";
+import type { Situation } from "./components/SituationButton";
 
-export const SCENARIOS: readonly Scenario[] = [
+export const SITUATIONS: readonly Situation[] = [
   {
     id: "door",
     title: "Someone at the door",

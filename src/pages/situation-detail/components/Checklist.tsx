@@ -11,14 +11,14 @@ interface ChecklistProps {
   items: string[];
   checkedItems: Record<string, boolean>;
   onToggle: (key: string) => void;
-  scenarioId: string;
+  situationId: string;
 }
 
 export function Checklist({
   items,
   checkedItems,
   onToggle,
-  scenarioId,
+  situationId,
 }: ChecklistProps) {
   const { largeTextMode } = useAccessibility();
   const headingClass = getTextSizeClass("heading", largeTextMode);
@@ -42,7 +42,7 @@ export function Checklist({
 
       <div className="space-y-2" role="group" aria-label="Checklist steps">
         {items.map((item, idx) => {
-          const key = `${scenarioId}-${idx}`;
+          const key = `${situationId}-${idx}`;
           const isChecked = !!checkedItems[key];
           const checkboxId = `checkbox-${key}`;
 

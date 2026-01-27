@@ -6,26 +6,26 @@ import { Header } from "@/components/Header/Header";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
-import type { ScenarioContext } from "../scenario-detail/types";
+import type { SituationContext } from "../situation-detail/types";
 
-import { SearchBar, ScenarioGroup, EmptyState } from "./components";
-import { useScenarioSearch } from "./hooks/useScenarioSearch";
+import { SearchBar, SituationGroup, EmptyState } from "./components";
+import { useSituationSearch } from "./hooks/useSituationSearch";
 import { useHomeNavigate } from "@/lib/hooks/useHomeNavigate";
 import { BackButton } from "@/components/BackButton";
 
-export default function ScenariosIndexPage() {
+export default function SituationsIndexPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const { go } = useNavigate();
   const handleHome = useHomeNavigate();
   const { largeTextMode } = useAccessibility();
   const captionClass = getTextSizeClass("caption", largeTextMode);
 
-  const { filteredScenarios, hasResults, totalResults } =
-    useScenarioSearch(searchQuery);
+  const { filteredSituations, hasResults, totalResults } =
+    useSituationSearch(searchQuery);
 
-  const handleScenarioSelect = useCallback(
+  const handleSituationSelect = useCallback(
     (id: string) => {
-      go(ROUTES.scenarioDetail(id));
+      go(ROUTES.situationDetail(id));
     },
     [go],
   );
@@ -53,14 +53,16 @@ export default function ScenariosIndexPage() {
           )}
           {hasResults ? (
             <div className="space-y-8">
-              {Object.entries(filteredScenarios).map(([context, scenarios]) => (
-                <ScenarioGroup
-                  key={context}
-                  context={context as ScenarioContext}
-                  scenarios={scenarios}
-                  onScenarioSelect={handleScenarioSelect}
-                />
-              ))}
+              {Object.entries(filteredSituations).map(
+                ([context, situations]) => (
+                  <SituationGroup
+                    key={context}
+                    context={context as SituationContext}
+                    situations={situations}
+                    onSituationSelect={handleSituationSelect}
+                  />
+                ),
+              )}
             </div>
           ) : (
             <EmptyState onSuggestionClick={handleSearchChange} />
