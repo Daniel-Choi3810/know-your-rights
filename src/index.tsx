@@ -5,12 +5,12 @@ import { AccessibilityProvider } from "./context/AccessibilityContext";
 import { HomePage } from "./pages/home";
 import { NotFoundPage } from "./pages/_404";
 import { ScenarioDetailPage } from "./pages/scenario-detail";
-import { ResourcesPage } from "./pages/resources";
 import { SettingsPage } from "./pages/settings";
 import { ROUTES } from "./lib/routes";
 import "./style.css";
 import ScenariosIndexPage from "./pages/scenarios-index";
 import QuickRightsPage from "./pages/quick-rights";
+import ResourcesPage from "./pages/resources";
 
 export function App() {
   return (

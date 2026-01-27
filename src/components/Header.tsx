@@ -30,7 +30,7 @@ export function Header({ title }: HeaderProps) {
           <div className="flex items-center gap-2">
             <Badge
               variant="outline"
-              className="text-xs font-medium text-muted-foreground border-border/50"
+              className="text-xs font-medium rounded-md text-muted-foreground border-gray-300"
             >
               ✓ Offline
             </Badge>
