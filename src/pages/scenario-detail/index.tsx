@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRoute } from "preact-iso";
 
 import { PageLayout } from "@/components/Layout/PageLayout";
-import { useNavigate } from "@/lib/useNavigate";
+import { useNavigate } from "@/lib/hooks/useNavigate";
 import { ROUTES } from "@/lib/routes";
 
 import {
@@ -14,11 +14,12 @@ import {
   ActionButtons,
 } from "./components";
 import { SCENARIO_DATA, DEFAULT_SCENARIO_ID } from "./constants";
+import { useBackNavigate } from "@/lib/hooks/useBackNavigate";
 
 export function ScenarioDetailPage() {
   const { params } = useRoute();
   const { go } = useNavigate();
-
+  const handleBack = useBackNavigate();
   const scenarioId = params.id ?? DEFAULT_SCENARIO_ID;
   const scenario =
     SCENARIO_DATA[scenarioId] ?? SCENARIO_DATA[DEFAULT_SCENARIO_ID];
@@ -30,14 +31,6 @@ export function ScenarioDetailPage() {
   useEffect(() => {
     setCheckedItems({});
   }, [scenarioId]);
-
-  const handleBack = () => {
-    if (window.history.length > 1) {
-      history.back();
-    } else {
-      go(ROUTES.home);
-    }
-  };
 
   const handleToggleChecklistItem = (key: string) => {
     setCheckedItems((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -60,6 +53,7 @@ export function ScenarioDetailPage() {
   const handleEmergencyChecklist = () => {
     go(ROUTES.quickRights);
   };
+
   useEffect(() => {
     if (!copiedScript) return;
     const timer = setTimeout(() => setCopiedScript(null), 2000);
@@ -92,6 +86,7 @@ export function ScenarioDetailPage() {
           <ActionButtons
             onMoreDetails={handleMoreDetails}
             onEmergencyChecklist={handleEmergencyChecklist}
+            onBack={handleBack}
           />
         </main>
       </div>

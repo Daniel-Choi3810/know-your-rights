@@ -34,6 +34,7 @@ export function RightsSection({ rights }: RightsSectionProps) {
             "px-4 py-3",
             "transition-colors motion-reduce:transition-none",
             "hover:bg-muted/20",
+            "bg-card",
             "focus-visible:outline-none focus-visible:ring-2",
             "focus-visible:ring-primary focus-visible:ring-offset-2",
             isOpen && "border-b border-border/20",

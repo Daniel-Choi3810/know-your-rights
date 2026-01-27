@@ -1,16 +1,20 @@
+import { ChevronLeft as ChevronLeftIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
+import { BackButton } from "@/components/BackButton";
 
 interface ActionButtonsProps {
   onMoreDetails: () => void;
   onEmergencyChecklist: () => void;
+  onBack: () => void;
 }
 
 export function ActionButtons({
   onMoreDetails,
   onEmergencyChecklist,
+  onBack,
 }: ActionButtonsProps) {
   const { largeTextMode } = useAccessibility();
   const captionClass = getTextSizeClass("caption", largeTextMode);
@@ -23,9 +27,9 @@ export function ActionButtons({
           variant="outline"
           onClick={onMoreDetails}
           className={cn(
-            "flex-1 h-9 border-border/30 text-muted-foreground",
+            "flex-1 min-h-11 border-border/30 text-muted-foreground",
             "hover:bg-muted/50 hover:text-foreground",
-            captionClass
+            captionClass,
           )}
         >
           More details
@@ -35,14 +39,17 @@ export function ActionButtons({
           variant="ghost"
           onClick={onEmergencyChecklist}
           className={cn(
-            "flex-1 h-9 text-muted-foreground",
+            "flex-1 min-h-11 text-muted-foreground",
             "hover:bg-muted/50 hover:text-foreground",
-            captionClass
+            captionClass,
           )}
         >
-          Emergency checklist
+          Key rights overview
         </Button>
       </div>
+
+      {/* Bottom back button for users who scroll to end */}
+      <BackButton onBack={onBack} />
     </div>
   );
 }

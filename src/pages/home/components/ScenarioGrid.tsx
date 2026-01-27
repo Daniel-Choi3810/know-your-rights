@@ -19,9 +19,9 @@ export function ScenarioGrid({
   const headingClass = getTextSizeClass("heading", largeTextMode);
 
   return (
-    <section aria-labelledby="scenarios-heading">
+    <section aria-labelledby="situations-heading">
       <h2
-        id="scenarios-heading"
+        id="situations-heading"
         className={cn("font-semibold text-foreground mb-4", headingClass)}
       >
         What's happening right now?
@@ -43,7 +43,7 @@ export function ScenarioGrid({
         onClick={onViewAll}
         className="w-full mt-4 justify-center py-3 font-medium text-primary hover:bg-muted/50"
       >
-        Browse all scenarios →
+        See all situations →
       </Button>
     </section>
   );

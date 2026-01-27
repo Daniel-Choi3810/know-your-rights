@@ -1,3 +1,5 @@
+import { useCallback } from "preact/hooks";
+
 /**
  * Centralized route definitions to avoid magic strings throughout the app.
  */

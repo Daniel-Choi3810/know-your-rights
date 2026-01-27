@@ -1,8 +1,9 @@
 import { Badge } from "@/components/ui/badge";
-import { ChevronLeft, Type as TypeIcon } from "lucide-react";
+import { ChevronLeft as ChevronLeftIcon } from "lucide-react";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
+import { TextToggle } from "@/components/Header/TextToggle";
 
 interface HeaderProps {
   title: string;
@@ -10,7 +11,7 @@ interface HeaderProps {
 }
 
 export function Header({ title, onBack }: HeaderProps) {
-  const { largeTextMode, toggleLargeTextMode } = useAccessibility();
+  const { largeTextMode } = useAccessibility();
   const headingClass = getTextSizeClass("heading", largeTextMode);
 
   return (
@@ -21,22 +22,26 @@ export function Header({ title, onBack }: HeaderProps) {
         "shadow-sm",
       )}
     >
-      <div className="mx-auto max-w-md px-4 py-2 sm:max-w-2xl sm:px-6">
+      <div className="mx-auto max-w-md px-4 py-2 sm:max-w-2xl sm:pr-6">
         <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-1 flex-1 min-w-0">
+          <div className="flex items-center justify-start gap-1 flex-1 min-w-0">
+            {/* Back button with visible text label */}
             <button
               type="button"
               onClick={onBack}
-              aria-label="Go back"
+              aria-label="Go back to search"
               className={cn(
-                "p-1.5 -ml-1.5 rounded-md shrink-0",
+                "min-h-11 px-2 -ml-2 rounded-md shrink-0",
+                "flex items-center gap-0.5",
+                "text-muted-foreground font-medium text-sm",
                 "transition-colors motion-reduce:transition-none",
-                "hover:bg-muted active:bg-muted/70",
+                "hover:bg-muted hover:text-foreground active:bg-muted/70",
                 "focus-visible:outline-none focus-visible:ring-2",
                 "focus-visible:ring-primary focus-visible:ring-offset-2",
               )}
             >
-              <ChevronLeft className="h-6 w-6" aria-hidden="true" />
+              <ChevronLeftIcon className="h-5 w-5" aria-hidden="true" />
+              <span>Back</span>
             </button>
             <h2
               className={cn(
@@ -48,40 +53,14 @@ export function Header({ title, onBack }: HeaderProps) {
             </h2>
           </div>
 
-          <div className="flex gap-2 items-center shrink-0">
+          <div className="flex gap-6 items-center shrink-0">
             <Badge
               variant="outline"
-              className="text-xs font-medium rounded-md text-muted-foreground border-gray-300"
+              className="text-xs font-medium rounded-md text-muted-foreground border-border/50"
             >
               ✓ Offline
             </Badge>
-
-            <button
-              type="button"
-              onClick={toggleLargeTextMode}
-              aria-label={
-                largeTextMode
-                  ? "Disable large text mode"
-                  : "Enable large text mode"
-              }
-              aria-pressed={largeTextMode}
-              className={cn(
-                "rounded-md p-1.5",
-                "transition-colors motion-reduce:transition-none",
-                "hover:bg-muted active:bg-muted/70",
-                "focus-visible:outline-none focus-visible:ring-2",
-                "focus-visible:ring-primary focus-visible:ring-offset-2",
-                largeTextMode && "bg-muted",
-              )}
-            >
-              <TypeIcon
-                className={cn(
-                  "h-4 w-4",
-                  largeTextMode ? "text-primary" : "text-muted-foreground",
-                )}
-                aria-hidden="true"
-              />
-            </button>
+            <TextToggle />
           </div>
         </div>
       </div>

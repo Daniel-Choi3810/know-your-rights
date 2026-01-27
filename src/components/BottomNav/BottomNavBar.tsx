@@ -1,6 +1,6 @@
 import {
   Home as HomeIcon,
-  Grid2X2 as GridIcon,
+  Search as SearchIcon,
   Shield as ShieldIcon,
   BookOpen as BookIcon,
   Info as InfoIcon,
@@ -8,7 +8,7 @@ import {
 
 import { BottomNavItem } from "./BottomNavItem";
 import type { NavId, NavItem } from "@/types/navigation";
-import { useNavigate } from "@/lib/useNavigate";
+import { useNavigate } from "@/lib/hooks/useNavigate";
 import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
@@ -16,13 +16,13 @@ const NAV_ITEMS: readonly NavItem[] = [
   { id: "home", label: "Home", icon: HomeIcon, path: ROUTES.home },
   {
     id: "scenarios",
-    label: "Scenarios",
-    icon: GridIcon,
+    label: "Search",
+    icon: SearchIcon,
     path: ROUTES.scenarios,
   },
   {
     id: "quick-rights",
-    label: "Quick Rights",
+    label: "Rights",
     icon: ShieldIcon,
     path: ROUTES.quickRights,
   },
@@ -62,8 +62,9 @@ export function BottomNavBar() {
       aria-label="Primary navigation"
       className={cn(
         "fixed inset-x-0 bottom-0 z-50",
-        // Softened border (50% opacity) reduces visual boxing
-        "border-t border-border/50 bg-background shadow-lg",
+        // Stronger border + subtle shadow for better visibility
+        "border-t border-border bg-background/98 backdrop-blur-sm",
+        "shadow-[0_-2px_10px_rgba(0,0,0,0.08)]",
         // Consistent height with safe area padding
         "h-16 pb-[env(safe-area-inset-bottom)]",
       )}

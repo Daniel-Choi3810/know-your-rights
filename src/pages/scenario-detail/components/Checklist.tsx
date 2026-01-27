@@ -1,4 +1,8 @@
-import { AlertCircle, ArrowDown, CheckCircle2 } from "lucide-react";
+import {
+  AlertCircle as AlertCircleIcon,
+  ArrowDown as ArrowDownIcon,
+  CheckCircle2 as CheckCircle2Icon,
+} from "lucide-react";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
@@ -21,24 +25,26 @@ export function Checklist({
   const bodyClass = getTextSizeClass("body", largeTextMode);
 
   return (
-    <section className="mb-10">
+    <section className="mb-10" aria-labelledby="checklist-heading">
       <h2
+        id="checklist-heading"
         className={cn(
           "font-semibold text-foreground mb-4 flex items-center gap-2",
           headingClass,
         )}
       >
-        <AlertCircle
+        <AlertCircleIcon
           className="h-5 w-5 text-primary shrink-0"
           aria-hidden="true"
         />
         What to do right now
       </h2>
 
-      <div className="space-y-2">
+      <div className="space-y-2" role="group" aria-label="Checklist steps">
         {items.map((item, idx) => {
           const key = `${scenarioId}-${idx}`;
           const isChecked = !!checkedItems[key];
+          const checkboxId = `checkbox-${key}`;
 
           return (
             <div key={key} className="grid grid-cols-[1.5rem_1fr] items-center">
@@ -53,7 +59,7 @@ export function Checklist({
                   {idx + 1}
                 </span>
                 {idx + 1 < items.length && (
-                  <ArrowDown
+                  <ArrowDownIcon
                     strokeWidth={3}
                     size={12}
                     className="text-muted-foreground"
@@ -61,10 +67,13 @@ export function Checklist({
                   />
                 )}
               </div>
+              {/* Using role="checkbox" with aria-checked for proper state announcement */}
               <button
                 type="button"
+                id={checkboxId}
                 onClick={() => onToggle(key)}
-                aria-pressed={isChecked}
+                role="checkbox"
+                aria-checked={isChecked}
                 aria-label={`Step ${idx + 1}: ${item}`}
                 className={cn(
                   "text-left p-4 rounded-lg",
@@ -78,12 +87,9 @@ export function Checklist({
                     : "bg-card border border-border/50",
                 )}
               >
-                <span className="shrink-0 mt-0.5">
+                <span className="shrink-0 mt-0.5" aria-hidden="true">
                   {isChecked ? (
-                    <CheckCircle2
-                      className="h-5 w-5 text-primary"
-                      aria-hidden="true"
-                    />
+                    <CheckCircle2Icon className="h-5 w-5 text-primary" />
                   ) : (
                     <span className="inline-flex h-5 w-5 rounded-full border border-border bg-background" />
                   )}
