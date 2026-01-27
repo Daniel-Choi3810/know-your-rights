@@ -13,7 +13,9 @@ In high-stress encounters, people need clear answers to "what do I do right now?
 
 ## Features
 
-- **Scenario Guides**: Actionable steps for encounters with law enforcement
+- **Scenario Guides**: Actionable step-by-step checklists with numbered items
+- **Searchable Index**: Find scenarios quickly with real-time search
+- **Copyable Scripts**: Tap-to-copy phrases with visual feedback
 - **Quick Rights**: 2-minute condensed guide for immediate reference
 - **Multilingual**: English and Spanish support
 - **Offline-First**: Full functionality without internet connection
@@ -68,15 +70,22 @@ npm run dev
 src/
 ├── components/          # Reusable UI components
 │   ├── BottomNav/       # Bottom navigation
+│   ├── Header/          # Shared header component
 │   ├── Layout/          # Page layout wrapper
 │   └── ui/              # shadcn/ui components
 ├── context/             # React contexts (accessibility)
 ├── lib/                 # Utilities (routes, text sizing, etc.)
 ├── pages/               # Route-level components
-│   ├── home/            # Scenario picker
-│   │   └── components/  # Page-specific components
-│   ├── scenarios-index/
-│   ├── scenario-detail/
+│   ├── home/            # Scenario picker with grid
+│   │   ├── components/  # ScenarioGrid, QuickRightsCard, etc.
+│   │   └── constants.ts # Scenario data
+│   ├── scenarios-index/ # Searchable scenario list
+│   │   ├── components/  # SearchBar, ScenarioCard, ScenarioGroup
+│   │   ├── hooks/       # useScenarioSearch
+│   │   └── constants.ts # Pre-computed data
+│   ├── scenario-detail/ # Individual scenario view
+│   │   ├── components/  # Checklist, ScriptCards, RightsSection
+│   │   └── hooks/       # useCopyToClipboard
 │   ├── quick-rights/
 │   ├── resources/
 │   └── settings/

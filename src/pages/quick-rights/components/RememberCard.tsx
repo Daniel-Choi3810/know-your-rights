@@ -1,0 +1,46 @@
+import { AlertCircle, CheckCircle2 } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { useAccessibility } from "@/context/AccessibilityContext";
+import { getTextSizeClass } from "@/lib/textSize";
+import { cn } from "@/lib/utils";
+
+interface RememberCardProps {
+  reminders: readonly string[];
+}
+
+export function RememberCard({ reminders }: RememberCardProps) {
+  const { largeTextMode } = useAccessibility();
+  const headingClass = getTextSizeClass("title", largeTextMode);
+  const bodyClass = getTextSizeClass("body", largeTextMode);
+
+  return (
+    <section className="mb-4">
+      <Card className="p-6 border border-primary/20 bg-primary/5">
+        <h3
+          className={cn(
+            "font-bold text-primary mb-4 flex items-center gap-2",
+            headingClass
+          )}
+        >
+          <AlertCircle className="h-6 w-6" aria-hidden="true" />
+          Remember This
+        </h3>
+
+        <ul className="space-y-3">
+          {reminders.map((reminder) => (
+            <li
+              key={reminder}
+              className={cn("flex gap-3 text-foreground", bodyClass)}
+            >
+              <CheckCircle2
+                className="h-5 w-5 text-primary flex-shrink-0 mt-0.5"
+                aria-hidden="true"
+              />
+              <span>{reminder}</span>
+            </li>
+          ))}
+        </ul>
+      </Card>
+    </section>
+  );
+}
