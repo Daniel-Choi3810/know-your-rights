@@ -37,7 +37,7 @@ export function WarrantGrid({ items }: WarrantGridProps) {
               "hover:bg-card/70",
             )}
           >
-            <div className="space-y-1">
+            <div className="space-y-0.5">
               <h3 className={cn("font-semibold text-foreground", bodyClass)}>
                 {item.title}
               </h3>

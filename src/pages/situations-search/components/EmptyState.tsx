@@ -1,4 +1,4 @@
-import { AlertTriangle } from "lucide-react";
+import { Search as SearchIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
@@ -17,14 +17,14 @@ export function EmptyState({ onSuggestionClick }: EmptyStateProps) {
   return (
     <div className="flex flex-col items-center justify-center py-12 text-center">
       <div className="mb-4 p-3 rounded-full bg-muted">
-        <AlertTriangle
+        <SearchIcon
           className="h-6 w-6 text-muted-foreground"
           aria-hidden="true"
         />
       </div>
 
       <h2 className={cn("font-semibold text-foreground mb-2", headingClass)}>
-        No matching scenarios
+        No matching situations
       </h2>
 
       <p className={cn("text-muted-foreground mb-6", bodyClass)}>
@@ -39,7 +39,7 @@ export function EmptyState({ onSuggestionClick }: EmptyStateProps) {
             variant="outline"
             size="sm"
             onClick={() => onSuggestionClick(query)}
-            className="text-xs"
+            className="min-h-11 text-sm"
           >
             {label}
           </Button>

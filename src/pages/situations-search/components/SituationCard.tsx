@@ -2,13 +2,13 @@ import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
 
-interface ScenarioCardProps {
+interface SituationCardProps {
   title: string;
   preview: string;
   onClick: () => void;
 }
 
-export function ScenarioCard({ title, preview, onClick }: ScenarioCardProps) {
+export function SituationCard({ title, preview, onClick }: SituationCardProps) {
   const { largeTextMode } = useAccessibility();
   const bodyClass = getTextSizeClass("body", largeTextMode);
 
@@ -24,7 +24,7 @@ export function ScenarioCard({ title, preview, onClick }: ScenarioCardProps) {
         "active:scale-[0.98]",
         "focus-visible:outline-none focus-visible:ring-2",
         "focus-visible:ring-primary focus-visible:ring-offset-2",
-        "group"
+        "group",
       )}
     >
       <p
@@ -32,7 +32,7 @@ export function ScenarioCard({ title, preview, onClick }: ScenarioCardProps) {
           "font-medium text-foreground leading-tight",
           "transition-colors motion-reduce:transition-none",
           "group-hover:text-primary",
-          bodyClass
+          bodyClass,
         )}
       >
         {title}

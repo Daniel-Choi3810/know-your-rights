@@ -35,27 +35,27 @@ export function BottomNavItem({
           : "text-muted-foreground hover:text-foreground hover:bg-muted/50 active:bg-muted"
       )}
     >
-      {/* Active indicator bar */}
+      {/* Filled pill background for active state (not color-only) */}
       {isActive && (
         <span
           aria-hidden="true"
           className={cn(
-            "absolute top-0 left-1/2 h-1 w-8",
-            "-translate-x-1/2 rounded-b-full bg-primary",
-            // Animate indicator appearance, respect reduced motion
+            "absolute inset-x-2 top-1 bottom-1 rounded-lg",
+            "bg-primary/10",
+            // Animate appearance, respect reduced motion
             "motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200"
           )}
         />
       )}
 
       <Icon
-        className="h-6 w-6"
+        className="relative h-6 w-6"
         strokeWidth={isActive ? 2.5 : 2}
         aria-hidden="true"
       />
       <span
         className={cn(
-          "mt-1 text-[11px] whitespace-nowrap",
+          "relative mt-1 text-[11px] whitespace-nowrap",
           isActive ? "font-semibold" : "font-medium"
         )}
       >
