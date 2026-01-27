@@ -6,9 +6,11 @@ import { cn } from "@/lib/utils";
 
 interface HeaderProps {
   title: string;
+  /** Use "muted" for secondary pages like About where status is less important */
+  statusVariant?: "default" | "muted";
 }
 
-export function Header({ title }: HeaderProps) {
+export function Header({ title, statusVariant = "default" }: HeaderProps) {
   const { largeTextMode, toggleLargeTextMode } = useAccessibility();
   const headingClass = getTextSizeClass("heading", largeTextMode);
 
@@ -30,7 +32,12 @@ export function Header({ title }: HeaderProps) {
           <div className="flex items-center gap-2">
             <Badge
               variant="outline"
-              className="text-xs font-medium rounded-md text-muted-foreground border-gray-300"
+              className={cn(
+                "font-medium rounded-md",
+                statusVariant === "muted"
+                  ? "text-xs text-muted-foreground/60 border-border/50"
+                  : "text-xs text-muted-foreground border-gray-300"
+              )}
             >
               ✓ Offline
             </Badge>

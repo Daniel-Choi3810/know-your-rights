@@ -58,8 +58,18 @@ src/
 │   │   ├── hooks/       # useCopyToClipboard
 │   │   ├── types.ts     # ScenarioData, ScenarioContext types
 │   │   └── index.tsx
-│   ├── quick-rights/
-│   ├── resources/
+│   ├── quick-rights/    # Condensed rights reference
+│   │   ├── components/  # RightsList, WarrantGrid, RememberCard
+│   │   ├── constants.ts # CORE_RIGHTS, SEARCHES_AND_WARRANTS, REMINDERS
+│   │   └── index.tsx
+│   ├── resources/       # External help and organizations
+│   │   ├── components/  # ResourceCard, ResourceSection, OfflineNotice
+│   │   ├── constants.ts # RESOURCE_SECTIONS data
+│   │   └── index.tsx
+│   ├── about/           # App info, privacy, sources, feedback
+│   │   ├── components/  # InfoSection, SourcesSection, FeedbackSection, EmergencyNotice
+│   │   ├── constants.ts # INFO_SECTIONS, SOURCES, CONTACT_EMAIL
+│   │   └── index.tsx
 │   └── settings/
 ├── types/               # TypeScript type definitions
 ├── index.tsx            # App entry point
@@ -206,8 +216,17 @@ interface Scenario {
 | `RightsSection` | Collapsible rights reference | ✅ Done |
 | `ConditionalAccordion` | Expandable conditional branches | ✅ Done |
 | `ActionButtons` | Emergency hotline + share buttons | ✅ Done |
+| `RightsList` | Core rights list with dividers | ✅ Done |
+| `WarrantGrid` | 2-column search/warrant cards | ✅ Done |
+| `RememberCard` | Highlighted reminder callout | ✅ Done |
+| `ResourceCard` | Resource with call/website actions | ✅ Done |
+| `ResourceSection` | Grouped resources with header | ✅ Done |
+| `OfflineNotice` | Offline warning banner | ✅ Done |
+| `InfoSection` | Reusable card with icon list (about page) | ✅ Done |
+| `SourcesSection` | Last reviewed + sources list | ✅ Done |
+| `FeedbackSection` | Contact card with email action | ✅ Done |
+| `EmergencyNotice` | Emergency services callout | ✅ Done |
 | `LanguageSwitcher` | Toggle English/Spanish | 🔲 Todo |
-| `ResourceListItem` | Hotline/link/address display | 🔲 Todo |
 | `UpdateBanner` | "New content available" notification | 🔲 Todo |
 | `SafetyNoticeModal` | First-launch disclaimer | 🔲 Todo |
 
@@ -241,30 +260,43 @@ interface Scenario {
 - **Action Buttons**: Emergency hotline + share buttons at bottom
 
 ### Quick Rights (`/quick-rights`)
-Condensed "in the moment" guide:
-- You can remain silent
-- You can refuse consent to search
-- Ask if you are free to leave
-- Do not sign documents you don't understand
-- Ask for an attorney
-
-Features: Large copy buttons, "Show on screen" large text mode
+Condensed "in the moment" guide with three sections:
+- **Core Rights**: 6 fundamental rights (silence, refuse searches, attorney, etc.)
+- **Searches & Warrants**: 2-column grid explaining warrant requirements
+- **Remember This**: Highlighted callout with key reminders
 
 ### Resources (`/resources`)
-- Find legal help
-- Hotlines
-- Preparation checklist
-- Community resources
-- FAQ
+Organized external help with four sections:
+- **Get Help Now**: Emergency legal aid and hotlines
+- **Legal & Advocacy Organizations**: National resources
+- **Preparation & Know-Before**: Educational materials
+- **Community & Support**: Mutual aid and wellness
 
-Mark external links clearly (may not work offline)
+Features:
+- Offline notice banner at top
+- Blue accent on Website links (indicates external navigation)
+- Call buttons remain neutral gray
+- Footer disclaimer
+
+### About (`/about`)
+App information and legal disclaimers with visual hierarchy:
+- **What this app is**: Step-by-step guidance, copyable scripts, offline-first (prominent header)
+- **What this app is not**: Not legal advice disclaimers (muted card variant)
+- **Privacy**: No tracking, no accounts, local storage only
+- **Sources & updates**: Last reviewed date, source organizations
+- **Feedback**: Email contact with distinct tinted card (`bg-primary/5`)
+- **Emergency notice**: 911 callout with destructive accent
+
+Features:
+- Header uses `statusVariant="muted"` for de-emphasized offline badge
+- First section header prominent, subsequent headers muted
+- Feedback card visually distinct for actionable content
 
 ### Settings (`/settings`)
 - Language (English/Spanish)
 - Text size / Large text mode
 - Audio toggle / low-data mode
 - Clear app data (cache reset)
-- About / disclaimers / sources
 
 ## Offline Strategy
 
@@ -326,11 +358,12 @@ npm run test         # Run Vitest tests
 - [x] PageLayout pattern
 - [x] Scenarios index with search
 - [x] Scenario detail page with checklist, scripts, conditionals
+- [x] Quick Rights page with core rights, warrants, reminders
+- [x] Resources page with external help links
+- [x] About page with disclaimers, sources, privacy, feedback
 - [ ] 5-7 scenarios with full content
-- [ ] Quick Rights page content
 - [ ] PWA offline caching (Workbox)
 - [ ] English + Spanish for core screens
-- [ ] Disclaimers and sources
 - [ ] Basic Storybook component library
 
 ### v1.1 (Usability & Trust)

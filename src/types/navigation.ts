@@ -5,7 +5,7 @@ export type NavId =
   | "scenarios"
   | "quick-rights"
   | "resources"
-  | "settings";
+  | "about";
 
 export interface NavItem {
   id: NavId;

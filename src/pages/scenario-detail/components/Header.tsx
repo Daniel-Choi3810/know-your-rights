@@ -51,7 +51,7 @@ export function Header({ title, onBack }: HeaderProps) {
           <div className="flex gap-2 items-center shrink-0">
             <Badge
               variant="outline"
-              className="text-xs font-medium text-muted-foreground border-border/50"
+              className="text-xs font-medium rounded-md text-muted-foreground border-gray-300"
             >
               ✓ Offline
             </Badge>
