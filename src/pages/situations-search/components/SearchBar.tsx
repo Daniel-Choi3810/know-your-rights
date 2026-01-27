@@ -21,7 +21,7 @@ export function SearchBar({ value, onChange }: SearchBarProps) {
     <div
       className={cn(
         // Sticky below the header (header is ~92px with py-6)
-        "sticky top-16 z-10",
+        "sticky sm:top-19 top-22 z-10",
         "bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80",
         "shadow-sm",
       )}
