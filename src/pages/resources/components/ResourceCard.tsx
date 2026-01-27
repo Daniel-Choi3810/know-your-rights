@@ -1,4 +1,7 @@
-import { ExternalLink, Phone } from "lucide-react";
+import {
+  ExternalLink as ExternalLinkIcon,
+  Phone as PhoneIcon,
+} from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
@@ -55,27 +58,27 @@ export function ResourceCard({
         </p>
       )}
 
-      {/* Action buttons */}
+      {/* Action buttons - Call is primary, Website is secondary */}
       <div className="flex gap-2 flex-wrap">
         {phone && (
           <a
             href={`tel:${phone}`}
-            aria-label={`Call ${name}`}
+            aria-label={`Call ${name} now`}
             className={cn(
               "inline-flex items-center justify-center gap-2",
               "min-h-11 px-4 rounded-md",
-              "border border-border/50 bg-transparent",
-              "shadow-xs",
-              "text-foreground font-medium",
+              // Primary filled style for Call button
+              "bg-primary text-primary-foreground font-medium",
+              "shadow-sm",
               "transition-colors motion-reduce:transition-none",
-              "hover:bg-muted hover:border-primary/50",
+              "hover:bg-primary/90",
               "focus-visible:outline-none focus-visible:ring-2",
               "focus-visible:ring-primary focus-visible:ring-offset-2",
               captionClass,
             )}
           >
-            <Phone className="h-4 w-4" aria-hidden="true" />
-            <span>Call</span>
+            <PhoneIcon className="h-4 w-4" aria-hidden="true" />
+            <span>Call now</span>
           </a>
         )}
         {website && (
@@ -83,7 +86,7 @@ export function ResourceCard({
             href={website}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Visit ${name} website`}
+            aria-label={`Visit ${name} website (opens in new tab)`}
             className={cn(
               "inline-flex items-center justify-center gap-2",
               "min-h-11 px-4 rounded-md",
@@ -97,7 +100,7 @@ export function ResourceCard({
               captionClass,
             )}
           >
-            <ExternalLink className="h-4 w-4 text-primary" aria-hidden="true" />
+            <ExternalLinkIcon className="h-4 w-4 text-primary" aria-hidden="true" />
             <span>Website</span>
           </a>
         )}

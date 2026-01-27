@@ -1,6 +1,6 @@
-import type { ScenarioData } from "./types";
+import type { SituationData } from "./types";
 
-export const SCENARIO_DATA: Record<string, ScenarioData> = {
+export const SITUATION_DATA: Record<string, SituationData> = {
   door: {
     title: "Someone at the door",
     context: "home",
@@ -197,4 +197,4 @@ export const SCENARIO_DATA: Record<string, ScenarioData> = {
   },
 };
 
-export const DEFAULT_SCENARIO_ID = "door";
+export const DEFAULT_SITUATION_ID = "door";

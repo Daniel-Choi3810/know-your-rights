@@ -2,7 +2,7 @@ import type { LucideIcon } from "lucide-react";
 
 export type NavId =
   | "home"
-  | "scenarios"
+  | "situations"
   | "quick-rights"
   | "resources"
   | "about";

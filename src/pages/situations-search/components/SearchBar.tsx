@@ -1,9 +1,11 @@
-import { Search, X } from "lucide-react";
+import { Search as SearchIcon, X as XIcon } from "lucide-react";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group";
+import { useAccessibility } from "@/context/AccessibilityContext";
+import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
 
 interface SearchBarProps {
@@ -12,15 +14,24 @@ interface SearchBarProps {
 }
 
 export function SearchBar({ value, onChange }: SearchBarProps) {
+  const { largeTextMode } = useAccessibility();
+  const captionClass = getTextSizeClass("caption", largeTextMode);
+
   return (
     <div
       className={cn(
-        "sticky top-11 z-10",
+        // Sticky below the header (header is ~92px with py-6)
+        "sticky sm:top-19 top-22 z-10",
         "bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80",
-        "shadow-sm"
+        "shadow-sm",
       )}
     >
       <div className="mx-auto max-w-md px-4 py-3 sm:max-w-2xl sm:px-6">
+        {/* Helper text for clarity */}
+        <p className={cn("text-muted-foreground mb-2", captionClass)}>
+          Type a word like "door", "traffic stop", or "work"
+        </p>
+
         <div className="relative">
           <InputGroup
             className={cn(
@@ -31,7 +42,7 @@ export function SearchBar({ value, onChange }: SearchBarProps) {
               "has-[[data-slot=input-group-control]:focus-visible]:ring-2",
               "has-[[data-slot=input-group-control]:focus-visible]:ring-primary",
               "has-[[data-slot=input-group-control]:focus-visible]:ring-offset-2",
-              "has-[[data-slot=input-group-control]:focus-visible]:border-primary/50"
+              "has-[[data-slot=input-group-control]:focus-visible]:border-primary/50",
             )}
           >
             <InputGroupInput
@@ -39,11 +50,12 @@ export function SearchBar({ value, onChange }: SearchBarProps) {
               onChange={(e: Event) =>
                 onChange((e.target as HTMLInputElement).value)
               }
-              aria-label="Search scenarios"
-              placeholder="Search situations (e.g. traffic stop, work, ICE)"
+              aria-label="Search situations"
+              placeholder="Search situations..."
+              enterKeyHint="search"
             />
             <InputGroupAddon>
-              <Search className="h-4 w-4" aria-hidden="true" />
+              <SearchIcon className="h-4 w-4" aria-hidden="true" />
             </InputGroupAddon>
           </InputGroup>
 
@@ -54,15 +66,16 @@ export function SearchBar({ value, onChange }: SearchBarProps) {
               aria-label="Clear search"
               className={cn(
                 "absolute right-10 top-1/2 -translate-y-1/2",
-                "p-1 rounded-md",
+                "min-h-11 min-w-11 p-2 rounded-md",
                 "text-muted-foreground",
                 "transition-colors motion-reduce:transition-none",
                 "hover:bg-muted active:bg-muted/70",
                 "focus-visible:outline-none focus-visible:ring-2",
-                "focus-visible:ring-primary focus-visible:ring-offset-2"
+                "focus-visible:ring-primary focus-visible:ring-offset-2",
               )}
             >
-              <X className="h-4 w-4" aria-hidden="true" />
+              <XIcon className="h-4 w-4" aria-hidden="true" />
+              <span className="sr-only">Clear</span>
             </button>
           )}
         </div>

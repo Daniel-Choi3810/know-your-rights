@@ -1,5 +1,5 @@
 import { PageLayout } from "@/components/Layout/PageLayout";
-import { Header } from "@/components/Header";
+import { Header } from "@/components/Header/Header";
 
 import {
   IntroSection,
@@ -8,11 +8,14 @@ import {
   Disclaimer,
 } from "./components";
 import { RESOURCE_SECTIONS } from "./constants";
+import { useHomeNavigate } from "@/lib/hooks/useHomeNavigate";
+import { BackButton } from "@/components/BackButton";
 
 export default function ResourcesPage() {
+  const handleHome = useHomeNavigate();
   return (
     <PageLayout>
-      <Header title="Resources" />
+      <Header title="Resources" onBack={handleHome} />
 
       <main className="mx-auto max-w-md px-4 py-6 sm:max-w-2xl sm:px-6 pb-24">
         <IntroSection />
@@ -23,6 +26,7 @@ export default function ResourcesPage() {
         ))}
 
         <Disclaimer />
+        <BackButton onBack={handleHome} />
       </main>
     </PageLayout>
   );

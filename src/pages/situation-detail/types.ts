@@ -3,16 +3,16 @@ export interface ConditionalItem {
   steps: string[];
 }
 
-export interface ScenarioData {
+export interface SituationData {
   title: string;
   checklist: string[];
   scripts: string[];
   conditionals: ConditionalItem[];
   rights: string[];
-  context: ScenarioContext;
+  context: SituationContext;
 }
 
-export const SCENARIO_CONTEXTS: Record<string, string> = {
+export const SITUATION_CONTEXTS: Record<string, string> = {
   home: "At home",
   public: "In public",
   vehicle: "In a vehicle",
@@ -21,7 +21,7 @@ export const SCENARIO_CONTEXTS: Record<string, string> = {
   witness: "Helping someone else",
 };
 
-export type ScenarioContext =
+export type SituationContext =
   | "home"
   | "public"
   | "vehicle"

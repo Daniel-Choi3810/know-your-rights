@@ -1,9 +1,9 @@
 import { useCallback } from "preact/hooks";
-import { useNavigate } from "@/lib/useNavigate";
+import { useNavigate } from "@/lib/hooks/useNavigate";
 import { ROUTES } from "@/lib/routes";
 import { PageLayout } from "@/components/Layout/PageLayout";
-import { Header, QuickRightsCard, ScenarioGrid } from "./components";
-import { SCENARIOS } from "./constants";
+import { Header, QuickRightsCard, SituationGrid } from "./components";
+import { SITUATIONS } from "./constants";
 
 export function HomePage() {
   const { go } = useNavigate();
@@ -12,30 +12,30 @@ export function HomePage() {
     go(ROUTES.quickRights);
   }, [go]);
 
-  const handleScenarioSelect = useCallback(
+  const handleSituationSelect = useCallback(
     (id: string) => {
-      go(ROUTES.scenarioDetail(id));
+      go(ROUTES.situationDetail(id));
     },
     [go],
   );
 
-  const handleViewAllScenarios = useCallback(() => {
-    go(ROUTES.scenarios);
+  const handleViewAllSituations = useCallback(() => {
+    go(ROUTES.situations);
   }, [go]);
 
   return (
     <PageLayout>
-      <Header title="Know Your Rights" />
+      <Header title="Know Your Rights" onBack={null} />
 
       <main className="flex-1 mx-auto w-full max-w-md px-4 py-6 sm:max-w-2xl sm:px-6">
         <div className="mb-8">
           <QuickRightsCard onNavigate={handleQuickRightsClick} />
         </div>
 
-        <ScenarioGrid
-          scenarios={SCENARIOS}
-          onScenarioSelect={handleScenarioSelect}
-          onViewAll={handleViewAllScenarios}
+        <SituationGrid
+          situations={SITUATIONS}
+          onSituationSelect={handleSituationSelect}
+          onViewAll={handleViewAllSituations}
         />
 
         {/* Extra breathing room at bottom for short viewports */}

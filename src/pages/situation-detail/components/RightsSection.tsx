@@ -24,7 +24,7 @@ export function RightsSection({ rights }: RightsSectionProps) {
         Reference
       </h3>
 
-      <div className="rounded-lg bg-white border border-border/60 bg-muted/10 overflow-hidden">
+      <div className="rounded-lg border border-border/50 bg-muted/10 overflow-hidden">
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
@@ -34,6 +34,7 @@ export function RightsSection({ rights }: RightsSectionProps) {
             "px-4 py-3",
             "transition-colors motion-reduce:transition-none",
             "hover:bg-muted/20",
+            "bg-card",
             "focus-visible:outline-none focus-visible:ring-2",
             "focus-visible:ring-primary focus-visible:ring-offset-2",
             isOpen && "border-b border-border/20",

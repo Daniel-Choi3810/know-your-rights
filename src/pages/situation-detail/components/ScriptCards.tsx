@@ -1,4 +1,8 @@
-import { Shield, Copy, CheckCircle2 } from "lucide-react";
+import {
+  Shield as ShieldIcon,
+  Copy as CopyIcon,
+  CheckCircle2 as CheckCircle2Icon,
+} from "lucide-react";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
@@ -19,20 +23,26 @@ export function ScriptCards({
   const bodyClass = getTextSizeClass("body", largeTextMode);
 
   return (
-    <section className="mb-8">
+    <section className="mb-8" aria-labelledby="scripts-heading">
       <div className="mb-2">
         <h2
+          id="scripts-heading"
           className={cn(
             "font-medium text-foreground flex items-center gap-2",
             headingClass,
           )}
         >
-          <Shield className="h-5 w-5 text-primary shrink-0" aria-hidden="true" />
+          <ShieldIcon className="h-5 w-5 text-primary shrink-0" aria-hidden="true" />
           Exact words to say
         </h2>
         <p className="text-xs text-muted-foreground ml-7 mt-0.5">
           Tap to copy
         </p>
+      </div>
+
+      {/* Live region for copy feedback */}
+      <div aria-live="polite" aria-atomic="true" className="sr-only">
+        {copiedScript && "Copied to clipboard"}
       </div>
 
       <div className="space-y-1.5">
@@ -44,9 +54,9 @@ export function ScriptCards({
               key={idx}
               type="button"
               onClick={() => onCopy(script)}
-              aria-label={`Copy: ${script}`}
+              aria-label={`Copy phrase: ${script}`}
               className={cn(
-                "w-full text-left",
+                "w-full text-left min-h-11",
                 "p-3 overflow-hidden rounded-md",
                 "border-0 shadow-md",
                 "transition-colors motion-reduce:transition-none",
@@ -73,9 +83,9 @@ export function ScriptCards({
                   aria-hidden="true"
                 >
                   {isCopied ? (
-                    <CheckCircle2 className="h-5 w-5 text-primary" />
+                    <CheckCircle2Icon className="h-5 w-5 text-primary" />
                   ) : (
-                    <Copy className="h-5 w-5 text-muted-foreground" />
+                    <CopyIcon className="h-5 w-5 text-muted-foreground" />
                   )}
                 </span>
               </div>

@@ -2,37 +2,37 @@ import { Button } from "@/components/ui/button";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
-import { ScenarioButton, type Scenario } from "./ScenarioButton";
+import { SituationButton, type Situation } from "./SituationButton";
 
-interface ScenarioGridProps {
-  scenarios: readonly Scenario[];
-  onScenarioSelect: (id: string) => void;
+interface SituationGridProps {
+  situations: readonly Situation[];
+  onSituationSelect: (id: string) => void;
   onViewAll: () => void;
 }
 
-export function ScenarioGrid({
-  scenarios,
-  onScenarioSelect,
+export function SituationGrid({
+  situations,
+  onSituationSelect,
   onViewAll,
-}: ScenarioGridProps) {
+}: SituationGridProps) {
   const { largeTextMode } = useAccessibility();
   const headingClass = getTextSizeClass("heading", largeTextMode);
 
   return (
-    <section aria-labelledby="scenarios-heading">
+    <section aria-labelledby="situations-heading">
       <h2
-        id="scenarios-heading"
+        id="situations-heading"
         className={cn("font-semibold text-foreground mb-4", headingClass)}
       >
         What's happening right now?
       </h2>
 
       <div className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-        {scenarios.map((scenario) => (
-          <ScenarioButton
-            key={scenario.id}
-            scenario={scenario}
-            onNavigate={onScenarioSelect}
+        {situations.map((situation) => (
+          <SituationButton
+            key={situation.id}
+            situation={situation}
+            onNavigate={onSituationSelect}
           />
         ))}
       </div>
@@ -43,7 +43,7 @@ export function ScenarioGrid({
         onClick={onViewAll}
         className="w-full mt-4 justify-center py-3 font-medium text-primary hover:bg-muted/50"
       >
-        Browse all scenarios →
+        See all situations →
       </Button>
     </section>
   );
