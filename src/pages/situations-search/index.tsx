@@ -37,7 +37,7 @@ export default function SituationsIndexPage() {
   return (
     <PageLayout>
       <div className="min-h-screen bg-background text-foreground font-sans">
-        <Header title="Search situations" onBack={handleHome} />
+        <Header title="Search" onBack={handleHome} />
 
         <SearchBar value={searchQuery} onChange={handleSearchChange} />
 
