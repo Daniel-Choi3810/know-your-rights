@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
+import { useOfflineStatus } from "@/lib/hooks/useOfflineStatus";
 import { ChevronLeftIcon } from "lucide-react";
 import { useLocation } from "preact-iso";
 
@@ -18,6 +19,7 @@ export function Header({
 }: HeaderProps) {
   const headingClass = getTextSizeClass("heading");
   const { path } = useLocation();
+  const { offlineReady, badgeText } = useOfflineStatus();
   return (
     <header
       className={cn(
@@ -67,7 +69,7 @@ export function Header({
                 : "text-xs text-muted-foreground border-border/50",
             )}
           >
-            ✓ Offline
+            {offlineReady ? `\u2713 ${badgeText}` : badgeText}
           </Badge>
         </div>
       </div>
