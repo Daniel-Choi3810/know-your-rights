@@ -1,3 +1,4 @@
+import { useState } from "preact/hooks";
 import { Lightbulb } from "lucide-react";
 import { AccordionItem } from "@/components/Accordion";
 import { getTextSizeClass } from "@/lib/textSize";
@@ -13,6 +14,14 @@ export function ConditionalAccordion({
 }: ConditionalAccordionProps) {
   const headingClass = getTextSizeClass("heading");
   const bodyClass = getTextSizeClass("body");
+
+  // Track which item is open (null = none open)
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  const handleToggle = (idx: number) => {
+    // If clicking the open item, close it; otherwise open the clicked item
+    setOpenIndex(openIndex === idx ? null : idx);
+  };
 
   return (
     <section className="mb-6">
@@ -33,6 +42,8 @@ export function ConditionalAccordion({
         {conditionals.map((conditional, idx) => (
           <AccordionItem
             key={idx}
+            isOpen={openIndex === idx}
+            onToggle={() => handleToggle(idx)}
             trigger={
               <span className={cn("font-normal text-foreground", bodyClass)}>
                 {conditional.heading}

@@ -8,8 +8,12 @@ interface AccordionItemProps {
   trigger: ComponentChildren;
   /** The expandable content */
   children: ComponentChildren;
-  /** Whether this item starts expanded */
+  /** Whether this item starts expanded (uncontrolled mode) */
   defaultOpen?: boolean;
+  /** Controlled open state - if provided, component is controlled */
+  isOpen?: boolean;
+  /** Callback when toggled - required for controlled mode */
+  onToggle?: () => void;
   /** Additional classes for the container */
   className?: string;
   /** Additional classes for the trigger button */
@@ -22,24 +26,38 @@ interface AccordionItemProps {
 
 /**
  * A simple, mobile-friendly accordion item.
- * Uses local state for open/close - no external dependencies.
+ * Supports both controlled (isOpen + onToggle) and uncontrolled (defaultOpen) modes.
  */
 export function AccordionItem({
   trigger,
   children,
   defaultOpen = false,
+  isOpen: controlledIsOpen,
+  onToggle,
   className,
   triggerClassName,
   triggerOpenClassName,
   contentClassName,
 }: AccordionItemProps) {
-  const [isOpen, setIsOpen] = useState(defaultOpen);
+  const [internalIsOpen, setInternalIsOpen] = useState(defaultOpen);
+
+  // Use controlled mode if isOpen prop is provided
+  const isControlled = controlledIsOpen !== undefined;
+  const isOpen = isControlled ? controlledIsOpen : internalIsOpen;
+
+  const handleClick = () => {
+    if (isControlled) {
+      onToggle?.();
+    } else {
+      setInternalIsOpen(!internalIsOpen);
+    }
+  };
 
   return (
     <div className={cn("overflow-hidden", className)}>
       <button
         type="button"
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={handleClick}
         aria-expanded={isOpen}
         className={cn(
           "w-full min-h-11 flex items-center justify-between gap-3",
