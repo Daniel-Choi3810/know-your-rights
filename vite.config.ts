@@ -18,7 +18,9 @@ export default defineConfig({
       registerType: "autoUpdate",
       manifest: false, // Use our own manifest.webmanifest in public/
       workbox: {
-        globPatterns: ["**/*.{js,css,html,svg,png,ico,json,woff,woff2}"],
+        globPatterns: [
+          "**/*.{js,css,html,svg,png,ico,json,woff,woff2,webmanifest}",
+        ],
         // SPA navigation fallback
         navigateFallback: "/index.html",
         navigateFallbackDenylist: [/^\/api/, /\.[^/]+$/],
