@@ -38,6 +38,8 @@ function useSWDiagnostics(): SWDiagnostics | null {
     async function collect() {
       const reg = await navigator.serviceWorker.getRegistration("/");
       const sw = reg?.active ?? reg?.waiting ?? reg?.installing;
+      const isWorkboxPrecache = (name: string) =>
+        name.startsWith("workbox-precache");
 
       let cacheNames: string[] = [];
       let cachedAssets: { url: string; found: boolean }[] = [];
@@ -45,9 +47,15 @@ function useSWDiagnostics(): SWDiagnostics | null {
         cacheNames = await caches.keys();
         cachedAssets = await Promise.all(
           ASSETS_TO_CHECK.map(async (url) => {
+            const namesToCheck = cacheNames.filter(isWorkboxPrecache);
+
             for (const name of cacheNames) {
               const cache = await caches.open(name);
-              const match = await cache.match(url);
+              const match =
+                (await cache.match(url, { ignoreSearch: true })) ||
+                (await cache.match(new URL(url, location.origin).toString(), {
+                  ignoreSearch: true,
+                }));
               if (match) return { url, found: true };
             }
             return { url, found: false };
@@ -148,7 +156,13 @@ export function SWDebugPanel() {
       </div>
       <div>Scope: {diag.registrationScope ?? "none"}</div>
 
-      <div style={{ marginTop: "6px", borderTop: "1px solid #333", paddingTop: "6px" }}>
+      <div
+        style={{
+          marginTop: "6px",
+          borderTop: "1px solid #333",
+          paddingTop: "6px",
+        }}
+      >
         offlineReady: {status.offlineReady ? "TRUE" : "false"}
       </div>
       <div>
