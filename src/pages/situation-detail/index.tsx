@@ -6,7 +6,6 @@ import { useNavigate } from "@/lib/hooks/useNavigate";
 import { ROUTES } from "@/lib/routes";
 
 import {
-  Header,
   Checklist,
   ScriptCards,
   ConditionalAccordion,
@@ -68,8 +67,6 @@ export function SituationDetailPage() {
   return (
     <PageLayout>
       <div className="min-h-screen bg-background text-foreground font-sans">
-        <Header title={situation.title} onBack={handleBack} />
-
         <main className="mx-auto max-w-md px-4 py-6 sm:max-w-2xl sm:px-6 pb-24">
           <Checklist
             items={situation.checklist}
