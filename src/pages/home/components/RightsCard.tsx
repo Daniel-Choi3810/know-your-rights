@@ -3,11 +3,11 @@ import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
 
-interface QuickRightsCardProps {
+interface RightsCardProps {
   onNavigate: () => void;
 }
 
-export function QuickRightsCard({ onNavigate }: QuickRightsCardProps) {
+export function RightsCard({ onNavigate }: RightsCardProps) {
   const { largeTextMode } = useAccessibility();
   const titleClass = getTextSizeClass("title", largeTextMode);
   const bodyClass = getTextSizeClass("body", largeTextMode);

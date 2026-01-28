@@ -55,7 +55,7 @@ export function SituationDetailPage() {
   };
 
   const handleEmergencyChecklist = () => {
-    go(ROUTES.quickRights);
+    go(ROUTES.rights);
   };
 
   useEffect(() => {

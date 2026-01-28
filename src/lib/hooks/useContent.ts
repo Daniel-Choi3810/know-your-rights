@@ -10,7 +10,7 @@ import {
   CORE_RIGHTS,
   SEARCHES_AND_WARRANTS,
   REMINDERS,
-} from "@/pages/quick-rights/constants";
+} from "@/pages/rights/constants";
 
 /**
  * Load situations content from JSON with inline fallback.

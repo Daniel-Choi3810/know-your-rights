@@ -8,7 +8,7 @@ import { ROUTES } from "@/lib/routes";
 import { RightsList, WarrantGrid, RememberCard } from "./components";
 import { useRights } from "@/lib/hooks/useContent";
 
-export default function QuickRightsPage() {
+export default function RightsPage() {
   const captionClass = getTextSizeClass("caption");
   const bodyClass = getTextSizeClass("body");
   const { go } = useNavigate();
