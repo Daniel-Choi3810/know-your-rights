@@ -15,7 +15,7 @@ interface OfflineStatus {
  * States:
  * - SW active + online:  "Offline ready"
  * - SW active + offline: "Offline ready"
- * - No SW + online:      "Downloading for offline..."
+ * - No SW + online:      "Offline loading"
  * - No SW + offline:     "Offline (limited)"
  */
 export function useOfflineStatus(): OfflineStatus {
@@ -54,7 +54,7 @@ export function useOfflineStatus(): OfflineStatus {
   } else if (isOffline) {
     badgeText = "Offline (limited)";
   } else {
-    badgeText = "Downloading for offline\u2026";
+    badgeText = "Offline loading";
   }
 
   return { offlineReady, isOffline, badgeText };

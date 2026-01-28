@@ -18,7 +18,12 @@ interface NavTab {
 
 const PRIMARY_TABS: readonly NavTab[] = [
   { id: "home", label: "Home", icon: HomeIcon, path: ROUTES.home },
-  { id: "search", label: "Search", icon: SearchIcon, path: ROUTES.search },
+  {
+    id: "search",
+    label: "Situations",
+    icon: SearchIcon,
+    path: ROUTES.situations,
+  },
   { id: "rights", label: "Rights", icon: ShieldIcon, path: ROUTES.rights },
 ] as const;
 
@@ -32,7 +37,7 @@ function getActiveTabId(currentPath: string): string | null {
 
   // Treat situation detail as part of Search
   if (
-    currentPath === ROUTES.search ||
+    currentPath === ROUTES.situations ||
     currentPath.startsWith(ROUTES.situations)
   ) {
     return "search";

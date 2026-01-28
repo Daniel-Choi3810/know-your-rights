@@ -10,7 +10,7 @@ import { SearchBar, SituationGroup, EmptyState } from "./components";
 import { useSituationSearch } from "./hooks/useSituationSearch";
 import { useSituations } from "@/lib/hooks/useContent";
 
-export default function SituationsIndexPage() {
+export default function SituationsSearchPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const { go } = useNavigate();
   const captionClass = getTextSizeClass("caption");
@@ -24,8 +24,10 @@ export default function SituationsIndexPage() {
     return mapping;
   }, [situations]);
 
-  const { filteredSituations, hasResults, totalResults } =
-    useSituationSearch(searchQuery, situations);
+  const { filteredSituations, hasResults, totalResults } = useSituationSearch(
+    searchQuery,
+    situations,
+  );
 
   const handleSituationSelect = useCallback(
     (id: string) => {
@@ -53,17 +55,15 @@ export default function SituationsIndexPage() {
         )}
         {hasResults ? (
           <div className="space-y-8">
-            {Object.entries(filteredSituations).map(
-              ([context, situations]) => (
-                <SituationGroup
-                  key={context}
-                  context={context as SituationContext}
-                  situations={situations}
-                  onSituationSelect={handleSituationSelect}
-                  situationIdByTitle={situationIdByTitle}
-                />
-              ),
-            )}
+            {Object.entries(filteredSituations).map(([context, situations]) => (
+              <SituationGroup
+                key={context}
+                context={context as SituationContext}
+                situations={situations}
+                onSituationSelect={handleSituationSelect}
+                situationIdByTitle={situationIdByTitle}
+              />
+            ))}
           </div>
         ) : (
           <EmptyState onSuggestionClick={handleSearchChange} />

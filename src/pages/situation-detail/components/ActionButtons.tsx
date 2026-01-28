@@ -44,7 +44,7 @@ export function ActionButtons({
             captionClass,
           )}
         >
-          Key rights overview
+          Urgent rights overview
         </Button>
       </div>
 

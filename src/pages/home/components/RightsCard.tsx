@@ -1,4 +1,4 @@
-import { ArrowDown, Shield as ShieldIcon } from "lucide-react";
+import { Shield as ShieldIcon } from "lucide-react";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
@@ -11,7 +11,6 @@ export function RightsCard({ onNavigate }: RightsCardProps) {
   const { largeTextMode } = useAccessibility();
   const titleClass = getTextSizeClass("title", largeTextMode);
   const bodyClass = getTextSizeClass("body", largeTextMode);
-  const captionClass = getTextSizeClass("caption", largeTextMode);
 
   return (
     <button
@@ -35,21 +34,13 @@ export function RightsCard({ onNavigate }: RightsCardProps) {
         aria-hidden="true"
       />
       <div className="flex-1">
-        <h2 className={cn("font-bold text-primary", titleClass)}>Key Rights</h2>
+        <h2 className={cn("font-bold text-primary", titleClass)}>
+          Urgent Rights
+        </h2>
         <p className={cn("text-muted-foreground mt-1", bodyClass)}>
           <span className="font-bold">Click Here</span> for your rights in the
           USA.
         </p>
-        <div
-          className={cn(
-            "text-muted-foreground/70",
-            "flex items-center mt-2 space-x-1",
-            captionClass,
-          )}
-        >
-          <p>Or, click a situation below</p>
-          <ArrowDown width="20px" />
-        </div>
       </div>
     </button>
   );
