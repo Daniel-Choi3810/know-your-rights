@@ -41,7 +41,6 @@ export default function SituationsIndexPage() {
         <SearchBar value={searchQuery} onChange={handleSearchChange} />
 
         <main className="mx-auto max-w-md px-4 py-6 sm:max-w-2xl sm:px-6 pb-24">
-          Results count when searching
           {searchQuery.trim() && hasResults && (
             <p
               className={cn("text-muted-foreground mb-4", captionClass)}

@@ -1,6 +1,6 @@
 # Know Your Rights - PWA
 
-An offline-first Preact PWA providing rights information and step-by-step scenario guidance, optimized for low-end devices and high-stress situations.
+An offline-first Preact PWA providing rights information and step-by-step situation guidance, optimized for low-end devices and high-stress situations.
 
 ## Project Overview
 
@@ -10,7 +10,7 @@ Provide immediate, actionable guidance for people encountering law enforcement o
 ### Design Principles
 - **"Do" before "Read"**: Action checklists first, explanations second
 - **One-hand use**: Large tap targets (min 44px), simple navigation, short screens
-- **Offline-first**: All scenario content packaged and cached for airplane mode
+- **Offline-first**: All situation content packaged and cached for airplane mode
 - **Safety-by-design**: No sensitive data storage, no logging, clear disclaimers
 - **Calm UI**: Reduced visual weight, softened borders, minimal cognitive load
 
@@ -44,19 +44,19 @@ src/
 │   ├── useNavigate.ts   # Navigation hook wrapper
 │   └── utils.ts         # General utilities (cn, etc.)
 ├── pages/               # Route-level components
-│   ├── home/            # Home page with scenario picker
-│   │   ├── components/  # Header, QuickRightsCard, ScenarioButton, ScenarioGrid
-│   │   ├── constants.ts # Scenario data
+│   ├── home/            # Home page with situation picker
+│   │   ├── components/  # Header, QuickRightsCard, SituationButton, SituationGrid
+│   │   ├── constants.ts # Situation data
 │   │   └── index.tsx
-│   ├── scenarios-index/ # Searchable scenario list
-│   │   ├── components/  # SearchBar, ScenarioCard, ScenarioGroup, EmptyState
-│   │   ├── hooks/       # useScenarioSearch
-│   │   ├── constants.ts # Pre-computed SCENARIOS_BY_CONTEXT, icons
+│   ├── situations-search/ # Searchable situation list
+│   │   ├── components/  # SearchBar, SituationCard, SituationGroup, EmptyState
+│   │   ├── hooks/       # useSituationSearch
+│   │   ├── constants.ts # Pre-computed SITUATIONS_BY_CONTEXT, icons
 │   │   └── index.tsx
-│   ├── scenario-detail/ # Individual scenario view
+│   ├── situation-detail/ # Individual situation view
 │   │   ├── components/  # Checklist, ScriptCards, RightsSection, etc.
 │   │   ├── hooks/       # useCopyToClipboard
-│   │   ├── types.ts     # ScenarioData, ScenarioContext types
+│   │   ├── types.ts     # SituationData, SituationContext types
 │   │   └── index.tsx
 │   ├── quick-rights/    # Condensed rights reference
 │   │   ├── components/  # RightsList, WarrantGrid, RememberCard
@@ -77,9 +77,9 @@ src/
 
 content/
 ├── en/
-│   └── scenarios/       # English scenario JSON files
+│   └── situations/      # English situation JSON files
 ├── es/
-│   └── scenarios/       # Spanish scenario JSON files
+│   └── situations/      # Spanish situation JSON files
 └── resources.json       # Hotlines, legal aid, community resources
 
 public/
@@ -108,12 +108,11 @@ export function SomePage() {
 ```
 
 ### Accessibility Context
-Global accessibility settings managed via React Context:
-- `largeTextMode` - persisted to localStorage
-- `toggleLargeTextMode()` - toggle function
+Global accessibility settings managed via React Context.
+Large text is enabled by default for better readability in high-stress situations.
 
 ```tsx
-const { largeTextMode, toggleLargeTextMode } = useAccessibility();
+const { largeTextMode } = useAccessibility(); // Always returns true
 ```
 
 ### Centralized Routes
@@ -121,14 +120,14 @@ All routes defined in `src/lib/routes.ts`:
 ```tsx
 import { ROUTES } from "@/lib/routes";
 go(ROUTES.quickRights);
-go(ROUTES.scenarioDetail(id));
+go(ROUTES.situationDetail(id));
 ```
 
 ### Barrel Exports
 Page-specific components use barrel exports:
 ```tsx
 // Import multiple components from one path
-import { Header, QuickRightsCard, ScenarioGrid } from "./components";
+import { Header, QuickRightsCard, SituationGrid } from "./components";
 ```
 
 ### Class Name Utility
@@ -142,32 +141,31 @@ className={cn("base-class", conditional && "conditional-class")}
 For performance, pre-compute lookups at module load rather than per-render:
 ```tsx
 // constants.ts - computed once at import
-export const SCENARIOS_BY_CONTEXT = (() => {
-  const grouped: Record<string, ScenarioData[]> = {};
+export const SITUATIONS_BY_CONTEXT = (() => {
+  const grouped: Record<string, SituationData[]> = {};
   // ... grouping logic
   return grouped;
 })();
 
 // Usage - O(1) lookup
-const scenarios = SCENARIOS_BY_CONTEXT[context];
+const situations = SITUATIONS_BY_CONTEXT[context];
 ```
 
 ### Text Size Variants
-Use `getTextSizeClass()` for accessibility-aware text sizing:
+Use `getTextSizeClass()` for consistent text sizing (large text by default):
 ```tsx
 import { getTextSizeClass } from "@/lib/textSize";
-const { largeTextMode } = useAccessibility();
 
 // Available variants: heading, title, body, caption
-const headingClass = getTextSizeClass("heading", largeTextMode);
-const captionClass = getTextSizeClass("caption", largeTextMode);
+const headingClass = getTextSizeClass("heading");
+const captionClass = getTextSizeClass("caption");
 ```
 
 ## Content Schema
 
-### Scenario JSON Structure
+### Situation JSON Structure
 ```typescript
-interface Scenario {
+interface Situation {
   id: string;
   title: string;
   summary: string;
@@ -185,7 +183,7 @@ interface Scenario {
   donts: string[];
   branches?: {
     condition: string;
-    steps: Scenario["steps"];
+    steps: Situation["steps"];
   }[];
   resources: {
     type: "hotline" | "organization" | "preparation";
@@ -204,11 +202,11 @@ interface Scenario {
 | `PageLayout` | Consistent page structure with nav | ✅ Done |
 | `BottomNavBar` | Fixed bottom navigation | ✅ Done |
 | `Header` | Shared sticky header with title | ✅ Done |
-| `ScenarioButton` | Scenario card in home grid | ✅ Done |
-| `ScenarioGrid` | Grid of scenario buttons | ✅ Done |
+| `SituationButton` | Situation card in home grid | ✅ Done |
+| `SituationGrid` | Grid of situation buttons | ✅ Done |
 | `QuickRightsCard` | Primary CTA card | ✅ Done |
-| `ScenarioCard` | Card for scenario list (searchable) | ✅ Done |
-| `ScenarioGroup` | Groups scenarios by context with icon | ✅ Done |
+| `SituationCard` | Card for situation list (searchable) | ✅ Done |
+| `SituationGroup` | Groups situations by context with icon | ✅ Done |
 | `SearchBar` | Sticky search with clear button | ✅ Done |
 | `EmptyState` | No results with suggestions | ✅ Done |
 | `Checklist` | Numbered step checklist with checkboxes | ✅ Done |
@@ -233,7 +231,7 @@ interface Scenario {
 ## Pages Specification
 
 ### Home (`/`)
-- "What's happening?" scenario picker with large buttons:
+- "What's happening?" situation picker with large buttons:
   - Someone is at the door
   - Stopped in public
   - At work
@@ -242,21 +240,20 @@ interface Scenario {
   - Helping someone else
 - Quick Rights shortcut button
 - Offline status indicator
-- Large text mode toggle (persisted)
 
-### Scenarios Index (`/scenarios`)
+### Situations Search (`/situations`)
 - Sticky search bar with real-time filtering
-- Scenarios grouped by context (At the Door, In Public, etc.) with icons
+- Situations grouped by context (At the Door, In Public, etc.) with icons
 - Cards show title and first checklist item as preview
 - Empty state with search suggestions
 - Pre-computed data for O(1) lookups
 
-### Scenario Detail (`/scenarios/:id`)
+### Situation Detail (`/situations/:id`)
 - **Header**: Back button, title, share action
 - **Checklist**: Numbered steps with checkable items, visual feedback on completion
 - **Scripts**: Full-card tappable copy with "Tap to copy" hint, success animation
 - **Rights Reference**: Collapsible section with don'ts list
-- **Conditionals**: Accordion for branching scenarios
+- **Conditionals**: Accordion for branching situations
 - **Action Buttons**: Emergency hotline + share buttons at bottom
 
 ### Quick Rights (`/quick-rights`)
@@ -294,7 +291,6 @@ Features:
 
 ### Settings (`/settings`)
 - Language (English/Spanish)
-- Text size / Large text mode
 - Audio toggle / low-data mode
 - Clear app data (cache reset)
 
@@ -302,7 +298,7 @@ Features:
 
 ### Precache (essential, always available)
 - Core app shell (HTML, CSS, JS)
-- All scenario JSON files
+- All situation JSON files
 - Icons and fonts
 - Quick Rights content
 
@@ -321,7 +317,7 @@ Features:
 - Minimum tap target: 44x44px
 - Color contrast: 4.5:1 minimum
 - Screen reader labels on all interactive elements (`aria-label`, `aria-pressed`, `aria-current`)
-- Large text mode: 1.5x base font size (persisted to localStorage)
+- Large text by default: 1.5x base font size for better readability
 - Reduced motion support (`motion-reduce:*` variants)
 - Consistent focus rings (`focus-visible:ring-2 ring-primary ring-offset-2`)
 - No dense paragraphs (max 3-4 sentences)
@@ -332,8 +328,8 @@ Features:
 
 - **No personal data collection**: Don't store names, case details, location
 - **No analytics by default**: If added later, must be opt-in and privacy-respecting
-- **No scenario path logging**: Never record which scenarios users view
-- **Clear disclaimers**: "This is not legal advice" on every scenario
+- **No situation path logging**: Never record which situations users view
+- **Clear disclaimers**: "This is not legal advice" on every situation
 - **No external requests in offline mode**: All content local
 - **localStorage only for preferences**: Only accessibility settings stored
 
@@ -352,16 +348,16 @@ npm run test         # Run Vitest tests
 
 ### MVP
 - [x] Core navigation and routing
-- [x] Home page with scenario picker
+- [x] Home page with situation picker
 - [x] Bottom navigation bar
-- [x] Large text mode (persisted)
+- [x] Large text by default
 - [x] PageLayout pattern
-- [x] Scenarios index with search
-- [x] Scenario detail page with checklist, scripts, conditionals
+- [x] Situations search with search
+- [x] Situation detail page with checklist, scripts, conditionals
 - [x] Quick Rights page with core rights, warrants, reminders
 - [x] Resources page with external help links
 - [x] About page with disclaimers, sources, privacy, feedback
-- [ ] 5-7 scenarios with full content
+- [ ] 5-7 situations with full content
 - [ ] PWA offline caching (Workbox)
 - [ ] English + Spanish for core screens
 - [ ] Basic Storybook component library
@@ -372,7 +368,7 @@ npm run test         # Run Vitest tests
 - [ ] Improved resource organization
 
 ### v1.2 (Scaling Content)
-- [ ] Expand to more scenarios
+- [ ] Expand to more situations
 - [ ] "Helper mode" (helping someone else)
 - [ ] Print/share rights card as image
 

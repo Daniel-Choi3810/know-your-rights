@@ -6,22 +6,22 @@ An offline-first Progressive Web App providing immediate, actionable guidance fo
 
 In high-stress encounters, people need clear answers to "what do I do right now?" — not legal textbooks. This app delivers:
 
-- **Step-by-step checklists** for common scenarios (someone at the door, traffic stops, workplace, detention)
+- **Step-by-step checklists** for common situations (someone at the door, traffic stops, workplace, detention)
 - **Copyable scripts** — exact phrases to say
 - **Works offline** — all content cached for when you need it most
 - **No data collection** — your safety is the priority
 
 ## Features
 
-- **Scenario Guides**: Actionable step-by-step checklists with numbered items
-- **Searchable Index**: Find scenarios quickly with real-time search
+- **Situation Guides**: Actionable step-by-step checklists with numbered items
+- **Searchable Index**: Find situations quickly with real-time search
 - **Copyable Scripts**: Tap-to-copy phrases with visual feedback
 - **Quick Rights**: Condensed guide with core rights, warrants info, and reminders
 - **Resources**: External legal help, hotlines, and community support
 - **About**: App info, privacy policy, sources, and feedback contact
 - **Multilingual**: English and Spanish support
 - **Offline-First**: Full functionality without internet connection
-- **Accessibility**: Large text mode (persisted), screen reader support, reduced motion support
+- **Accessibility**: Large text by default, screen reader support, reduced motion support
 - **Privacy-Focused**: No tracking, no logging, no personal data stored
 - **Calm UI**: Designed for high-stress situations with minimal visual noise
 
@@ -78,14 +78,14 @@ src/
 ├── context/             # React contexts (accessibility)
 ├── lib/                 # Utilities (routes, text sizing, etc.)
 ├── pages/               # Route-level components
-│   ├── home/            # Scenario picker with grid
-│   │   ├── components/  # ScenarioGrid, QuickRightsCard, etc.
-│   │   └── constants.ts # Scenario data
-│   ├── scenarios-index/ # Searchable scenario list
-│   │   ├── components/  # SearchBar, ScenarioCard, ScenarioGroup
-│   │   ├── hooks/       # useScenarioSearch
+│   ├── home/            # Situation picker with grid
+│   │   ├── components/  # SituationGrid, QuickRightsCard, etc.
+│   │   └── constants.ts # Situation data
+│   ├── situations-search/ # Searchable situation list
+│   │   ├── components/  # SearchBar, SituationCard, SituationGroup
+│   │   ├── hooks/       # useSituationSearch
 │   │   └── constants.ts # Pre-computed data
-│   ├── scenario-detail/ # Individual scenario view
+│   ├── situation-detail/ # Individual situation view
 │   │   ├── components/  # Checklist, ScriptCards, RightsSection
 │   │   └── hooks/       # useCopyToClipboard
 │   ├── quick-rights/    # Condensed rights reference
@@ -101,18 +101,18 @@ src/
 └── types/               # TypeScript definitions
 
 content/
-├── en/scenarios/        # English content
-├── es/scenarios/        # Spanish content
+├── en/situations/       # English content
+├── es/situations/       # Spanish content
 └── resources.json       # Hotlines, organizations
 ```
 
 ## Contributing
 
-### Adding a New Scenario
+### Adding a New Situation
 
-1. Create a JSON file in `content/en/scenarios/`
+1. Create a JSON file in `content/en/situations/`
 2. Follow the schema in `CLAUDE.md`
-3. Add Spanish translation in `content/es/scenarios/`
+3. Add Spanish translation in `content/es/situations/`
 4. Test offline functionality
 
 ### Component Development
@@ -137,7 +137,7 @@ Include accessibility checks using the a11y addon.
 
 This app is designed for use in high-stress situations:
 
-- **Large text mode**: Toggle in header, persisted across sessions
+- **Large text by default**: Optimized for readability in high-stress situations
 - **Reduced motion**: Respects system preferences
 - **Screen readers**: Full ARIA support
 - **Keyboard navigation**: Consistent focus indicators
@@ -155,7 +155,7 @@ This app is designed with user safety as the top priority:
 
 - No personal information collected
 - No analytics or tracking
-- No logging of which scenarios you view
+- No logging of which situations you view
 - Only accessibility preferences stored locally
 - All content stored locally on your device
 

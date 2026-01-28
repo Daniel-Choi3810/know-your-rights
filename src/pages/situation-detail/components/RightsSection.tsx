@@ -24,7 +24,7 @@ export function RightsSection({ rights }: RightsSectionProps) {
         Reference
       </h3>
 
-      <div className="rounded-lg border border-border/50 bg-muted/10 overflow-hidden">
+      <div className="rounded-lg border border-border/50 bg-muted/10 overflow-hidden shadow-sm shadow-gray-200">
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}

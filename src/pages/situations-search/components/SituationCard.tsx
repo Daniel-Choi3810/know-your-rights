@@ -17,8 +17,8 @@ export function SituationCard({ title, preview, onClick }: SituationCardProps) {
       type="button"
       onClick={onClick}
       className={cn(
-        "w-full text-left p-4 rounded-lg",
-        "border border-border/50 bg-card",
+        "w-full text-left p-4 rounded-lg shadow-gray-300 shadow-lg",
+        "border border-gray-300 bg-card",
         "transition-all motion-reduce:transition-none",
         "hover:bg-muted hover:border-primary/50",
         "active:scale-[0.98]",

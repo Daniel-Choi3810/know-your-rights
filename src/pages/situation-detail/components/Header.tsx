@@ -1,9 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { ChevronLeft as ChevronLeftIcon } from "lucide-react";
-import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
-import { TextToggle } from "@/components/Header/TextToggle";
 
 interface HeaderProps {
   title: string;
@@ -11,8 +9,7 @@ interface HeaderProps {
 }
 
 export function Header({ title, onBack }: HeaderProps) {
-  const { largeTextMode } = useAccessibility();
-  const headingClass = getTextSizeClass("heading", largeTextMode);
+  const headingClass = getTextSizeClass("heading");
 
   return (
     <header
@@ -53,15 +50,12 @@ export function Header({ title, onBack }: HeaderProps) {
             </h2>
           </div>
 
-          <div className="flex gap-6 items-center shrink-0">
-            <Badge
-              variant="outline"
-              className="text-xs font-medium rounded-md text-muted-foreground border-border/50"
-            >
-              ✓ Offline
-            </Badge>
-            <TextToggle />
-          </div>
+          <Badge
+            variant="outline"
+            className="text-xs font-medium rounded-md text-muted-foreground border-border/50 shrink-0"
+          >
+            ✓ Offline
+          </Badge>
         </div>
       </div>
     </header>

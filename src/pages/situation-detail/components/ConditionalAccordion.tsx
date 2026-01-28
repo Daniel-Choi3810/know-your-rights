@@ -42,7 +42,7 @@ export function ConditionalAccordion({
             key={idx}
             value={`item-${idx}`}
             className={cn(
-              "border border-border/30 rounded-md overflow-hidden bg-card",
+              "border border-border/30 rounded-md overflow-hidden bg-card shadow-sm shadow-gray-300",
               "last:border-b",
             )}
           >
