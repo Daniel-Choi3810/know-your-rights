@@ -6,12 +6,13 @@ import { useNavigate } from "@/lib/hooks/useNavigate";
 import { ROUTES } from "@/lib/routes";
 
 import { RightsList, WarrantGrid, RememberCard } from "./components";
-import { CORE_RIGHTS, SEARCHES_AND_WARRANTS, REMINDERS } from "./constants";
+import { useRights } from "@/lib/hooks/useContent";
 
 export default function QuickRightsPage() {
   const captionClass = getTextSizeClass("caption");
   const bodyClass = getTextSizeClass("body");
   const { go } = useNavigate();
+  const { coreRights, searchesAndWarrants, reminders } = useRights();
 
   return (
     <PageLayout>
@@ -20,9 +21,9 @@ export default function QuickRightsPage() {
           These rights apply in many U.S. situations.
         </p>
 
-        <RightsList rights={CORE_RIGHTS} />
-        <WarrantGrid items={SEARCHES_AND_WARRANTS} />
-        <RememberCard reminders={REMINDERS} />
+        <RightsList rights={coreRights} />
+        <WarrantGrid items={searchesAndWarrants} />
+        <RememberCard reminders={reminders} />
 
         {/* More help section */}
         <section className="mt-10 pt-6 border-t border-border/50">

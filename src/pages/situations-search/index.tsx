@@ -1,4 +1,4 @@
-import { useState, useCallback } from "preact/hooks";
+import { useState, useCallback, useMemo } from "preact/hooks";
 import { useNavigate } from "@/lib/hooks/useNavigate";
 import { ROUTES } from "@/lib/routes";
 import { PageLayout } from "@/components/Layout/PageLayout";
@@ -8,14 +8,24 @@ import type { SituationContext } from "../situation-detail/types";
 
 import { SearchBar, SituationGroup, EmptyState } from "./components";
 import { useSituationSearch } from "./hooks/useSituationSearch";
+import { useSituations } from "@/lib/hooks/useContent";
 
 export default function SituationsIndexPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const { go } = useNavigate();
   const captionClass = getTextSizeClass("caption");
+  const situations = useSituations();
+
+  const situationIdByTitle = useMemo(() => {
+    const mapping: Record<string, string> = {};
+    Object.entries(situations).forEach(([id, data]) => {
+      mapping[data.title] = id;
+    });
+    return mapping;
+  }, [situations]);
 
   const { filteredSituations, hasResults, totalResults } =
-    useSituationSearch(searchQuery);
+    useSituationSearch(searchQuery, situations);
 
   const handleSituationSelect = useCallback(
     (id: string) => {
@@ -50,6 +60,7 @@ export default function SituationsIndexPage() {
                   context={context as SituationContext}
                   situations={situations}
                   onSituationSelect={handleSituationSelect}
+                  situationIdByTitle={situationIdByTitle}
                 />
               ),
             )}

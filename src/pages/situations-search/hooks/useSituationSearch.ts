@@ -1,7 +1,7 @@
 import { useMemo } from "preact/hooks";
 import { SITUATION_CONTEXTS } from "../../situation-detail/types";
 import type { SituationData } from "../../situation-detail/types";
-import { SITUATIONS_BY_CONTEXT } from "../constants";
+import type { SituationsContent } from "@/lib/content";
 
 interface UseSituationSearchResult {
   filteredSituations: Record<string, SituationData[]>;
@@ -51,19 +51,32 @@ function expandQuery(query: string): string[] {
  */
 export function useSituationSearch(
   searchQuery: string,
+  situationsData?: SituationsContent,
 ): UseSituationSearchResult {
+  const situationsByContext = useMemo(() => {
+    if (!situationsData) return {};
+    const grouped: Record<string, SituationData[]> = {};
+    Object.values(situationsData).forEach((situation) => {
+      if (!grouped[situation.context]) {
+        grouped[situation.context] = [];
+      }
+      grouped[situation.context].push(situation);
+    });
+    return grouped;
+  }, [situationsData]);
+
   const filteredSituations = useMemo(() => {
     const trimmedQuery = searchQuery.trim();
 
     if (!trimmedQuery) {
-      return SITUATIONS_BY_CONTEXT;
+      return situationsByContext;
     }
 
     const baseQuery = trimmedQuery.toLowerCase();
     const queries = expandQuery(baseQuery);
     const filtered: Record<string, SituationData[]> = {};
 
-    Object.entries(SITUATIONS_BY_CONTEXT).forEach(([context, situations]) => {
+    Object.entries(situationsByContext).forEach(([context, situations]) => {
       const matches = situations.filter((situation) => {
         // Check if any query variant matches
         return queries.some((query) => {
@@ -113,7 +126,7 @@ export function useSituationSearch(
     });
 
     return filtered;
-  }, [searchQuery]);
+  }, [searchQuery, situationsByContext]);
 
   const hasResults = Object.keys(filteredSituations).length > 0;
   const totalResults = Object.values(filteredSituations).reduce(
