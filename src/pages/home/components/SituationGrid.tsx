@@ -37,7 +37,7 @@ export function SituationGrid({
             captionClass,
           )}
         >
-          <p>Or, scroll and click a situation below</p>
+          <p>Or, choose a situation below</p>
           <ArrowDown width="20px" />
         </div>
       </div>
@@ -58,7 +58,7 @@ export function SituationGrid({
         onClick={onViewAll}
         className="w-full mt-4 justify-center py-3 font-medium text-primary hover:bg-muted/50"
       >
-        Click for all situations →
+        See all situations →
       </Button>
     </section>
   );

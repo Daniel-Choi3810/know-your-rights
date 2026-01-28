@@ -40,7 +40,7 @@ export function AppHeader({ rightSlot }: AppHeaderProps) {
                 "text-xs sm:text-sm text-muted-foreground",
               )}
             >
-              Private • Offline • Safe
+              Private and Offline
             </p>
           </div>
 

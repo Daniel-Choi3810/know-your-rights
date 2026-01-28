@@ -10,7 +10,7 @@ export function IntroSection() {
   return (
     <section className="mb-8">
       <h2 className={cn("font-bold text-foreground mb-2", titleClass)}>
-        Outside help & trusted information
+        Help & trusted information
       </h2>
       <p className={cn("text-muted-foreground", bodyClass)}>
         These resources connect you to help and information outside this app.

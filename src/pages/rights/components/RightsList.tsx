@@ -23,7 +23,7 @@ export function RightsList({ rights }: RightsListProps) {
         )}
       >
         <Shield className="h-6 w-6 text-primary" aria-hidden="true" />
-        Core Rights
+        Main Rights
       </h2>
 
       <div className="space-y-4">

@@ -35,11 +35,11 @@ export function RightsCard({ onNavigate }: RightsCardProps) {
       />
       <div className="flex-1">
         <h2 className={cn("font-bold text-primary", titleClass)}>
-          Urgent Rights
+          Immediate Rights
         </h2>
         <p className={cn("text-muted-foreground mt-1", bodyClass)}>
-          <span className="font-bold">Click Here</span> for your rights in the
-          USA.
+          <span className="font-bold">See more information</span> for your
+          rights in the USA.
         </p>
       </div>
     </button>
