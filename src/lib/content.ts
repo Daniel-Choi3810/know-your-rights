@@ -27,14 +27,35 @@ let cachedRights: RightsContent | null = null;
 
 // -- Language --
 
-const DEFAULT_LANG = "en";
+export const DEFAULT_LANG = "en";
+export const SUPPORTED_LANGS = ["en", "es"] as const;
+export type SupportedLang = (typeof SUPPORTED_LANGS)[number];
 
-function getLang(): string {
+const LANG_STORAGE_KEY = "kyr-lang";
+
+export function getLang(): SupportedLang {
   try {
-    return localStorage.getItem("kyr-lang") ?? DEFAULT_LANG;
+    const stored = localStorage.getItem(LANG_STORAGE_KEY);
+    if (stored && SUPPORTED_LANGS.includes(stored as SupportedLang)) {
+      return stored as SupportedLang;
+    }
+    return DEFAULT_LANG;
   } catch {
     return DEFAULT_LANG;
   }
+}
+
+/**
+ * Set the active language and clear cached content.
+ * Content hooks will re-fetch on next render.
+ */
+export function setLang(lang: SupportedLang): void {
+  try {
+    localStorage.setItem(LANG_STORAGE_KEY, lang);
+  } catch {
+    // localStorage unavailable
+  }
+  clearContentCache();
 }
 
 // -- Fetch helpers --
