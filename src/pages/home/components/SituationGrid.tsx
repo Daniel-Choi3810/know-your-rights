@@ -3,6 +3,7 @@ import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
 import { SituationButton, type Situation } from "./SituationButton";
+import { ArrowDown } from "lucide-react";
 
 interface SituationGridProps {
   situations: readonly Situation[];
@@ -16,16 +17,30 @@ export function SituationGrid({
   onViewAll,
 }: SituationGridProps) {
   const { largeTextMode } = useAccessibility();
+
   const headingClass = getTextSizeClass("heading", largeTextMode);
+  const captionClass = getTextSizeClass("caption", largeTextMode);
 
   return (
     <section aria-labelledby="situations-heading">
-      <h2
-        id="situations-heading"
-        className={cn("font-semibold text-foreground mb-4", headingClass)}
-      >
-        What's happening right now?
-      </h2>
+      <div className="flex-col">
+        <h2
+          id="situations-heading"
+          className={cn("font-semibold text-foreground ", headingClass)}
+        >
+          What's happening right now?
+        </h2>
+        <div
+          className={cn(
+            "text-muted-foreground/70",
+            "flex items-center mt-1 space-x-1 mb-2",
+            captionClass,
+          )}
+        >
+          <p>Or, choose a situation below</p>
+          <ArrowDown width="20px" />
+        </div>
+      </div>
 
       <div className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
         {situations.map((situation) => (
@@ -43,7 +58,7 @@ export function SituationGrid({
         onClick={onViewAll}
         className="w-full mt-4 justify-center py-3 font-medium text-primary hover:bg-muted/50"
       >
-        Click for all situations →
+        See all situations →
       </Button>
     </section>
   );

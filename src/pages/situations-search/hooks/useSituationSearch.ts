@@ -1,6 +1,6 @@
 import { useMemo } from "preact/hooks";
 import { SITUATION_CONTEXTS } from "../../situation-detail/types";
-import type { SituationData } from "../../situation-detail/types";
+import type { SituationData, SituationContext } from "../../situation-detail/types";
 import type { SituationsContent } from "@/lib/content";
 
 interface UseSituationSearchResult {
@@ -46,12 +46,13 @@ function expandQuery(query: string): string[] {
 }
 
 /**
- * Hook to filter situations based on search query.
- * Searches across title, context label, checklist items, scripts, and conditionals.
+ * Hook to filter situations based on context filters and search query.
+ * Filters by context first (OR logic), then narrows by search text.
  */
 export function useSituationSearch(
   searchQuery: string,
   situationsData?: SituationsContent,
+  activeFilters?: ReadonlySet<SituationContext>,
 ): UseSituationSearchResult {
   const situationsByContext = useMemo(() => {
     if (!situationsData) return {};
@@ -66,17 +67,29 @@ export function useSituationSearch(
   }, [situationsData]);
 
   const filteredSituations = useMemo(() => {
-    const trimmedQuery = searchQuery.trim();
+    // Step 1: apply context filters (OR logic)
+    let base = situationsByContext;
+    if (activeFilters && activeFilters.size > 0) {
+      const contextFiltered: Record<string, SituationData[]> = {};
+      for (const [context, situations] of Object.entries(base)) {
+        if (activeFilters.has(context as SituationContext)) {
+          contextFiltered[context] = situations;
+        }
+      }
+      base = contextFiltered;
+    }
 
+    // Step 2: apply search query within filtered contexts
+    const trimmedQuery = searchQuery.trim();
     if (!trimmedQuery) {
-      return situationsByContext;
+      return base;
     }
 
     const baseQuery = trimmedQuery.toLowerCase();
     const queries = expandQuery(baseQuery);
     const filtered: Record<string, SituationData[]> = {};
 
-    Object.entries(situationsByContext).forEach(([context, situations]) => {
+    Object.entries(base).forEach(([context, situations]) => {
       const matches = situations.filter((situation) => {
         // Check if any query variant matches
         return queries.some((query) => {
@@ -126,7 +139,7 @@ export function useSituationSearch(
     });
 
     return filtered;
-  }, [searchQuery, situationsByContext]);
+  }, [searchQuery, situationsByContext, activeFilters]);
 
   const hasResults = Object.keys(filteredSituations).length > 0;
   const totalResults = Object.values(filteredSituations).reduce(

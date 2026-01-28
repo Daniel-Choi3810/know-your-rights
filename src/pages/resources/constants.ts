@@ -43,7 +43,7 @@ export const RESOURCE_SECTIONS: readonly ResourceSectionData[] = [
   },
   {
     id: "legal-orgs",
-    title: "Legal & Advocacy Organizations",
+    title: "Legal & Community Organizations",
     helper: "Trusted groups offering legal information and assistance.",
     items: [
       {
@@ -67,7 +67,7 @@ export const RESOURCE_SECTIONS: readonly ResourceSectionData[] = [
   },
   {
     id: "prep",
-    title: "Preparation & Know-Before",
+    title: "Preparation",
     helper: "Learn more when you have time.",
     items: [
       {

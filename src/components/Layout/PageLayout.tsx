@@ -10,7 +10,7 @@ interface PageLayoutProps {
  *
  * Features:
  * - Persistent app header with title and trust badge
- * - Top segmented nav for primary tabs (Home, Search, Rights)
+ * - Top segmented nav for primary tabs (Home, Situations, Rights)
  * - Proper padding with safe area support for iOS devices
  */
 export function PageLayout({ children }: PageLayoutProps) {

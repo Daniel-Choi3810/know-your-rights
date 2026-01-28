@@ -21,10 +21,10 @@ const NAV_ITEMS: readonly NavItem[] = [
     path: ROUTES.situations,
   },
   {
-    id: "quick-rights",
+    id: "rights",
     label: "Rights",
     icon: ShieldIcon,
-    path: ROUTES.quickRights,
+    path: ROUTES.rights,
   },
   {
     id: "resources",

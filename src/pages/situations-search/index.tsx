@@ -6,13 +6,23 @@ import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
 import type { SituationContext } from "../situation-detail/types";
 
-import { SearchBar, SituationGroup, EmptyState } from "./components";
+import {
+  FilterPills,
+  SearchDisclosure,
+  SituationGroup,
+  EmptyState,
+} from "./components";
 import { useSituationSearch } from "./hooks/useSituationSearch";
 import { useSituations } from "@/lib/hooks/useContent";
+import { SITUATIONS } from "../home/constants";
 
-export default function SituationsIndexPage() {
+export default function SituationsSearchPage() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [activeFilters, setActiveFilters] = useState<Set<SituationContext>>(
+    new Set(),
+  );
   const { go } = useNavigate();
+  const headingClass = getTextSizeClass("heading");
   const captionClass = getTextSizeClass("caption");
   const situations = useSituations();
 
@@ -24,8 +34,11 @@ export default function SituationsIndexPage() {
     return mapping;
   }, [situations]);
 
-  const { filteredSituations, hasResults, totalResults } =
-    useSituationSearch(searchQuery, situations);
+  const { filteredSituations, hasResults, totalResults } = useSituationSearch(
+    searchQuery,
+    situations,
+    activeFilters,
+  );
 
   const handleSituationSelect = useCallback(
     (id: string) => {
@@ -38,27 +51,73 @@ export default function SituationsIndexPage() {
     setSearchQuery(value);
   }, []);
 
+  const handleToggleFilter = useCallback((context: SituationContext) => {
+    setActiveFilters((prev) => {
+      const next = new Set(prev);
+      if (next.has(context)) {
+        next.delete(context);
+      } else {
+        next.add(context);
+      }
+      return next;
+    });
+  }, []);
+
+  const handleResetFilters = useCallback(() => {
+    setActiveFilters(new Set());
+  }, []);
+
+  const isFiltering = activeFilters.size > 0 || searchQuery.trim().length > 0;
+
   return (
     <PageLayout>
-      <SearchBar value={searchQuery} onChange={handleSearchChange} />
+      {/* Sticky filter area — compact, reduced shadow */}
+      <div
+        className={cn(
+          "sticky top-19 z-10",
+          "bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80",
+          "border-b border-border/30",
+          "shadow-sm",
+        )}
+      >
+        <div className="mx-auto max-w-md px-4 py-3 sm:max-w-2xl sm:px-6">
+          <h1
+            className={cn("font-semibold text-foreground mb-3", headingClass)}
+          >
+            What's happening right now?
+          </h1>
+
+          <FilterPills
+            filters={activeFilters}
+            onToggle={handleToggleFilter}
+            onReset={handleResetFilters}
+          />
+        </div>
+      </div>
 
       <main className="mx-auto max-w-md px-4 py-6 sm:max-w-2xl sm:px-6 pb-8">
-        {searchQuery.trim() && hasResults && (
+        {/* Secondary: collapsible word search */}
+        <SearchDisclosure value={searchQuery} onChange={handleSearchChange} />
+
+        {/* Result count when actively filtering */}
+        {isFiltering && hasResults && (
           <p
-            className={cn("text-muted-foreground mb-4", captionClass)}
+            className={cn("text-muted-foreground mt-4", captionClass)}
             aria-live="polite"
           >
             Showing {totalResults} {totalResults === 1 ? "result" : "results"}
           </p>
         )}
+
+        {/* Grouped situation cards or empty state */}
         {hasResults ? (
-          <div className="space-y-8">
+          <div className="mt-6 space-y-8">
             {Object.entries(filteredSituations).map(
-              ([context, situations]) => (
+              ([context, contextSituations]) => (
                 <SituationGroup
                   key={context}
                   context={context as SituationContext}
-                  situations={situations}
+                  situations={contextSituations}
                   onSituationSelect={handleSituationSelect}
                   situationIdByTitle={situationIdByTitle}
                 />
@@ -66,7 +125,7 @@ export default function SituationsIndexPage() {
             )}
           </div>
         ) : (
-          <EmptyState onSuggestionClick={handleSearchChange} />
+          <EmptyState />
         )}
       </main>
     </PageLayout>
