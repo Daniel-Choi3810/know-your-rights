@@ -80,12 +80,14 @@ export default function SituationsSearchPage() {
           "shadow-sm",
         )}
       >
-        <div className="mx-auto max-w-md px-4 py-3 sm:max-w-2xl sm:px-6">
-          <h1
-            className={cn("font-semibold text-foreground mb-3", headingClass)}
-          >
+        <div className="flex flex-col mx-auto max-w-md px-4 py-3 sm:max-w-2xl sm:px-6">
+          <h1 className={cn("font-semibold text-foreground", headingClass)}>
             What's happening right now?
           </h1>
+
+          <span className="text-gray-600 italic mb-2 ">
+            More options to the right →
+          </span>
 
           <FilterPills
             filters={activeFilters}
