@@ -29,13 +29,13 @@ export const SITUATIONS: readonly Situation[] = [
   },
   {
     id: "vehicle",
-    title: "In a vehicle",
+    title: "In a car",
     hint: "Traffic stops & more",
     icon: CarIcon,
   },
   {
     id: "detained",
-    title: "Detained / custody",
+    title: "Arrested / detained",
     hint: "Your rights matter",
     icon: AlertTriangleIcon,
   },

@@ -1,5 +1,6 @@
 import {
   AlertCircle as AlertCircleIcon,
+  ArrowDown,
   ArrowDown as ArrowDownIcon,
   CheckCircle2 as CheckCircle2Icon,
 } from "lucide-react";
@@ -26,20 +27,25 @@ export function Checklist({
 
   return (
     <section className="mb-10" aria-labelledby="checklist-heading">
-      <h2
-        id="checklist-heading"
-        className={cn(
-          "font-semibold text-foreground mb-4 flex items-center gap-2",
-          headingClass,
-        )}
-      >
-        <AlertCircleIcon
-          className="h-5 w-5 text-primary shrink-0"
-          aria-hidden="true"
-        />
-        What to do right now
-      </h2>
-
+      <div className="flex-col justify-end items-end">
+        <h2
+          id="checklist-heading"
+          className={cn(
+            "font-semibold text-foreground flex items-center gap-2",
+            headingClass,
+          )}
+        >
+          <AlertCircleIcon
+            className="h-5 w-5 text-primary shrink-0"
+            aria-hidden="true"
+          />
+          What to do right now
+        </h2>
+        <div className="flex items-center gap-x-1 text-xs text-muted-foreground ml-7 mt-0.5 mb-2">
+          <p className="">Tap below to check off</p>
+          <ArrowDown width="15px" />
+        </div>
+      </div>
       <div className="space-y-2" role="group" aria-label="Checklist steps">
         {items.map((item, idx) => {
           const key = `${situationId}-${idx}`;
@@ -83,8 +89,8 @@ export function Checklist({
                   "focus-visible:outline-none focus-visible:ring-2",
                   "focus-visible:ring-primary focus-visible:ring-offset-2",
                   isChecked
-                    ? "bg-muted/40 border border-primary/20 text-muted-foreground"
-                    : "bg-card border border-border/50",
+                    ? "border-2 border-gray-400 text-muted-foreground"
+                    : "bg-card border border-gray-300 shadow-md",
                 )}
               >
                 <span className="shrink-0 mt-0.5" aria-hidden="true">

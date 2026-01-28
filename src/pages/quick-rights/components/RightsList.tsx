@@ -19,7 +19,7 @@ export function RightsList({ rights }: RightsListProps) {
       <h2
         className={cn(
           "font-bold text-foreground mb-4 flex items-center gap-2",
-          headingClass
+          headingClass,
         )}
       >
         <Shield className="h-6 w-6 text-primary" aria-hidden="true" />
@@ -30,7 +30,7 @@ export function RightsList({ rights }: RightsListProps) {
         {rights.map((right) => (
           <div
             key={right.title}
-            className="border-b border-border pb-4 last:border-b-0"
+            className="border-b-2  border-gray-300 pb-4 last:border-b-0"
           >
             <h3 className={cn("font-semibold text-foreground", bodyClass)}>
               {right.title}

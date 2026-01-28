@@ -28,9 +28,8 @@ export function SituationButton({
       type="button"
       onClick={() => onNavigate(situation.id)}
       className={cn(
-        "flex h-full w-full flex-col rounded-lg",
-        // Softened border (50% opacity) reduces visual boxing
-        "border border-border/50",
+        "flex h-full w-full flex-col rounded-lg shadow-gray-300 shadow-lg",
+        "border border-gray-300",
         "bg-card p-4 text-left",
         // Targeted transitions with reduced motion support
         "transition-colors motion-reduce:transition-none",

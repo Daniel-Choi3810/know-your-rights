@@ -43,7 +43,7 @@ export function SituationGrid({
         onClick={onViewAll}
         className="w-full mt-4 justify-center py-3 font-medium text-primary hover:bg-muted/50"
       >
-        See all situations →
+        Click for all situations →
       </Button>
     </section>
   );

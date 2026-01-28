@@ -23,18 +23,19 @@ export function SearchBar({ value, onChange }: SearchBarProps) {
         // Sticky below the header (header is ~92px with py-6)
         "sticky top-19 z-10",
         "bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80",
-        "shadow-sm",
+        "shadow-gray-400 shadow-lg border-blue-300 border-4 rounded-b-2xl",
       )}
     >
       <div className="mx-auto max-w-md px-4 py-3 sm:max-w-2xl sm:px-6">
         {/* Helper text for clarity */}
-        <p className={cn("text-muted-foreground mb-2", captionClass)}>
+        <p className={cn("text-muted-foreground mb-2 italic", captionClass)}>
           Type a word like "door", "traffic stop", or "work"
         </p>
 
         <div className="relative">
           <InputGroup
             className={cn(
+              "placeholder: font-semibold border p-2",
               "border-border/50 bg-card",
               "transition-colors motion-reduce:transition-none",
               "hover:border-primary/50",
@@ -47,11 +48,17 @@ export function SearchBar({ value, onChange }: SearchBarProps) {
           >
             <InputGroupInput
               value={value}
-              onChange={(e: Event) =>
-                onChange((e.target as HTMLInputElement).value)
-              }
-              aria-label="Search situations"
-              placeholder="Search situations..."
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  (e.currentTarget as HTMLInputElement).blur(); // dismiss keyboard on mobile
+                }
+              }}
+              onChange={(e: Event) => {
+                onChange((e.target as HTMLInputElement).value);
+              }}
+              aria-label="Search here"
+              placeholder="Search here..."
               enterKeyHint="search"
             />
             <InputGroupAddon>

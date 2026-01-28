@@ -15,14 +15,7 @@ export function EmptyState({ onSuggestionClick }: EmptyStateProps) {
   const bodyClass = getTextSizeClass("body", largeTextMode);
 
   return (
-    <div className="flex flex-col items-center justify-center py-12 text-center">
-      <div className="mb-4 p-3 rounded-full bg-muted">
-        <SearchIcon
-          className="h-6 w-6 text-muted-foreground"
-          aria-hidden="true"
-        />
-      </div>
-
+    <div className="flex flex-col items-center justify-center py-2 text-center">
       <h2 className={cn("font-semibold text-foreground mb-2", headingClass)}>
         No matching situations
       </h2>

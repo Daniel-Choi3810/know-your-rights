@@ -2,6 +2,7 @@ import {
   Shield as ShieldIcon,
   Copy as CopyIcon,
   CheckCircle2 as CheckCircle2Icon,
+  ArrowDown,
 } from "lucide-react";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
@@ -32,12 +33,16 @@ export function ScriptCards({
             headingClass,
           )}
         >
-          <ShieldIcon className="h-5 w-5 text-primary shrink-0" aria-hidden="true" />
+          <ShieldIcon
+            className="h-5 w-5 text-primary shrink-0"
+            aria-hidden="true"
+          />
           Exact words to say
         </h2>
-        <p className="text-xs text-muted-foreground ml-7 mt-0.5">
-          Tap to copy
-        </p>
+        <div className="flex items-center gap-x-1 text-xs text-muted-foreground ml-7 mt-0.5">
+          <p className="">Tap the words below to copy</p>
+          <ArrowDown width="15px" />
+        </div>
       </div>
 
       {/* Live region for copy feedback */}
@@ -58,12 +63,12 @@ export function ScriptCards({
               className={cn(
                 "w-full text-left min-h-11",
                 "p-3 overflow-hidden rounded-md",
-                "border-0 shadow-md",
+                "border shadow-md",
                 "transition-colors motion-reduce:transition-none",
                 "hover:bg-muted/30 active:bg-muted/50",
                 "focus-visible:outline-none focus-visible:ring-2",
                 "focus-visible:ring-primary focus-visible:ring-offset-2",
-                "bg-card"
+                "bg-card",
               )}
             >
               <div className="flex items-center gap-3">
