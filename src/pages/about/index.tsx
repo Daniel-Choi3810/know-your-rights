@@ -1,6 +1,6 @@
 import { PageLayout } from "@/components/Layout/PageLayout";
-import { Header } from "@/components/Header/Header";
-import { useAccessibility } from "@/context/AccessibilityContext";
+import { SecondaryPageHeader } from "@/components/SecondaryPageHeader";
+import { GhostBackButton } from "@/components/GhostBackButton";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
 
@@ -11,19 +11,18 @@ import {
   EmergencyNotice,
 } from "./components";
 import { INFO_SECTIONS } from "./constants";
-import { useHomeNavigate } from "@/lib/hooks/useHomeNavigate";
-import { BackButton } from "@/components/BackButton";
+import { useBackNavigate } from "@/lib/hooks/useBackNavigate";
+import { ROUTES } from "@/lib/routes";
 
 export default function AboutPage() {
-  const handleHome = useHomeNavigate();
-  const { largeTextMode } = useAccessibility();
-  const bodyClass = getTextSizeClass("body", largeTextMode);
+  const handleBack = useBackNavigate(ROUTES.rights);
+  const bodyClass = getTextSizeClass("body");
 
   return (
     <PageLayout>
-      <Header title="About" onBack={handleHome} />
+      <main className="mx-auto max-w-md px-4 pt-0 pb-8 sm:max-w-2xl sm:px-6">
+        <SecondaryPageHeader title="About" onBack={handleBack} />
 
-      <main className="mx-auto max-w-md px-4 py-6 sm:max-w-2xl sm:px-6 pb-24">
         <p className={cn("text-muted-foreground mb-6", bodyClass)}>
           Offline, private, educational.
         </p>
@@ -39,7 +38,7 @@ export default function AboutPage() {
         <SourcesSection />
         <FeedbackSection />
         <EmergencyNotice />
-        <BackButton onBack={handleHome} />
+        <GhostBackButton onBack={handleBack} />
       </main>
     </PageLayout>
   );

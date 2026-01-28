@@ -10,4 +10,7 @@ export const ROUTES = {
   situationDetail: (id: string) => `/situations/${id}`,
   resources: "/resources",
   about: "/about",
+  // Aliases for new IA naming
+  search: "/situations",
+  rights: "/quick-rights",
 } as const;

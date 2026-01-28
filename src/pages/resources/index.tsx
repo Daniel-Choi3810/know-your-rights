@@ -1,5 +1,6 @@
 import { PageLayout } from "@/components/Layout/PageLayout";
-import { Header } from "@/components/Header/Header";
+import { SecondaryPageHeader } from "@/components/SecondaryPageHeader";
+import { GhostBackButton } from "@/components/GhostBackButton";
 
 import {
   IntroSection,
@@ -8,16 +9,17 @@ import {
   Disclaimer,
 } from "./components";
 import { RESOURCE_SECTIONS } from "./constants";
-import { useHomeNavigate } from "@/lib/hooks/useHomeNavigate";
-import { BackButton } from "@/components/BackButton";
+import { useBackNavigate } from "@/lib/hooks/useBackNavigate";
+import { ROUTES } from "@/lib/routes";
 
 export default function ResourcesPage() {
-  const handleHome = useHomeNavigate();
+  const handleBack = useBackNavigate(ROUTES.rights);
+
   return (
     <PageLayout>
-      <Header title="Resources" onBack={handleHome} />
+      <main className="mx-auto max-w-md px-4 pt-0 pb-8 sm:max-w-2xl sm:px-6">
+        <SecondaryPageHeader title="Resources" onBack={handleBack} />
 
-      <main className="mx-auto max-w-md px-4 py-6 sm:max-w-2xl sm:px-6 pb-24">
         <IntroSection />
         <OfflineNotice />
 
@@ -26,7 +28,7 @@ export default function ResourcesPage() {
         ))}
 
         <Disclaimer />
-        <BackButton onBack={handleHome} />
+        <GhostBackButton onBack={handleBack} />
       </main>
     </PageLayout>
   );

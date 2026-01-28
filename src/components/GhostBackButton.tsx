@@ -1,0 +1,36 @@
+import { ChevronLeftIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { getTextSizeClass } from "@/lib/textSize";
+
+interface GhostBackButtonProps {
+  onBack: () => void;
+}
+
+/**
+ * Ghost back button for bottom of secondary pages.
+ * Minimal styling, full width, easy to tap.
+ */
+export function GhostBackButton({ onBack }: GhostBackButtonProps) {
+  const captionClass = getTextSizeClass("caption");
+
+  return (
+    <button
+      type="button"
+      onClick={onBack}
+      className={cn(
+        "w-full min-h-11 mt-8 mb-4",
+        "flex items-center justify-center gap-1",
+        "text-muted-foreground font-medium",
+        "rounded-md",
+        "transition-colors motion-reduce:transition-none",
+        "active:bg-muted/50",
+        "focus-visible:outline-none focus-visible:ring-2",
+        "focus-visible:ring-primary focus-visible:ring-offset-2",
+        captionClass,
+      )}
+    >
+      <ChevronLeftIcon className="h-4 w-4" aria-hidden="true" />
+      <span>Back</span>
+    </button>
+  );
+}

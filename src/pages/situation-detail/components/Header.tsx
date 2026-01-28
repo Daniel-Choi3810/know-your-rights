@@ -49,13 +49,6 @@ export function Header({ title, onBack }: HeaderProps) {
               {title}
             </h2>
           </div>
-
-          <Badge
-            variant="outline"
-            className="text-xs font-medium rounded-md text-muted-foreground border-border/50 shrink-0"
-          >
-            ✓ Offline
-          </Badge>
         </div>
       </div>
     </header>
