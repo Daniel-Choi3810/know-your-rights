@@ -42,15 +42,12 @@ const NAV_ITEMS: readonly NavItem[] = [
 
 /**
  * Determines the active tab based on current path.
- * Derives from NAV_ITEMS rather than maintaining separate logic.
+ * Returns null when the path doesn't exactly match any nav item
+ * (e.g. situation detail pages, 404 pages).
  */
-function getActiveTab(currentPath: string): NavId {
-  const match = NAV_ITEMS.find((item) =>
-    item.path === ROUTES.home
-      ? currentPath === ROUTES.home
-      : currentPath.startsWith(item.path),
-  );
-  return match?.id ?? "home";
+function getActiveTab(currentPath: string): NavId | null {
+  const match = NAV_ITEMS.find((item) => currentPath === item.path);
+  return match?.id ?? null;
 }
 
 export function BottomNavBar() {
