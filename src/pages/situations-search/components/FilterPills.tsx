@@ -15,7 +15,7 @@ const FILTER_OPTIONS = [
   { context: "work", label: "At work" },
   { context: "vehicle", label: "In a car" },
   { context: "custody", label: "Arrested" },
-  { context: "witness", label: "Helping" },
+  { context: "witness", label: "Helping someone else" },
 ] as const;
 
 export function FilterPills({ filters, onToggle, onReset }: FilterPillsProps) {
