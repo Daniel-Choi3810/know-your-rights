@@ -37,8 +37,7 @@ export default function SituationsIndexPage() {
   return (
     <PageLayout>
       <div className="min-h-screen bg-background text-foreground font-sans">
-        <Header title="Search situations" onBack={handleHome} />
-
+        <Header title="Search" onBack={handleHome} />
         <SearchBar value={searchQuery} onChange={handleSearchChange} />
 
         <main className="mx-auto max-w-md px-4 py-6 sm:max-w-2xl sm:px-6 pb-24">
