@@ -24,12 +24,27 @@ const PRIMARY_TABS: readonly NavTab[] = [
 
 /**
  * Determines the active tab based on current path.
- * Uses exact matching so sub-paths (e.g. /situations/:id) and
- * secondary pages (Resources, About) show no active tab.
+ * Primary pages that match return the current path.
+ * Secondary pages (Resources, About) show no active tab.
  */
 function getActiveTabId(currentPath: string): string | null {
-  const match = PRIMARY_TABS.find((tab) => currentPath === tab.path);
-  return match?.id ?? null;
+  if (currentPath === ROUTES.home) return "home";
+
+  // Treat situation detail as part of Search
+  if (
+    currentPath === ROUTES.search ||
+    currentPath.startsWith(ROUTES.situations)
+  ) {
+    return "search";
+  }
+
+  // Rights section (adjust depending on your routes)
+  if (currentPath === ROUTES.rights || currentPath.startsWith(ROUTES.rights)) {
+    return "rights";
+  }
+
+  // Resources/About (and anything else) => no highlight
+  return null;
 }
 
 /**
