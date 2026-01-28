@@ -30,7 +30,7 @@ export function Header({
         "shadow-sm",
       )}
     >
-      <div className="mx-auto max-w-md py-4 sm:max-w-2xl sm:px-6 pr-4">
+      <div className="mx-auto max-w-md py-4 sm:max-w-2xl sm:px-6">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center justify-start gap-1 flex-1 min-w-0">
             {/* Back button with visible text label */}
@@ -40,7 +40,7 @@ export function Header({
                 onClick={onBack}
                 aria-label="Go back to search"
                 className={cn(
-                  "min-h-11 pl-4 -ml-2 rounded-md",
+                  "min-h-11 px-2 -ml-2 rounded-md",
                   "flex items-center gap-0.5",
                   "text-muted-foreground font-medium text-sm",
                   "transition-colors motion-reduce:transition-none",

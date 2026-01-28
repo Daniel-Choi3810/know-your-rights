@@ -6,7 +6,6 @@ export function TextToggle() {
   return (
     <div className="flex items-center gap-2">
       {/* <span className="text-sm font-medium">Text size</span> */}
-
       <div
         role="group"
         aria-label="Text size"
