@@ -24,19 +24,12 @@ const PRIMARY_TABS: readonly NavTab[] = [
 
 /**
  * Determines the active tab based on current path.
- * Returns null for secondary pages (Resources, About) so no tab is highlighted.
+ * Uses exact matching so sub-paths (e.g. /situations/:id) and
+ * secondary pages (Resources, About) show no active tab.
  */
 function getActiveTabId(currentPath: string): string | null {
-  // Check primary tabs
-  for (const tab of PRIMARY_TABS) {
-    if (tab.path === ROUTES.home) {
-      if (currentPath === ROUTES.home) return tab.id;
-    } else if (currentPath.startsWith(tab.path)) {
-      return tab.id;
-    }
-  }
-  // Secondary pages (resources, about, etc.) - no active tab
-  return null;
+  const match = PRIMARY_TABS.find((tab) => currentPath === tab.path);
+  return match?.id ?? null;
 }
 
 /**

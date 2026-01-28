@@ -13,18 +13,21 @@ import {
   RightsSection,
   ActionButtons,
 } from "./components";
-import { DEFAULT_SITUATION_ID } from "./constants";
 import { useBackNavigate } from "@/lib/hooks/useBackNavigate";
 import { useSituations } from "@/lib/hooks/useContent";
+import { NotFoundPage } from "../_404";
 
 export function SituationDetailPage() {
   const { params } = useRoute();
   const { go } = useNavigate();
   const handleBack = useBackNavigate();
   const situations = useSituations();
-  const situationId = params.id ?? DEFAULT_SITUATION_ID;
-  const situation =
-    situations[situationId] ?? situations[DEFAULT_SITUATION_ID];
+  const situationId = params.id;
+  const situation = situationId ? situations[situationId] : null;
+
+  if (!situation) {
+    return <NotFoundPage />;
+  }
 
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
   const [copiedScript, setCopiedScript] = useState<string | null>(null);
