@@ -7,7 +7,7 @@ type AppHeaderProps = {
 };
 
 export function AppHeader({ rightSlot }: AppHeaderProps) {
-  const { offlineReady, badgeText } = useOfflineStatus();
+  const { offlineReady, needsReload, badgeText, reload } = useOfflineStatus();
 
   return (
     <header
@@ -44,23 +44,43 @@ export function AppHeader({ rightSlot }: AppHeaderProps) {
             </p>
           </div>
 
-          {/* Right: offline + future controls */}
+          {/* Right: offline status + future controls */}
           <div className="flex items-center gap-2 shrink-0">
-            <span
-              className={cn(
-                "border rounded-2xl",
-                "px-3 py-1.5",
-                "text-[11px] leading-tight whitespace-nowrap",
-                "transition-colors motion-reduce:transition-none",
-                offlineReady
-                  ? "border-border/50 text-muted-foreground"
-                  : "border-border/40 text-muted-foreground/70",
-              )}
-              aria-label={badgeText}
-              title={badgeText}
-            >
-              {offlineReady ? `✓ ${badgeText}` : badgeText}
-            </span>
+            {needsReload ? (
+              <button
+                type="button"
+                onClick={reload}
+                className={cn(
+                  "border rounded-2xl",
+                  "px-3 py-1.5",
+                  "text-[11px] leading-tight whitespace-nowrap",
+                  "border-primary/50 text-primary bg-primary/10",
+                  "transition-colors motion-reduce:transition-none",
+                  "hover:bg-primary/20 active:bg-primary/30",
+                  "focus-visible:outline-none focus-visible:ring-2",
+                  "focus-visible:ring-primary focus-visible:ring-offset-2",
+                )}
+                aria-label="Finish offline setup by reloading the page"
+              >
+                ↻ Finish setup
+              </button>
+            ) : (
+              <span
+                className={cn(
+                  "border rounded-2xl",
+                  "px-3 py-1.5",
+                  "text-[11px] leading-tight whitespace-nowrap",
+                  "transition-colors motion-reduce:transition-none",
+                  offlineReady
+                    ? "border-border/50 text-muted-foreground"
+                    : "border-border/40 text-muted-foreground/70",
+                )}
+                aria-label={badgeText}
+                title={badgeText}
+              >
+                {offlineReady ? `✓ ${badgeText}` : badgeText}
+              </span>
+            )}
 
             {/* Reserved for language toggle or other header utilities */}
             {rightSlot}

@@ -11,6 +11,7 @@ import RightsPage from "./pages/rights";
 import ResourcesPage from "./pages/resources";
 import AboutPage from "./pages/about";
 import { SituationDetailPage } from "./pages/situation-detail";
+import { SWDebugGate } from "./components/SWDebugPanel";
 
 export function App() {
   return (
@@ -25,6 +26,7 @@ export function App() {
           <Route path={ROUTES.about} component={AboutPage} />
           <Route default component={NotFoundPage} />
         </Router>
+        <SWDebugGate />
       </AccessibilityProvider>
     </LocationProvider>
   );
