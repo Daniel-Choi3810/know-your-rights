@@ -98,22 +98,32 @@ src/
 │   │   ├── components/  # InfoSection, FeedbackSection, etc.
 │   │   └── constants.ts # Content data
 │   └── settings/
+├── lib/
+│   ├── content.ts       # Async content loaders (JSON fetch + in-memory cache)
+│   ├── hooks/
+│   │   └── useContent.ts # useSituations() and useRights() hooks
+│   └── ...
 └── types/               # TypeScript definitions
 
-content/
-├── en/situations/       # English content
-├── es/situations/       # Spanish content
-└── resources.json       # Hotlines, organizations
+public/
+├── content/
+│   └── en/
+│       ├── situations.json  # All situation data (precached by SW)
+│       └── rights.json      # Core rights, warrants, reminders (precached by SW)
+├── icons/                   # PWA icons (192, 512, maskable)
+├── favicon.svg
+└── manifest.webmanifest     # PWA manifest
 ```
 
 ## Contributing
 
 ### Adding a New Situation
 
-1. Create a JSON file in `content/en/situations/`
-2. Follow the schema in `CLAUDE.md`
-3. Add Spanish translation in `content/es/situations/`
-4. Test offline functionality
+1. Add the situation entry to `public/content/en/situations.json`
+2. Add the inline fallback in `src/pages/situation-detail/constants.ts`
+3. Follow the `SituationData` type in `src/pages/situation-detail/types.ts`
+4. Add Spanish translation in `public/content/es/situations.json` (when available)
+5. Test offline functionality after `npm run build && npm run preview`
 
 ### Component Development
 

@@ -13,16 +13,18 @@ import {
   RightsSection,
   ActionButtons,
 } from "./components";
-import { SITUATION_DATA, DEFAULT_SITUATION_ID } from "./constants";
+import { DEFAULT_SITUATION_ID } from "./constants";
 import { useBackNavigate } from "@/lib/hooks/useBackNavigate";
+import { useSituations } from "@/lib/hooks/useContent";
 
 export function SituationDetailPage() {
   const { params } = useRoute();
   const { go } = useNavigate();
   const handleBack = useBackNavigate();
+  const situations = useSituations();
   const situationId = params.id ?? DEFAULT_SITUATION_ID;
   const situation =
-    SITUATION_DATA[situationId] ?? SITUATION_DATA[DEFAULT_SITUATION_ID];
+    situations[situationId] ?? situations[DEFAULT_SITUATION_ID];
 
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
   const [copiedScript, setCopiedScript] = useState<string | null>(null);

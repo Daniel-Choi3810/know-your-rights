@@ -25,7 +25,7 @@ Provide immediate, actionable guidance for people encountering law enforcement o
 | Components | shadcn/ui + Storybook |
 | Unit Tests | Vitest |
 | E2E Tests | Playwright |
-| PWA | Workbox via vite-plugin-pwa (to be added) |
+| PWA | Workbox via vite-plugin-pwa |
 
 ## Project Structure
 
@@ -39,9 +39,12 @@ src/
 ├── context/             # React contexts
 │   └── AccessibilityContext.tsx
 ├── lib/                 # Utilities and helpers
+│   ├── content.ts       # Async content loaders (situations, rights JSON)
 │   ├── routes.ts        # Centralized route definitions
 │   ├── textSize.ts      # Text size utilities (heading/title/body/caption)
-│   ├── useNavigate.ts   # Navigation hook wrapper
+│   ├── hooks/
+│   │   ├── useNavigate.ts   # Navigation hook wrapper
+│   │   └── useContent.ts    # Content loading hooks (useSituations, useRights)
 │   └── utils.ts         # General utilities (cn, etc.)
 ├── pages/               # Route-level components
 │   ├── home/            # Home page with situation picker
@@ -75,16 +78,17 @@ src/
 ├── index.tsx            # App entry point
 └── style.css            # Global styles + CSS variables
 
-content/
-├── en/
-│   └── situations/      # English situation JSON files
-├── es/
-│   └── situations/      # Spanish situation JSON files
-└── resources.json       # Hotlines, legal aid, community resources
-
 public/
-├── icons/               # PWA icons
-└── manifest.json        # PWA manifest
+├── content/
+│   └── en/
+│       ├── situations.json  # All situation data (precached)
+│       └── rights.json      # Core rights, warrants, reminders (precached)
+├── icons/
+│   ├── icon-192.png         # PWA icon 192x192
+│   ├── icon-512.png         # PWA icon 512x512
+│   └── icon-maskable-512.png # Maskable icon for Android
+├── favicon.svg
+└── manifest.webmanifest     # PWA manifest
 ```
 
 ## Architecture Patterns
@@ -137,19 +141,17 @@ import { cn } from "@/lib/utils";
 className={cn("base-class", conditional && "conditional-class")}
 ```
 
-### Pre-computed Data
-For performance, pre-compute lookups at module load rather than per-render:
+### Content Loading (JSON + Inline Fallback)
+Pages load content from precached JSON files via hooks, with inline constants as immediate fallback (no loading spinners):
 ```tsx
-// constants.ts - computed once at import
-export const SITUATIONS_BY_CONTEXT = (() => {
-  const grouped: Record<string, SituationData[]> = {};
-  // ... grouping logic
-  return grouped;
-})();
+import { useSituations, useRights } from "@/lib/hooks/useContent";
 
-// Usage - O(1) lookup
-const situations = SITUATIONS_BY_CONTEXT[context];
+// Returns inline data immediately, updates from JSON in background
+const situations = useSituations();
+const { coreRights, searchesAndWarrants, reminders } = useRights();
 ```
+
+Content JSON lives in `public/content/{lang}/` and is precached by the service worker. The fetch path is language-aware via `localStorage.getItem("kyr-lang")`.
 
 ### Text Size Variants
 Use `getTextSizeClass()` for consistent text sizing (large text by default):
@@ -297,19 +299,22 @@ Features:
 ## Offline Strategy
 
 ### Precache (essential, always available)
-- Core app shell (HTML, CSS, JS)
-- All situation JSON files
-- Icons and fonts
-- Quick Rights content
+- Core app shell (HTML, CSS, JS) — Vite build output
+- `public/content/en/situations.json` and `rights.json`
+- PWA icons and favicon
+- Managed by Workbox via `vite-plugin-pwa` with `globPatterns: ["**/*.{js,css,html,svg,png,ico,json,woff,woff2}"]`
 
 ### Runtime Cache
-- Content updates: Stale-While-Revalidate
-- Audio files: Cache First with size limits
+- Same-origin static assets (style, script, image): CacheFirst with 30-day expiration
+- External links (resources page): not cached, may fail offline
 
-### Content Versioning
-- `manifest.json` includes `contentVersion`
-- On online: check for updates, prompt user
-- User controls when to update
+### SPA Navigation Fallback
+- Workbox `navigateFallback: "/index.html"` ensures all SPA routes work offline
+- Denylist: `/^\/api/` and `/\.[^/]+$/` (file extensions)
+
+### Service Worker Update
+- `registerType: "autoUpdate"` — SW updates automatically on reload
+- No user prompt required; new content available on next visit
 
 ## Accessibility Requirements
 
@@ -331,7 +336,7 @@ Features:
 - **No situation path logging**: Never record which situations users view
 - **Clear disclaimers**: "This is not legal advice" on every situation
 - **No external requests in offline mode**: All content local
-- **localStorage only for preferences**: Only accessibility settings stored
+- **localStorage only for preferences**: Only language preference (`kyr-lang`) stored
 
 ## Development Commands
 
@@ -358,7 +363,8 @@ npm run test         # Run Vitest tests
 - [x] Resources page with external help links
 - [x] About page with disclaimers, sources, privacy, feedback
 - [ ] 5-7 situations with full content
-- [ ] PWA offline caching (Workbox)
+- [x] PWA offline caching (Workbox via vite-plugin-pwa)
+- [x] Content packaged as precached JSON (public/content/en/)
 - [ ] English + Spanish for core screens
 - [ ] Basic Storybook component library
 

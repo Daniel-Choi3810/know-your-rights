@@ -1,0 +1,50 @@
+{
+  "door": {
+    "title": "[ES] Someone at the door",
+    "context": "home",
+    "checklist": [],
+    "scripts": [],
+    "conditionals": [],
+    "rights": []
+  },
+  "public": {
+    "title": "[ES] Stopped in public",
+    "context": "public",
+    "checklist": [],
+    "scripts": [],
+    "conditionals": [],
+    "rights": []
+  },
+  "work": {
+    "title": "[ES] At work",
+    "context": "work",
+    "checklist": [],
+    "scripts": [],
+    "conditionals": [],
+    "rights": []
+  },
+  "vehicle": {
+    "title": "[ES] In a vehicle",
+    "context": "vehicle",
+    "checklist": [],
+    "scripts": [],
+    "conditionals": [],
+    "rights": []
+  },
+  "detained": {
+    "title": "[ES] Detained or in custody",
+    "context": "custody",
+    "checklist": [],
+    "scripts": [],
+    "conditionals": [],
+    "rights": []
+  },
+  "help": {
+    "title": "[ES] Helping someone else",
+    "context": "witness",
+    "checklist": [],
+    "scripts": [],
+    "conditionals": [],
+    "rights": []
+  }
+}

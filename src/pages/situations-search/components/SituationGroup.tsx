@@ -6,19 +6,21 @@ import type {
   SituationData,
 } from "../../situation-detail/types";
 import { SITUATION_CONTEXTS } from "../../situation-detail/types";
-import { CONTEXT_ICONS, SITUATION_ID_BY_TITLE } from "../constants";
+import { CONTEXT_ICONS } from "../constants";
 import { SituationCard } from "./SituationCard";
 
 interface SituationGroupProps {
   context: SituationContext;
   situations: SituationData[];
   onSituationSelect: (id: string) => void;
+  situationIdByTitle: Record<string, string>;
 }
 
 export function SituationGroup({
   context,
-  situations: situations,
+  situations,
   onSituationSelect,
+  situationIdByTitle,
 }: SituationGroupProps) {
   const { largeTextMode } = useAccessibility();
   const headingClass = getTextSizeClass("title", largeTextMode);
@@ -42,7 +44,7 @@ export function SituationGroup({
 
       <div className="space-y-2">
         {situations.map((situation) => {
-          const situationId = SITUATION_ID_BY_TITLE[situation.title] ?? "";
+          const situationId = situationIdByTitle[situation.title] ?? "";
           return (
             <SituationCard
               key={situationId}
