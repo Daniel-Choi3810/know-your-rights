@@ -21,7 +21,7 @@ In high-stress encounters, people need clear answers to "what do I do right now?
 - **About**: App info, privacy policy, sources, and feedback contact
 - **Multilingual**: English and Spanish support
 - **Offline-First**: Full functionality without internet connection
-- **Accessibility**: Large text mode (persisted), screen reader support, reduced motion support
+- **Accessibility**: Large text by default, screen reader support, reduced motion support
 - **Privacy-Focused**: No tracking, no logging, no personal data stored
 - **Calm UI**: Designed for high-stress situations with minimal visual noise
 
@@ -137,7 +137,7 @@ Include accessibility checks using the a11y addon.
 
 This app is designed for use in high-stress situations:
 
-- **Large text mode**: Toggle in header, persisted across sessions
+- **Large text by default**: Optimized for readability in high-stress situations
 - **Reduced motion**: Respects system preferences
 - **Screen readers**: Full ARIA support
 - **Keyboard navigation**: Consistent focus indicators

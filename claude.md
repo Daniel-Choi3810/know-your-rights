@@ -108,12 +108,11 @@ export function SomePage() {
 ```
 
 ### Accessibility Context
-Global accessibility settings managed via React Context:
-- `largeTextMode` - persisted to localStorage
-- `toggleLargeTextMode()` - toggle function
+Global accessibility settings managed via React Context.
+Large text is enabled by default for better readability in high-stress situations.
 
 ```tsx
-const { largeTextMode, toggleLargeTextMode } = useAccessibility();
+const { largeTextMode } = useAccessibility(); // Always returns true
 ```
 
 ### Centralized Routes
@@ -153,14 +152,13 @@ const situations = SITUATIONS_BY_CONTEXT[context];
 ```
 
 ### Text Size Variants
-Use `getTextSizeClass()` for accessibility-aware text sizing:
+Use `getTextSizeClass()` for consistent text sizing (large text by default):
 ```tsx
 import { getTextSizeClass } from "@/lib/textSize";
-const { largeTextMode } = useAccessibility();
 
 // Available variants: heading, title, body, caption
-const headingClass = getTextSizeClass("heading", largeTextMode);
-const captionClass = getTextSizeClass("caption", largeTextMode);
+const headingClass = getTextSizeClass("heading");
+const captionClass = getTextSizeClass("caption");
 ```
 
 ## Content Schema
@@ -242,7 +240,6 @@ interface Situation {
   - Helping someone else
 - Quick Rights shortcut button
 - Offline status indicator
-- Large text mode toggle (persisted)
 
 ### Situations Search (`/situations`)
 - Sticky search bar with real-time filtering
@@ -294,7 +291,6 @@ Features:
 
 ### Settings (`/settings`)
 - Language (English/Spanish)
-- Text size / Large text mode
 - Audio toggle / low-data mode
 - Clear app data (cache reset)
 
@@ -321,7 +317,7 @@ Features:
 - Minimum tap target: 44x44px
 - Color contrast: 4.5:1 minimum
 - Screen reader labels on all interactive elements (`aria-label`, `aria-pressed`, `aria-current`)
-- Large text mode: 1.5x base font size (persisted to localStorage)
+- Large text by default: 1.5x base font size for better readability
 - Reduced motion support (`motion-reduce:*` variants)
 - Consistent focus rings (`focus-visible:ring-2 ring-primary ring-offset-2`)
 - No dense paragraphs (max 3-4 sentences)
@@ -354,7 +350,7 @@ npm run test         # Run Vitest tests
 - [x] Core navigation and routing
 - [x] Home page with situation picker
 - [x] Bottom navigation bar
-- [x] Large text mode (persisted)
+- [x] Large text by default
 - [x] PageLayout pattern
 - [x] Situations search with search
 - [x] Situation detail page with checklist, scripts, conditionals

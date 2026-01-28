@@ -1,8 +1,6 @@
 import { Badge } from "@/components/ui/badge";
-import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
-import { TextToggle } from "./TextToggle";
 import { ChevronLeftIcon } from "lucide-react";
 import { useLocation } from "preact-iso";
 
@@ -18,8 +16,7 @@ export function Header({
   statusVariant = "default",
   onBack,
 }: HeaderProps) {
-  const { largeTextMode } = useAccessibility();
-  const headingClass = getTextSizeClass("heading", largeTextMode);
+  const headingClass = getTextSizeClass("heading");
   const { path } = useLocation();
   return (
     <header
@@ -61,20 +58,17 @@ export function Header({
             </h1>
           </div>
 
-          <div className="flex items-center gap-6">
-            <Badge
-              variant="outline"
-              className={cn(
-                "font-medium rounded-md",
-                statusVariant === "muted"
-                  ? "text-xs text-muted-foreground/60 border-border/50"
-                  : "text-xs text-muted-foreground border-border/50",
-              )}
-            >
-              ✓ Offline
-            </Badge>
-            <TextToggle />
-          </div>
+          <Badge
+            variant="outline"
+            className={cn(
+              "font-medium rounded-md",
+              statusVariant === "muted"
+                ? "text-xs text-muted-foreground/60 border-border/50"
+                : "text-xs text-muted-foreground border-border/50",
+            )}
+          >
+            ✓ Offline
+          </Badge>
         </div>
       </div>
     </header>
