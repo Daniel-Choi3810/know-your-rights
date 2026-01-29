@@ -20,7 +20,6 @@ export default function ResourcesPage() {
       <main className="mx-auto max-w-md px-4 pt-0 pb-8 sm:max-w-2xl sm:px-6">
         <SecondaryPageHeader title="Resources" onBack={handleBack} />
 
-        <IntroSection />
         <OfflineNotice />
 
         {RESOURCE_SECTIONS.map((section) => (

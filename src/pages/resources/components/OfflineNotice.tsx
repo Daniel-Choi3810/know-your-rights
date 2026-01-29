@@ -11,7 +11,7 @@ export function OfflineNotice() {
     <div
       className={cn(
         "mb-8 flex items-center gap-3 p-3 rounded-md",
-        "border border-border/50 bg-muted/30"
+        "border border-border/70 bg-muted/40",
       )}
     >
       <Info
