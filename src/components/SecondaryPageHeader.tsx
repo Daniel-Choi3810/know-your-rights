@@ -20,7 +20,7 @@ export function SecondaryPageHeader({
   return (
     <div
       className={cn(
-        "sticky top-29 z-10",
+        "sticky z-10",
         "bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80",
         "border-b border-border/30",
         "px-4 py-3 -mx-4 mb-6",
@@ -41,8 +41,8 @@ export function SecondaryPageHeader({
             "focus-visible:ring-primary focus-visible:ring-offset-2",
           )}
         >
-          <ChevronLeftIcon className="h-5 w-5" aria-hidden="true" />
-          <span>Back</span>
+          <ChevronLeftIcon className="h-6 w-6" aria-hidden="true" />
+          {/* <span>Back</span> */}
         </button>
         <h1 className={cn("font-semibold text-foreground", headingClass)}>
           {title}
