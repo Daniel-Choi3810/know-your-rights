@@ -16,7 +16,7 @@ export function LanguageSwitcher() {
     <div
       role="radiogroup"
       aria-label={t("lang.label")}
-      className="inline-flex rounded-full border border-border/50 overflow-hidden"
+      className="inline-flex rounded-full border border-2 overflow-hidden"
     >
       {OPTIONS.map(({ lang: optionLang, label }) => (
         <button
@@ -26,7 +26,7 @@ export function LanguageSwitcher() {
           aria-checked={lang === optionLang}
           onClick={() => setLanguage(optionLang)}
           className={cn(
-            "px-3 py-1.5 text-sm font-medium min-h-[36px] min-w-[36px]",
+            "px-2 py-1 text-xs font-medium min-h-0! min-w-0!",
             "transition-colors motion-reduce:transition-none",
             "focus-visible:outline-none focus-visible:ring-2",
             "focus-visible:ring-primary focus-visible:ring-offset-2",
@@ -35,7 +35,15 @@ export function LanguageSwitcher() {
               : "bg-background text-muted-foreground hover:bg-muted/50",
           )}
         >
-          {label}
+          <span
+            className={cn(
+              lang === optionLang
+                ? "font-semibold"
+                : "bg-background text-muted-foreground hover:bg-muted/50",
+            )}
+          >
+            {label}
+          </span>
         </button>
       ))}
     </div>

@@ -64,7 +64,7 @@ export function AppHeader() {
               <span
                 className={cn(
                   "border rounded-2xl",
-                  "px-3 py-1.5",
+                  "px-1.5 py-1.5",
                   "text-[11px] leading-tight whitespace-nowrap",
                   "transition-colors motion-reduce:transition-none",
                   offlineReady
