@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { getTextSizeClass } from "@/lib/textSize";
+import { useT, type TranslationKey } from "@/lib/i18n";
 import type { SituationContext } from "../../situation-detail/types";
 import { CONTEXT_ICONS } from "../constants";
 
@@ -9,22 +10,23 @@ interface FilterPillsProps {
   onReset: () => void;
 }
 
-const FILTER_OPTIONS = [
-  { context: "home", label: "At home" },
-  { context: "public", label: "Out in public" },
-  { context: "work", label: "At work" },
-  { context: "vehicle", label: "In a car" },
-  { context: "custody", label: "Arrested" },
-  { context: "witness", label: "Helping someone else" },
+const FILTER_OPTIONS: readonly { context: SituationContext; labelKey: TranslationKey }[] = [
+  { context: "home", labelKey: "filter.home" },
+  { context: "public", labelKey: "filter.public" },
+  { context: "work", labelKey: "filter.work" },
+  { context: "vehicle", labelKey: "filter.vehicle" },
+  { context: "custody", labelKey: "filter.custody" },
+  { context: "witness", labelKey: "filter.witness" },
 ] as const;
 
 export function FilterPills({ filters, onToggle, onReset }: FilterPillsProps) {
+  const t = useT();
   const bodyClass = getTextSizeClass("body");
   const captionClass = getTextSizeClass("caption");
   const hasActive = filters.size > 0;
 
   return (
-    <div role="group" aria-label="Filter by situation">
+    <div role="group" aria-label={t("search.filterBy")}>
       {/* OUTER WRAPPER creates the “cut off pill” affordance */}
       <div className="relative -mx-4 px-4">
         {/* RIGHT EDGE FADE overlay (not interactive) */}
@@ -50,7 +52,7 @@ export function FilterPills({ filters, onToggle, onReset }: FilterPillsProps) {
             "snap-x snap-mandatory",
           )}
         >
-          {FILTER_OPTIONS.map(({ context, label }) => {
+          {FILTER_OPTIONS.map(({ context, labelKey }) => {
             const Icon = CONTEXT_ICONS[context];
             const isActive = filters.has(context);
 
@@ -75,7 +77,7 @@ export function FilterPills({ filters, onToggle, onReset }: FilterPillsProps) {
                 )}
               >
                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                {label}
+                {t(labelKey)}
               </button>
             );
           })}
@@ -84,7 +86,7 @@ export function FilterPills({ filters, onToggle, onReset }: FilterPillsProps) {
             <button
               type="button"
               onClick={onReset}
-              aria-label="Reset filters"
+              aria-label={t("search.resetFilters")}
               className={cn(
                 "shrink-0 snap-start",
                 "inline-flex items-center rounded-full px-3",
@@ -97,7 +99,7 @@ export function FilterPills({ filters, onToggle, onReset }: FilterPillsProps) {
                 captionClass,
               )}
             >
-              Reset
+              {t("search.reset")}
             </button>
           )}
         </div>

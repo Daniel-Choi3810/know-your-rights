@@ -2,9 +2,11 @@ import { Phone } from "lucide-react";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 
 export function EmergencyNotice() {
   const { largeTextMode } = useAccessibility();
+  const t = useT();
   const bodyClass = getTextSizeClass("body", largeTextMode);
 
   return (
@@ -20,8 +22,7 @@ export function EmergencyNotice() {
             bodyClass,
           )}
         >
-          If you are in immediate danger, call emergency services (911 in the
-          US) immediately.
+          {t("about.emergencyNotice")}
         </p>
       </div>
     </section>

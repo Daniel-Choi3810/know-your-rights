@@ -2,6 +2,7 @@ import { render } from "preact";
 import { LocationProvider, Router, Route } from "preact-iso";
 
 import { AccessibilityProvider } from "./context/AccessibilityContext";
+import { LanguageProvider } from "./context/LanguageContext";
 import { HomePage } from "./pages/home";
 import { NotFoundPage } from "./pages/_404";
 import { ROUTES } from "./lib/routes";
@@ -16,8 +17,9 @@ import { SWDebugGate } from "./components/SWDebugPanel";
 export function App() {
   return (
     <LocationProvider>
-      <AccessibilityProvider>
-        <Router>
+      <LanguageProvider>
+        <AccessibilityProvider>
+          <Router>
           <Route path={ROUTES.home} component={HomePage} />
           <Route path={ROUTES.situations} component={SituationsSearchPage} />
           <Route path="/situations/:id" component={SituationDetailPage} />
@@ -25,9 +27,10 @@ export function App() {
           <Route path={ROUTES.resources} component={ResourcesPage} />
           <Route path={ROUTES.about} component={AboutPage} />
           <Route default component={NotFoundPage} />
-        </Router>
-        <SWDebugGate />
-      </AccessibilityProvider>
+          </Router>
+          <SWDebugGate />
+        </AccessibilityProvider>
+      </LanguageProvider>
     </LocationProvider>
   );
 }

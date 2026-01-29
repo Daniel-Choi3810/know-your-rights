@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 import { SituationButton, type Situation } from "./SituationButton";
 import { ArrowDown } from "lucide-react";
 
@@ -17,6 +18,7 @@ export function SituationGrid({
   onViewAll,
 }: SituationGridProps) {
   const { largeTextMode } = useAccessibility();
+  const t = useT();
 
   const headingClass = getTextSizeClass("heading", largeTextMode);
   const captionClass = getTextSizeClass("caption", largeTextMode);
@@ -28,7 +30,7 @@ export function SituationGrid({
           id="situations-heading"
           className={cn("font-semibold text-foreground ", headingClass)}
         >
-          What's happening right now?
+          {t("home.heading")}
         </h2>
         <div
           className={cn(
@@ -37,7 +39,7 @@ export function SituationGrid({
             captionClass,
           )}
         >
-          <p>Or, choose a situation below</p>
+          <p>{t("home.subheading")}</p>
           <ArrowDown width="20px" />
         </div>
       </div>
@@ -58,7 +60,7 @@ export function SituationGrid({
         onClick={onViewAll}
         className="w-full mt-4 justify-center py-3 font-medium text-primary hover:bg-muted/50"
       >
-        See all situations →
+        {t("home.viewAll")}
       </Button>
     </section>
   );

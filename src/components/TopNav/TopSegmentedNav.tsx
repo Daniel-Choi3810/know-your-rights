@@ -7,24 +7,24 @@ import {
 import { useNavigate } from "@/lib/hooks/useNavigate";
 import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
-import type { ComponentType } from "preact";
+import { useT, type TranslationKey } from "@/lib/i18n";
 
 interface NavTab {
   id: string;
-  label: string;
+  labelKey: TranslationKey;
   icon: LucideIcon;
   path: string;
 }
 
 const PRIMARY_TABS: readonly NavTab[] = [
-  { id: "home", label: "Home", icon: HomeIcon, path: ROUTES.home },
+  { id: "home", labelKey: "nav.home", icon: HomeIcon, path: ROUTES.home },
   {
     id: "search",
-    label: "Situations",
+    labelKey: "nav.situations",
     icon: SearchIcon,
     path: ROUTES.situations,
   },
-  { id: "rights", label: "Rights", icon: ShieldIcon, path: ROUTES.rights },
+  { id: "rights", labelKey: "nav.rights", icon: ShieldIcon, path: ROUTES.rights },
 ] as const;
 
 /**
@@ -60,12 +60,13 @@ function getActiveTabId(currentPath: string): string | null {
  */
 export function TopSegmentedNav() {
   const { path, go } = useNavigate();
+  const t = useT();
   const activeTabId = getActiveTabId(path);
 
   return (
     <nav
       role="tablist"
-      aria-label="Primary navigation"
+      aria-label={t("nav.primary")}
       className="border border-border bg-card/95 backdrop-blur supports-backdrop-filter:bg-card/60"
     >
       <div className="mx-auto max-w-4xl px-2">
@@ -97,7 +98,7 @@ export function TopSegmentedNav() {
                 )}
               >
                 <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <span>{tab.label}</span>
+                <span>{t(tab.labelKey)}</span>
               </button>
             );
           })}

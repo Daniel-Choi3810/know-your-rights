@@ -2,12 +2,14 @@ import { Shield } from "lucide-react";
 import { AccordionItem } from "@/components/Accordion";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 
 interface RightsSectionProps {
   rights: string[];
 }
 
 export function RightsSection({ rights }: RightsSectionProps) {
+  const t = useT();
   const captionClass = getTextSizeClass("caption");
 
   return (
@@ -18,7 +20,7 @@ export function RightsSection({ rights }: RightsSectionProps) {
           "text-xs uppercase tracking-wide text-muted-foreground/70 mb-2 ml-1",
         )}
       >
-        Reference
+        {t("detail.rightsReference")}
       </h3>
 
       <AccordionItem
@@ -33,7 +35,7 @@ export function RightsSection({ rights }: RightsSectionProps) {
               className="h-4 w-4 text-primary/50 shrink-0"
               aria-hidden="true"
             />
-            Know your rights
+            {t("detail.knowYourRights")}
           </span>
         }
         className="rounded-lg border border-border/50 bg-muted/10 shadow-sm shadow-gray-200"

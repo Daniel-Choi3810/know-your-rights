@@ -1,5 +1,51 @@
 {
-  "coreRights": [],
-  "searchesAndWarrants": [],
-  "reminders": []
+  "coreRights": [
+    {
+      "title": "Derecho a guardar silencio",
+      "description": "Tienes derecho a no responder preguntas. No mientas; simplemente guarda silencio."
+    },
+    {
+      "title": "Derecho a rechazar registros",
+      "description": "Puedes decir que no a registros de tu persona, hogar o veh\u00edculo sin una orden judicial."
+    },
+    {
+      "title": "Derecho a un abogado",
+      "description": "Puedes solicitar un abogado en cualquier momento. No respondas preguntas hasta que uno est\u00e9 presente."
+    },
+    {
+      "title": "Derecho a negar consentimiento",
+      "description": "Nunca des tu consentimiento. Di \"No doy mi consentimiento para registros\" clara y calmadamente."
+    },
+    {
+      "title": "Derecho a conocer los cargos",
+      "description": "Tienes derecho a saber por qu\u00e9 est\u00e1s siendo detenido o arrestado."
+    },
+    {
+      "title": "Derecho a rechazar contacto",
+      "description": "Puedes pedir no ser interrogado sin tu abogado presente."
+    }
+  ],
+  "searchesAndWarrants": [
+    {
+      "title": "Con orden judicial",
+      "description": "La polic\u00eda puede registrar si tiene una orden firmada por un juez."
+    },
+    {
+      "title": "Sin orden judicial",
+      "description": "La polic\u00eda necesita tu consentimiento o circunstancias especiales (emergencia, a simple vista)."
+    },
+    {
+      "title": "Durante paradas de tr\u00e1fico",
+      "description": "La polic\u00eda solo puede registrar tu veh\u00edculo si tiene tu consentimiento o causa probable."
+    },
+    {
+      "title": "Tu hogar",
+      "description": "Tu hogar tiene la mayor protecci\u00f3n\u2014la polic\u00eda casi siempre necesita una orden judicial."
+    }
+  ],
+  "reminders": [
+    "Mant\u00e9n la calma y habla claramente. No resistas f\u00edsicamente.",
+    "Mant\u00e9n tus manos visibles en todo momento.",
+    "Nunca mientas a la polic\u00eda; usa el silencio en su lugar."
+  ]
 }

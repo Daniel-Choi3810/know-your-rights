@@ -1,28 +1,29 @@
 import { PageLayout } from "@/components/Layout/PageLayout";
 import { useNavigate } from "@/lib/hooks/useNavigate";
 import { ROUTES } from "@/lib/routes";
+import { useT } from "@/lib/i18n";
 
-// pages/not-found/NotFoundPage.tsx
 export function NotFoundPage() {
   const { go } = useNavigate();
+  const t = useT();
 
   return (
     <PageLayout>
       <div className="px-4 py-8 space-y-4">
-        <h1 className="text-lg font-semibold">We can’t find that page</h1>
+        <h1 className="text-lg font-semibold">{t("notFound.title")}</h1>
         <p className="text-sm text-muted-foreground">
-          The link may be outdated or incomplete.
+          {t("notFound.description")}
         </p>
 
         <div className="flex flex-col gap-3 pt-4">
           <button onClick={() => go(ROUTES.home)} className="btn-primary">
-            Go to Home
+            {t("notFound.goHome")}
           </button>
           <button
             onClick={() => go(ROUTES.situations)}
             className="btn-secondary"
           >
-            Search situations
+            {t("notFound.searchSituations")}
           </button>
         </div>
       </div>

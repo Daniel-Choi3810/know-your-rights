@@ -2,6 +2,7 @@ import { Shield as ShieldIcon } from "lucide-react";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 
 interface RightsCardProps {
   onNavigate: () => void;
@@ -9,6 +10,7 @@ interface RightsCardProps {
 
 export function RightsCard({ onNavigate }: RightsCardProps) {
   const { largeTextMode } = useAccessibility();
+  const t = useT();
   const titleClass = getTextSizeClass("title", largeTextMode);
   const bodyClass = getTextSizeClass("body", largeTextMode);
 
@@ -35,11 +37,10 @@ export function RightsCard({ onNavigate }: RightsCardProps) {
       />
       <div className="flex-1">
         <h2 className={cn("font-bold text-primary", titleClass)}>
-          Immediate Rights
+          {t("home.rightsCard.title")}
         </h2>
         <p className={cn("text-muted-foreground mt-1", bodyClass)}>
-          <span className="font-bold">See more information</span> for your
-          rights in the USA.
+          <span className="font-bold">{t("home.rightsCard.boldText")}</span> {t("home.rightsCard.rest")}
         </p>
       </div>
     </button>

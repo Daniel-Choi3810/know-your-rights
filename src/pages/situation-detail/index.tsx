@@ -13,6 +13,7 @@ import {
 } from "./components";
 import { useBackNavigate } from "@/lib/hooks/useBackNavigate";
 import { useSituations } from "@/lib/hooks/useContent";
+import { useT } from "@/lib/i18n";
 import { NotFoundPage } from "../_404";
 import { SecondaryPageHeader } from "@/components/SecondaryPageHeader";
 
@@ -20,6 +21,7 @@ export function SituationDetailPage() {
   const { params } = useRoute();
   const { go } = useNavigate();
   const handleBack = useBackNavigate();
+  const t = useT();
   const situations = useSituations();
   const situationId = params.id;
   const situation = situationId ? situations[situationId] : null;
@@ -68,7 +70,7 @@ export function SituationDetailPage() {
     <PageLayout>
       <div className="min-h-screen bg-background text-foreground font-sans">
         <main className="mx-auto max-w-md px-4 sm:max-w-2xl sm:px-6 pb-24">
-          <SecondaryPageHeader title={"What to do now"} onBack={handleBack} />
+          <SecondaryPageHeader title={t("detail.header")} onBack={handleBack} />
           <Checklist
             items={situation.checklist}
             checkedItems={checkedItems}

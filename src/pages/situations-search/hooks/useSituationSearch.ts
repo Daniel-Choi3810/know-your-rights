@@ -1,7 +1,8 @@
 import { useMemo } from "preact/hooks";
-import { SITUATION_CONTEXTS } from "../../situation-detail/types";
+import { SITUATION_CONTEXT_KEYS } from "../../situation-detail/types";
 import type { SituationData, SituationContext } from "../../situation-detail/types";
 import type { SituationsContent } from "@/lib/content";
+import { useT } from "@/lib/i18n";
 
 interface UseSituationSearchResult {
   filteredSituations: Record<string, SituationData[]>;
@@ -54,6 +55,7 @@ export function useSituationSearch(
   situationsData?: SituationsContent,
   activeFilters?: ReadonlySet<SituationContext>,
 ): UseSituationSearchResult {
+  const t = useT();
   const situationsByContext = useMemo(() => {
     if (!situationsData) return {};
     const grouped: Record<string, SituationData[]> = {};
@@ -97,7 +99,8 @@ export function useSituationSearch(
           if (situation.title.toLowerCase().includes(query)) return true;
 
           // Check context label
-          const contextLabel = SITUATION_CONTEXTS[context];
+          const contextKey = SITUATION_CONTEXT_KEYS[context as SituationContext];
+          const contextLabel = contextKey ? t(contextKey) : undefined;
           if (contextLabel?.toLowerCase().includes(query)) return true;
 
           // Check checklist items
@@ -139,7 +142,7 @@ export function useSituationSearch(
     });
 
     return filtered;
-  }, [searchQuery, situationsByContext, activeFilters]);
+  }, [searchQuery, situationsByContext, activeFilters, t]);
 
   const hasResults = Object.keys(filteredSituations).length > 0;
   const totalResults = Object.values(filteredSituations).reduce(
