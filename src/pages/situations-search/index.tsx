@@ -4,6 +4,7 @@ import { ROUTES } from "@/lib/routes";
 import { PageLayout } from "@/components/Layout/PageLayout";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 import type { SituationContext } from "../situation-detail/types";
 
 import {
@@ -22,6 +23,7 @@ export default function SituationsSearchPage() {
     new Set(),
   );
   const { go } = useNavigate();
+  const t = useT();
   const headingClass = getTextSizeClass("heading");
   const captionClass = getTextSizeClass("caption");
   const situations = useSituations();
@@ -82,11 +84,11 @@ export default function SituationsSearchPage() {
       >
         <div className="flex flex-col mx-auto max-w-md px-4 py-3 sm:max-w-2xl sm:px-6">
           <h1 className={cn("font-semibold text-foreground", headingClass)}>
-            What's happening right now?
+            {t("search.heading")}
           </h1>
 
           <span className="text-gray-600 italic mb-2 ">
-            More options to the right →
+            {t("search.moreOptions")}
           </span>
 
           <FilterPills
@@ -107,7 +109,7 @@ export default function SituationsSearchPage() {
             className={cn("text-muted-foreground mt-4", captionClass)}
             aria-live="polite"
           >
-            Showing {totalResults} {totalResults === 1 ? "result" : "results"}
+            {t("search.showingResults")} {totalResults} {totalResults === 1 ? t("search.result") : t("search.results")}
           </p>
         )}
 

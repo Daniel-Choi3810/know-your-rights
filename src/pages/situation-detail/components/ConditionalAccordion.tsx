@@ -3,6 +3,7 @@ import { Lightbulb } from "lucide-react";
 import { AccordionItem } from "@/components/Accordion";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 import type { ConditionalItem } from "../types";
 
 interface ConditionalAccordionProps {
@@ -12,6 +13,7 @@ interface ConditionalAccordionProps {
 export function ConditionalAccordion({
   conditionals,
 }: ConditionalAccordionProps) {
+  const t = useT();
   const headingClass = getTextSizeClass("heading");
   const bodyClass = getTextSizeClass("body");
 
@@ -35,7 +37,7 @@ export function ConditionalAccordion({
           className="h-5 w-5 text-primary/70 shrink-0"
           aria-hidden="true"
         />
-        If this happens…
+        {t("detail.conditionalsHeading")}
       </h2>
 
       <div className="space-y-1.5">

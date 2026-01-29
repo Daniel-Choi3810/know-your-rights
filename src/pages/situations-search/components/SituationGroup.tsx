@@ -5,8 +5,9 @@ import type {
   SituationContext,
   SituationData,
 } from "../../situation-detail/types";
-import { SITUATION_CONTEXTS } from "../../situation-detail/types";
+import { SITUATION_CONTEXT_KEYS } from "../../situation-detail/types";
 import { CONTEXT_ICONS } from "../constants";
+import { useT } from "@/lib/i18n";
 import { SituationCard } from "./SituationCard";
 
 interface SituationGroupProps {
@@ -23,10 +24,11 @@ export function SituationGroup({
   situationIdByTitle,
 }: SituationGroupProps) {
   const { largeTextMode } = useAccessibility();
+  const t = useT();
   const headingClass = getTextSizeClass("title", largeTextMode);
 
   const Icon = CONTEXT_ICONS[context];
-  const contextLabel = SITUATION_CONTEXTS[context];
+  const contextLabel = t(SITUATION_CONTEXT_KEYS[context]);
 
   return (
     <section>

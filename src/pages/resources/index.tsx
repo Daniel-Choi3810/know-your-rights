@@ -1,6 +1,7 @@
 import { PageLayout } from "@/components/Layout/PageLayout";
 import { SecondaryPageHeader } from "@/components/SecondaryPageHeader";
 import { GhostBackButton } from "@/components/GhostBackButton";
+import { useT } from "@/lib/i18n";
 
 import {
   IntroSection,
@@ -14,11 +15,12 @@ import { ROUTES } from "@/lib/routes";
 
 export default function ResourcesPage() {
   const handleBack = useBackNavigate(ROUTES.rights);
+  const t = useT();
 
   return (
     <PageLayout>
       <main className="mx-auto max-w-md px-4 pt-0 pb-8 sm:max-w-2xl sm:px-6">
-        <SecondaryPageHeader title="Resources" onBack={handleBack} />
+        <SecondaryPageHeader title={t("resources.title")} onBack={handleBack} />
 
         <OfflineNotice />
 

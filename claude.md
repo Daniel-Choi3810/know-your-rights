@@ -32,14 +32,20 @@ Provide immediate, actionable guidance for people encountering law enforcement o
 ```
 src/
 ├── components/          # Reusable UI components
-│   ├── BottomNav/       # Bottom navigation bar
+│   ├── BottomNav/       # Bottom navigation bar (deprecated)
+│   ├── LanguageSwitcher.tsx # EN/ES toggle button
+│   ├── TopNav/          # Top segmented navigation + app header
 │   ├── Header/          # Shared header component
 │   ├── Layout/          # Layout components (PageLayout)
 │   └── ui/              # shadcn/ui components
 ├── context/             # React contexts
-│   └── AccessibilityContext.tsx
+│   ├── AccessibilityContext.tsx
+│   └── LanguageContext.tsx   # Language state (lang + setLanguage)
 ├── lib/                 # Utilities and helpers
 │   ├── content.ts       # Async content loaders (situations, rights JSON)
+│   ├── i18n/            # Internationalization
+│   │   ├── index.ts     # Public API: useT, t, TranslationKey
+│   │   └── translations.ts # EN + ES UI string dictionaries (~120 keys)
 │   ├── routes.ts        # Centralized route definitions
 │   ├── textSize.ts      # Text size utilities (heading/title/body/caption)
 │   ├── hooks/
@@ -80,9 +86,12 @@ src/
 
 public/
 ├── content/
-│   └── en/
-│       ├── situations.json  # All situation data (precached)
-│       └── rights.json      # Core rights, warrants, reminders (precached)
+│   ├── en/
+│   │   ├── situations.json  # All situation data (precached)
+│   │   └── rights.json      # Core rights, warrants, reminders (precached)
+│   └── es/
+│       ├── situations.json  # Spanish situation data (precached)
+│       └── rights.json      # Spanish rights data (precached)
 ├── icons/
 │   ├── icon-192.png         # PWA icon 192x192
 │   ├── icon-512.png         # PWA icon 512x512
@@ -226,7 +235,7 @@ interface Situation {
 | `SourcesSection` | Last reviewed + sources list | ✅ Done |
 | `FeedbackSection` | Contact card with email action | ✅ Done |
 | `EmergencyNotice` | Emergency services callout | ✅ Done |
-| `LanguageSwitcher` | Toggle English/Spanish | 🔲 Todo |
+| `LanguageSwitcher` | Toggle English/Spanish | ✅ Done |
 | `UpdateBanner` | "New content available" notification | 🔲 Todo |
 | `SafetyNoticeModal` | First-launch disclaimer | 🔲 Todo |
 
@@ -365,7 +374,7 @@ npm run test         # Run Vitest tests
 - [ ] 5-7 situations with full content
 - [x] PWA offline caching (Workbox via vite-plugin-pwa)
 - [x] Content packaged as precached JSON (public/content/en/)
-- [ ] English + Spanish for core screens
+- [x] English + Spanish for core screens
 - [ ] Basic Storybook component library
 
 ### v1.1 (Usability & Trust)

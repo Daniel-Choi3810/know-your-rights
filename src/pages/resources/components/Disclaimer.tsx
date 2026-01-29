@@ -1,9 +1,11 @@
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 
 export function Disclaimer() {
   const { largeTextMode } = useAccessibility();
+  const t = useT();
   const captionClass = getTextSizeClass("caption", largeTextMode);
 
   return (
@@ -11,7 +13,7 @@ export function Disclaimer() {
       <p
         className={cn("text-muted-foreground text-center italic", captionClass)}
       >
-        Not legal advice. Resources are provided for informational purposes.
+        {t("resources.disclaimer")}
       </p>
     </footer>
   );

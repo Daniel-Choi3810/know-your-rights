@@ -1,6 +1,7 @@
 import { PageLayout } from "@/components/Layout/PageLayout";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 import { BookOpen, Info, ChevronRight, Shield } from "lucide-react";
 import { useNavigate } from "@/lib/hooks/useNavigate";
 import { ROUTES } from "@/lib/routes";
@@ -11,6 +12,7 @@ import { useBackNavigate } from "@/lib/hooks/useBackNavigate";
 
 export default function RightsPage() {
   const { go } = useNavigate();
+  const t = useT();
   const headingClass = getTextSizeClass("heading");
   const captionClass = getTextSizeClass("caption");
   const bodyClass = getTextSizeClass("body");
@@ -40,11 +42,11 @@ export default function RightsPage() {
                 <Shield className="h-6 w-6 text-primary" aria-hidden="true" />
               </div>
               <h1 className={cn("font-semibold text-foreground", headingClass)}>
-                Immediate Rights
+                {t("rights.title")}
               </h1>
             </div>
             <p className="italic">
-              These rights apply in many U.S. situations.
+              {t("rights.subtitle")}
             </p>
           </div>
         </div>
@@ -60,7 +62,7 @@ export default function RightsPage() {
               captionClass,
             )}
           >
-            More help
+            {t("rights.moreHelp")}
           </h2>
           <div className="space-y-2">
             <button
@@ -82,7 +84,7 @@ export default function RightsPage() {
                   className="h-5 w-5 text-muted-foreground"
                   aria-hidden="true"
                 />
-                Resources
+                {t("nav.resources")}
               </span>
               <ChevronRight
                 className="h-4 w-4 text-muted-foreground"
@@ -108,7 +110,7 @@ export default function RightsPage() {
                   className="h-5 w-5 text-muted-foreground"
                   aria-hidden="true"
                 />
-                About
+                {t("nav.about")}
               </span>
               <ChevronRight
                 className="h-4 w-4 text-muted-foreground"

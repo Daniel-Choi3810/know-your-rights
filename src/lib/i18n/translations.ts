@@ -1,0 +1,317 @@
+import type { SupportedLang } from "@/lib/content";
+
+const en = {
+  // Navigation
+  "nav.home": "Home",
+  "nav.search": "Search",
+  "nav.rights": "Rights",
+  "nav.resources": "Resources",
+  "nav.about": "About",
+  "nav.situations": "Situations",
+  "nav.primary": "Primary navigation",
+
+  // Header
+  "header.title": "Know Your Rights",
+  "header.tagline": "Private and Offline",
+  "header.finishSetup": "\u21bb Finish setup",
+  "header.finishSetupAria": "Finish offline setup by reloading the page",
+
+  // Home
+  "home.rightsCard.title": "Here Are Your Rights",
+  "home.rightsCard.boldText": "See more information",
+  "home.rightsCard.rest": "for your rights in the USA.",
+  "home.heading": "What\u2019s happening right now?",
+  "home.subheading": "Or, choose a situation below",
+  "home.viewAll": "See all situations \u2192",
+
+  // Situation titles + hints
+  "situation.door.title": "Someone at the door",
+  "situation.door.hint": "Know your rights",
+  "situation.public.title": "Stopped in public",
+  "situation.public.hint": "What to do",
+  "situation.work.title": "At work",
+  "situation.work.hint": "Your workplace rights",
+  "situation.vehicle.title": "In a car",
+  "situation.vehicle.hint": "Traffic stops & more",
+  "situation.detained.title": "Arrested / detained",
+  "situation.detained.hint": "Your rights matter",
+  "situation.help.title": "Helping someone else",
+  "situation.help.hint": "Be a good witness",
+
+  // Situation detail
+  "detail.header": "What to do now",
+  "detail.checklistHint": "Do these in order. Tap to check off.",
+  "detail.scriptsHeading": "Exact words to say",
+  "detail.copiedToClipboard": "Copied to clipboard",
+  "detail.conditionalsHeading": "If this happens\u2026",
+  "detail.rightsReference": "Reference",
+  "detail.knowYourRights": "Know your rights",
+  "detail.moreDetails": "More details",
+  "detail.immediateRights": "Immediate rights overview",
+
+  // Search
+  "search.heading": "What\u2019s happening right now?",
+  "search.moreOptions": "More options to the right \u2192",
+  "search.showingResults": "Showing",
+  "search.result": "result",
+  "search.results": "results",
+  "search.noMatches": "No matches",
+  "search.noMatchesHint": "Try another situation or use Find by word.",
+  "search.searchHere": "Search here (optional)",
+  "search.placeholder": "Search by word\u2026",
+  "search.searchHereSimple": "Search here...",
+  "search.reset": "Reset",
+  "search.clearSearch": "Clear search",
+  "search.clear": "Clear",
+  "search.filterBy": "Filter by situation",
+  "search.resetFilters": "Reset filters",
+
+  // Context labels
+  "context.home": "At home",
+  "context.public": "In public",
+  "context.vehicle": "In a vehicle",
+  "context.work": "At work",
+  "context.custody": "Detained/custody",
+  "context.witness": "Helping someone else",
+
+  // Filter pills
+  "filter.home": "At home",
+  "filter.public": "Out in public",
+  "filter.work": "At work",
+  "filter.vehicle": "In a car",
+  "filter.custody": "Arrested",
+  "filter.witness": "Helping someone else",
+
+  // Rights page
+  "rights.title": "Immediate Rights",
+  "rights.subtitle": "These rights apply in many U.S. situations.",
+  "rights.searchesWarrants": "Searches & Warrants",
+  "rights.rememberThis": "Remember This",
+  "rights.moreHelp": "More help",
+
+  // Resources
+  "resources.title": "Resources",
+  "resources.intro.title": "Help & trusted information",
+  "resources.intro.body":
+    "These resources connect you to help and information outside this app.",
+  "resources.offlineNotice": "Some links may not open while offline.",
+  "resources.callNow": "Call now",
+  "resources.website": "Website",
+  "resources.disclaimer":
+    "Not legal advice. Resources are provided for informational purposes.",
+
+  // About
+  "about.title": "About",
+  "about.tagline": "Offline, private, educational.",
+  "about.sourcesTitle": "Sources & updates",
+  "about.lastReviewed": "Last reviewed",
+  "about.sourcedFrom": "Sourced from",
+  "about.feedbackTitle": "Feedback",
+  "about.feedbackBody":
+    "Have suggestions or found an error? Send us feedback (links may not work offline).",
+  "about.emailUs": "Email us",
+  "about.emergencyNotice":
+    "If you are in immediate danger, call emergency services (911 in the US) immediately.",
+
+  // About - info sections
+  "about.info.whatThisIs.title": "What this app is",
+  "about.info.whatThisIs.item1":
+    "Step-by-step guidance for interactions with law enforcement across different situations.",
+  "about.info.whatThisIs.item2":
+    "Copyable scripts and talking points to use in high-stress situations.",
+  "about.info.whatThisIs.item3":
+    "Works completely offline\u2014no data is collected or stored on our servers.",
+  "about.info.whatThisIsNot.title": "What this app is not",
+  "about.info.whatThisIsNot.item1":
+    "Not a replacement for legal advice. Laws and procedures vary by jurisdiction.",
+  "about.info.whatThisIsNot.item2":
+    "Always consult a licensed attorney for advice on your specific situation.",
+  "about.info.whatThisIsNot.item3":
+    "This information is educational in nature and may not apply to all locations.",
+  "about.info.privacy.title": "Privacy",
+  "about.info.privacy.item1":
+    "No tracking, analytics, or third-party services.",
+  "about.info.privacy.item2":
+    "No accounts, logins, or personal information collection.",
+  "about.info.privacy.item3":
+    "Only accessibility settings (text size) stored locally on your device.",
+
+  // Resource section titles & helpers
+  "resources.section.helpNow.title": "Get Help Now",
+  "resources.section.helpNow.helper":
+    "If you need immediate legal or community support.",
+  "resources.section.legalOrgs.title": "Legal & Community Organizations",
+  "resources.section.legalOrgs.helper":
+    "Trusted groups offering legal information and assistance.",
+  "resources.section.prep.title": "Preparation",
+  "resources.section.prep.helper": "Learn more when you have time.",
+  "resources.section.community.title": "Community & Support",
+  "resources.section.community.helper":
+    "Community groups, mutual aid, and support organizations.",
+
+  // 404
+  "notFound.title": "We can\u2019t find that page",
+  "notFound.description": "The link may be outdated or incomplete.",
+  "notFound.goHome": "Go to Home",
+  "notFound.searchSituations": "Search situations",
+
+  // Language
+  "lang.label": "Language",
+} as const;
+
+const es: Record<keyof typeof en, string> = {
+  "nav.home": "Inicio",
+  "nav.search": "Buscar",
+  "nav.rights": "Derechos",
+  "nav.resources": "Recursos",
+  "nav.about": "Info",
+  "nav.situations": "Situaciones",
+  "nav.primary": "Navegaci\u00f3n principal",
+
+  "header.title": "Conoce Tus Derechos",
+  "header.tagline": "Privado y sin conexi\u00f3n",
+  "header.finishSetup": "\u21bb Completar",
+  "header.finishSetupAria":
+    "Completar configuraci\u00f3n sin conexi\u00f3n recargando la p\u00e1gina",
+
+  "home.rightsCard.title": "Conoce Tus Derechos",
+  "home.rightsCard.boldText": "Ver m\u00e1s informaci\u00f3n",
+  "home.rightsCard.rest": "sobre tus derechos en EE.UU.",
+  "home.heading": "\u00bfQu\u00e9 est\u00e1 pasando ahora?",
+  "home.subheading": "O elige una situaci\u00f3n abajo",
+  "home.viewAll": "Ver todas las situaciones \u2192",
+
+  "situation.door.title": "Alguien en la puerta",
+  "situation.door.hint": "Conoce tus derechos",
+  "situation.public.title": "Detenido en p\u00fablico",
+  "situation.public.hint": "Qu\u00e9 hacer",
+  "situation.work.title": "En el trabajo",
+  "situation.work.hint": "Tus derechos laborales",
+  "situation.vehicle.title": "En un veh\u00edculo",
+  "situation.vehicle.hint": "Paradas de tr\u00e1fico y m\u00e1s",
+  "situation.detained.title": "Arrestado / detenido",
+  "situation.detained.hint": "Tus derechos importan",
+  "situation.help.title": "Ayudando a alguien",
+  "situation.help.hint": "S\u00e9 un buen testigo",
+
+  "detail.header": "Qu\u00e9 hacer ahora",
+  "detail.checklistHint": "Haz estos en orden. Toca para marcar.",
+  "detail.scriptsHeading": "Palabras exactas para decir",
+  "detail.copiedToClipboard": "Copiado al portapapeles",
+  "detail.conditionalsHeading": "Si esto pasa\u2026",
+  "detail.rightsReference": "Referencia",
+  "detail.knowYourRights": "Conoce tus derechos",
+  "detail.moreDetails": "M\u00e1s detalles",
+  "detail.immediateRights": "Resumen de derechos",
+
+  "search.heading": "\u00bfQu\u00e9 est\u00e1 pasando ahora?",
+  "search.moreOptions": "M\u00e1s opciones a la derecha \u2192",
+  "search.showingResults": "Mostrando",
+  "search.result": "resultado",
+  "search.results": "resultados",
+  "search.noMatches": "Sin resultados",
+  "search.noMatchesHint": "Prueba otra situaci\u00f3n o busca por palabra.",
+  "search.searchHere": "Buscar aqu\u00ed (opcional)",
+  "search.placeholder": "Buscar por palabra\u2026",
+  "search.searchHereSimple": "Buscar aqu\u00ed...",
+  "search.reset": "Restablecer",
+  "search.clearSearch": "Borrar b\u00fasqueda",
+  "search.clear": "Borrar",
+  "search.filterBy": "Filtrar por situaci\u00f3n",
+  "search.resetFilters": "Restablecer filtros",
+
+  "context.home": "En casa",
+  "context.public": "En p\u00fablico",
+  "context.vehicle": "En un veh\u00edculo",
+  "context.work": "En el trabajo",
+  "context.custody": "Detenido/custodia",
+  "context.witness": "Ayudando a alguien",
+
+  "filter.home": "En casa",
+  "filter.public": "En p\u00fablico",
+  "filter.work": "En el trabajo",
+  "filter.vehicle": "En un carro",
+  "filter.custody": "Arrestado",
+  "filter.witness": "Ayudando a alguien",
+
+  "rights.title": "Derechos inmediatos",
+  "rights.subtitle": "Estos derechos aplican en muchas situaciones en EE.UU.",
+  "rights.searchesWarrants": "Registros y \u00f3rdenes judiciales",
+  "rights.rememberThis": "Recuerda esto",
+  "rights.moreHelp": "M\u00e1s ayuda",
+
+  "resources.title": "Recursos",
+  "resources.intro.title": "Ayuda e informaci\u00f3n confiable",
+  "resources.intro.body":
+    "Estos recursos te conectan con ayuda e informaci\u00f3n fuera de esta app.",
+  "resources.offlineNotice":
+    "Algunos enlaces pueden no abrir sin conexi\u00f3n.",
+  "resources.callNow": "Llamar ahora",
+  "resources.website": "Sitio web",
+  "resources.disclaimer":
+    "No es consejo legal. Los recursos se proporcionan con fines informativos.",
+
+  "about.title": "Acerca de",
+  "about.tagline": "Sin conexi\u00f3n, privado, educativo.",
+  "about.sourcesTitle": "Fuentes y actualizaciones",
+  "about.lastReviewed": "\u00daltima revisi\u00f3n",
+  "about.sourcedFrom": "Fuentes",
+  "about.feedbackTitle": "Comentarios",
+  "about.feedbackBody":
+    "\u00bfTienes sugerencias o encontraste un error? Env\u00edanos comentarios (los enlaces pueden no funcionar sin conexi\u00f3n).",
+  "about.emailUs": "Env\u00edanos un correo",
+  "about.emergencyNotice":
+    "Si est\u00e1s en peligro inmediato, llama a servicios de emergencia (911 en EE.UU.) inmediatamente.",
+
+  "about.info.whatThisIs.title": "Qu\u00e9 es esta app",
+  "about.info.whatThisIs.item1":
+    "Gu\u00eda paso a paso para interacciones con las autoridades en diferentes situaciones.",
+  "about.info.whatThisIs.item2":
+    "Guiones copiables y puntos de conversaci\u00f3n para situaciones de alto estr\u00e9s.",
+  "about.info.whatThisIs.item3":
+    "Funciona completamente sin conexi\u00f3n\u2014no se recopilan ni almacenan datos en nuestros servidores.",
+  "about.info.whatThisIsNot.title": "Qu\u00e9 no es esta app",
+  "about.info.whatThisIsNot.item1":
+    "No sustituye el consejo legal. Las leyes var\u00edan seg\u00fan la jurisdicci\u00f3n.",
+  "about.info.whatThisIsNot.item2":
+    "Siempre consulta a un abogado para asesor\u00eda sobre tu situaci\u00f3n espec\u00edfica.",
+  "about.info.whatThisIsNot.item3":
+    "Esta informaci\u00f3n es educativa y puede no aplicar en todas las ubicaciones.",
+  "about.info.privacy.title": "Privacidad",
+  "about.info.privacy.item1":
+    "Sin rastreo, an\u00e1lisis ni servicios de terceros.",
+  "about.info.privacy.item2":
+    "Sin cuentas, inicios de sesi\u00f3n ni recolecci\u00f3n de informaci\u00f3n personal.",
+  "about.info.privacy.item3":
+    "Solo configuraciones de accesibilidad almacenadas localmente en tu dispositivo.",
+
+  "resources.section.helpNow.title": "Obt\u00e9n ayuda ahora",
+  "resources.section.helpNow.helper":
+    "Si necesitas apoyo legal o comunitario inmediato.",
+  "resources.section.legalOrgs.title": "Organizaciones legales y comunitarias",
+  "resources.section.legalOrgs.helper":
+    "Grupos confiables que ofrecen informaci\u00f3n y asistencia legal.",
+  "resources.section.prep.title": "Preparaci\u00f3n",
+  "resources.section.prep.helper": "Aprende m\u00e1s cuando tengas tiempo.",
+  "resources.section.community.title": "Comunidad y apoyo",
+  "resources.section.community.helper":
+    "Grupos comunitarios, ayuda mutua y organizaciones de apoyo.",
+
+  "notFound.title": "No encontramos esa p\u00e1gina",
+  "notFound.description": "El enlace puede estar desactualizado o incompleto.",
+  "notFound.goHome": "Ir al inicio",
+  "notFound.searchSituations": "Buscar situaciones",
+
+  "lang.label": "Idioma",
+};
+
+export type TranslationKey = keyof typeof en;
+
+const translations: Record<SupportedLang, Record<TranslationKey, string>> = {
+  en,
+  es,
+};
+
+export function t(lang: SupportedLang, key: TranslationKey): string {
+  return translations[lang]?.[key] ?? translations.en[key] ?? key;
+}

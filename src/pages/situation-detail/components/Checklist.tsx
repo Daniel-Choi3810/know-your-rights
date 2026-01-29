@@ -8,6 +8,7 @@ import {
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 
 interface ChecklistProps {
   items: string[];
@@ -25,6 +26,7 @@ export function Checklist({
   situationTitle,
 }: ChecklistProps) {
   const { largeTextMode } = useAccessibility();
+  const t = useT();
   const headingClass = getTextSizeClass("caption", largeTextMode);
   const bodyClass = getTextSizeClass("body", largeTextMode);
 
@@ -45,7 +47,7 @@ export function Checklist({
           {situationTitle}
         </h2>
         <div className="flex items-center gap-x-1 text-xs text-muted-foreground ml-7 mt-0.5 mb-2">
-          <p className=""> Do these in order. Tap to check off.</p>
+          <p>{t("detail.checklistHint")}</p>
           <ArrowDown width="15px" />
         </div>
       </div>

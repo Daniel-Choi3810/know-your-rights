@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 import type { ResourceItemData } from "../constants";
 
 interface ResourceCardProps extends ResourceItemData {}
@@ -18,6 +19,7 @@ export function ResourceCard({
   website,
 }: ResourceCardProps) {
   const { largeTextMode } = useAccessibility();
+  const t = useT();
   const bodyClass = getTextSizeClass("body", largeTextMode);
   const captionClass = getTextSizeClass("caption", largeTextMode);
 
@@ -78,7 +80,7 @@ export function ResourceCard({
             )}
           >
             <PhoneIcon className="h-4 w-4" aria-hidden="true" />
-            <span>Call now</span>
+            <span>{t("resources.callNow")}</span>
           </a>
         )}
         {website && (
@@ -101,7 +103,7 @@ export function ResourceCard({
             )}
           >
             <ExternalLinkIcon className="h-4 w-4 text-primary" aria-hidden="true" />
-            <span>Website</span>
+            <span>{t("resources.website")}</span>
           </a>
         )}
       </div>

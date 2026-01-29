@@ -1,12 +1,13 @@
 import { ShieldIcon, InfoIcon, LockIcon } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import type { TranslationKey } from "@/lib/i18n";
 
 export interface InfoItem {
-  text: string;
+  textKey: TranslationKey;
 }
 
 export interface InfoSectionData {
-  title: string;
+  titleKey: TranslationKey;
   icon: LucideIcon;
   variant: "default" | "muted";
   items: InfoItem[];
@@ -14,47 +15,33 @@ export interface InfoSectionData {
 
 export const INFO_SECTIONS: readonly InfoSectionData[] = [
   {
-    title: "What this app is",
+    titleKey: "about.info.whatThisIs.title",
     icon: ShieldIcon,
     variant: "default",
     items: [
-      {
-        text: "Step-by-step guidance for interactions with law enforcement across different situations.",
-      },
-      {
-        text: "Copyable scripts and talking points to use in high-stress situations.",
-      },
-      {
-        text: "Works completely offline—no data is collected or stored on our servers.",
-      },
+      { textKey: "about.info.whatThisIs.item1" },
+      { textKey: "about.info.whatThisIs.item2" },
+      { textKey: "about.info.whatThisIs.item3" },
     ],
   },
   {
-    title: "What this app is not",
+    titleKey: "about.info.whatThisIsNot.title",
     icon: InfoIcon,
     variant: "muted",
     items: [
-      {
-        text: "Not a replacement for legal advice. Laws and procedures vary by jurisdiction.",
-      },
-      {
-        text: "Always consult a licensed attorney for advice on your specific situation.",
-      },
-      {
-        text: "This information is educational in nature and may not apply to all locations.",
-      },
+      { textKey: "about.info.whatThisIsNot.item1" },
+      { textKey: "about.info.whatThisIsNot.item2" },
+      { textKey: "about.info.whatThisIsNot.item3" },
     ],
   },
   {
-    title: "Privacy",
+    titleKey: "about.info.privacy.title",
     icon: LockIcon,
     variant: "default",
     items: [
-      { text: "No tracking, analytics, or third-party services." },
-      { text: "No accounts, logins, or personal information collection." },
-      {
-        text: "Only accessibility settings (text size) stored locally on your device.",
-      },
+      { textKey: "about.info.privacy.item1" },
+      { textKey: "about.info.privacy.item2" },
+      { textKey: "about.info.privacy.item3" },
     ],
   },
 ] as const;

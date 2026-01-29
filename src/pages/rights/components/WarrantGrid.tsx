@@ -3,6 +3,7 @@ import { Card } from "@/components/ui/card";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 import type { RightItem } from "../constants";
 
 interface WarrantGridProps {
@@ -11,6 +12,7 @@ interface WarrantGridProps {
 
 export function WarrantGrid({ items }: WarrantGridProps) {
   const { largeTextMode } = useAccessibility();
+  const t = useT();
   const headingClass = getTextSizeClass("title", largeTextMode);
   const bodyClass = getTextSizeClass("body", largeTextMode);
   const captionClass = getTextSizeClass("caption", largeTextMode);
@@ -24,7 +26,7 @@ export function WarrantGrid({ items }: WarrantGridProps) {
         )}
       >
         <Lock className="h-6 w-6 text-primary" aria-hidden="true" />
-        Searches & Warrants
+        {t("rights.searchesWarrants")}
       </h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

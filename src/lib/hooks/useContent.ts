@@ -5,6 +5,7 @@ import {
   type SituationsContent,
   type RightsContent,
 } from "@/lib/content";
+import { useLanguage } from "@/context/LanguageContext";
 import { SITUATION_DATA } from "@/pages/situation-detail/constants";
 import {
   CORE_RIGHTS,
@@ -15,9 +16,10 @@ import {
 /**
  * Load situations content from JSON with inline fallback.
  * Returns data immediately from inline constants, then updates
- * from JSON if available. No loading spinners needed.
+ * from JSON if available. Re-fetches when language changes.
  */
 export function useSituations(): SituationsContent {
+  const { lang } = useLanguage();
   const [data, setData] = useState<SituationsContent>(SITUATION_DATA);
 
   useEffect(() => {
@@ -26,7 +28,7 @@ export function useSituations(): SituationsContent {
       .catch(() => {
         // Inline fallback already set as initial state
       });
-  }, []);
+  }, [lang]);
 
   return data;
 }
@@ -34,9 +36,10 @@ export function useSituations(): SituationsContent {
 /**
  * Load rights content from JSON with inline fallback.
  * Returns data immediately from inline constants, then updates
- * from JSON if available.
+ * from JSON if available. Re-fetches when language changes.
  */
 export function useRights(): RightsContent {
+  const { lang } = useLanguage();
   const [data, setData] = useState<RightsContent>({
     coreRights: [...CORE_RIGHTS],
     searchesAndWarrants: [...SEARCHES_AND_WARRANTS],
@@ -49,7 +52,7 @@ export function useRights(): RightsContent {
       .catch(() => {
         // Inline fallback already set as initial state
       });
-  }, []);
+  }, [lang]);
 
   return data;
 }

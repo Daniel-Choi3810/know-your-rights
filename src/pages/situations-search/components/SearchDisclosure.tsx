@@ -6,6 +6,7 @@ import {
 } from "@/components/ui/input-group";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 import { useState } from "preact/hooks";
 
 interface SearchDisclosureProps {
@@ -14,6 +15,7 @@ interface SearchDisclosureProps {
 }
 
 export function SearchDisclosure({ value, onChange }: SearchDisclosureProps) {
+  const t = useT();
   const captionClass = getTextSizeClass("caption");
   const [isOpen, setIsOpen] = useState(false);
   return (
@@ -44,7 +46,7 @@ export function SearchDisclosure({ value, onChange }: SearchDisclosureProps) {
           )}
           aria-hidden="true"
         />
-        Search here (optional)
+        {t("search.searchHere")}
       </summary>
 
       <div className="px-4 pb-4 pt-2">
@@ -72,8 +74,8 @@ export function SearchDisclosure({ value, onChange }: SearchDisclosureProps) {
               onChange={(e: Event) => {
                 onChange((e.target as HTMLInputElement).value);
               }}
-              aria-label="Search by word"
-              placeholder="Search by word…"
+              aria-label={t("search.placeholder")}
+              placeholder={t("search.placeholder")}
               enterKeyHint="search"
             />
             <InputGroupAddon>
@@ -85,7 +87,7 @@ export function SearchDisclosure({ value, onChange }: SearchDisclosureProps) {
             <button
               type="button"
               onClick={() => onChange("")}
-              aria-label="Clear search"
+              aria-label={t("search.clearSearch")}
               className={cn(
                 "absolute right-10 top-1/2 -translate-y-1/2",
                 "min-h-11 min-w-11 rounded-md p-2",
@@ -97,7 +99,7 @@ export function SearchDisclosure({ value, onChange }: SearchDisclosureProps) {
               )}
             >
               <XIcon className="h-4 w-4" aria-hidden="true" />
-              <span className="sr-only">Clear</span>
+              <span className="sr-only">{t("search.clear")}</span>
             </button>
           )}
         </div>

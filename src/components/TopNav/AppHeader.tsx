@@ -1,20 +1,18 @@
 import { cn } from "@/lib/utils";
 import { useOfflineStatus } from "@/lib/hooks/useOfflineStatus";
+import { useT } from "@/lib/i18n";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { ChevronLeftIcon, Earth, Pencil } from "lucide-react";
 
-type AppHeaderProps = {
-  /** Optional slot for future controls (e.g., Language toggle) */
-  rightSlot?: preact.ComponentChildren;
-};
-
-export function AppHeader({ rightSlot }: AppHeaderProps) {
+export function AppHeader() {
   const { offlineReady, needsReload, badgeText, reload } = useOfflineStatus();
+  const t = useT();
 
   return (
     <header
       className={cn(
         "bg-background border-b border-border/30",
         "px-4 sm:px-6",
-        // Slightly larger overall header
         "py-5 sm:py-4",
       )}
     >
@@ -22,29 +20,31 @@ export function AppHeader({ rightSlot }: AppHeaderProps) {
         <div className="flex items-center justify-between gap-3">
           {/* Left: Title + trust hook */}
           <div className="min-w-0 flex-1">
-            <h1
-              className={cn(
-                "truncate",
-                "text-xl sm:text-2xl font-semibold text-foreground tracking-tight",
-              )}
-            >
-              Know Your Rights
-            </h1>
+            <div className="flex items-center space-x-1">
+              <Earth className="w-4" />
+              <h1
+                className={cn(
+                  "truncate",
+                  "text-xl sm:text-2xl font-semibold text-foreground tracking-tight",
+                )}
+              >
+                {t("header.title")}
+              </h1>
+            </div>
 
             <p
               className={cn(
                 "mt-0.5",
                 "italic font-medium",
                 "truncate",
-                // Calm, visible, but not competing with content
                 "text-xs sm:text-sm text-muted-foreground",
               )}
             >
-              Private and Offline
+              {t("header.tagline")}
             </p>
           </div>
 
-          {/* Right: offline status + future controls */}
+          {/* Right: offline status + language toggle */}
           <div className="flex items-center gap-2 shrink-0">
             {needsReload ? (
               <button
@@ -60,15 +60,15 @@ export function AppHeader({ rightSlot }: AppHeaderProps) {
                   "focus-visible:outline-none focus-visible:ring-2",
                   "focus-visible:ring-primary focus-visible:ring-offset-2",
                 )}
-                aria-label="Finish offline setup by reloading the page"
+                aria-label={t("header.finishSetupAria")}
               >
-                ↻ Finish setup
+                {t("header.finishSetup")}
               </button>
             ) : (
               <span
                 className={cn(
                   "border rounded-2xl",
-                  "px-3 py-1.5",
+                  "px-1.5 py-1.5",
                   "text-[11px] leading-tight whitespace-nowrap",
                   "transition-colors motion-reduce:transition-none",
                   offlineReady
@@ -82,8 +82,7 @@ export function AppHeader({ rightSlot }: AppHeaderProps) {
               </span>
             )}
 
-            {/* Reserved for language toggle or other header utilities */}
-            {rightSlot}
+            <LanguageSwitcher />
           </div>
         </div>
       </div>
