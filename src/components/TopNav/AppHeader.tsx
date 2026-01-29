@@ -20,7 +20,7 @@ export function AppHeader() {
         <div className="flex items-center justify-between gap-3">
           {/* Left: Title + trust hook */}
           <div className="min-w-0 flex-1">
-            <div className="flex items-center space-x-2">
+            <div className="flex items-center space-x-1">
               <Earth className="w-4" />
               <h1
                 className={cn(
