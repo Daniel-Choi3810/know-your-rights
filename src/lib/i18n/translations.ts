@@ -138,7 +138,7 @@ const en = {
   "about.info.privacy.item2":
     "No accounts, logins, or personal information collection.",
   "about.info.privacy.item3":
-    "Only accessibility settings (text size) stored locally on your device.",
+    "Only accessibility settings (language) stored locally on your device.",
 
   // Resource section titles & helpers
   "resources.section.helpNow.title": "Get Help Now",
