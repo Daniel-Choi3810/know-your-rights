@@ -16,7 +16,7 @@ export function RightsList({ rights }: RightsListProps) {
 
   return (
     <section className="mb-12">
-      <h2
+      {/* <h2
         className={cn(
           "font-bold text-foreground mb-4 flex items-center gap-2",
           headingClass,
@@ -24,7 +24,7 @@ export function RightsList({ rights }: RightsListProps) {
       >
         <Shield className="h-6 w-6 text-primary" aria-hidden="true" />
         Main Rights
-      </h2>
+      </h2> */}
 
       <div className="space-y-4">
         {rights.map((right) => (

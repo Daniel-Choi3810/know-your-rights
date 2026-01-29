@@ -25,7 +25,7 @@ export function ScriptCards({
 
   return (
     <section className="mb-8" aria-labelledby="scripts-heading">
-      <div className="mb-2">
+      <div className="mb-4">
         <h2
           id="scripts-heading"
           className={cn(
@@ -39,10 +39,6 @@ export function ScriptCards({
           />
           Exact words to say
         </h2>
-        <div className="flex items-center gap-x-1 text-xs text-muted-foreground ml-7 mt-0.5">
-          <p className="">Tap the words below to copy</p>
-          <ArrowDown width="15px" />
-        </div>
       </div>
 
       {/* Live region for copy feedback */}

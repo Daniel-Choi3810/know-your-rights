@@ -1,26 +1,53 @@
 import { PageLayout } from "@/components/Layout/PageLayout";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
-import { BookOpen, Info, ChevronRight } from "lucide-react";
+import { BookOpen, Info, ChevronRight, Shield } from "lucide-react";
 import { useNavigate } from "@/lib/hooks/useNavigate";
 import { ROUTES } from "@/lib/routes";
 
 import { RightsList, WarrantGrid, RememberCard } from "./components";
 import { useRights } from "@/lib/hooks/useContent";
+import { useBackNavigate } from "@/lib/hooks/useBackNavigate";
 
 export default function RightsPage() {
+  const { go } = useNavigate();
+  const headingClass = getTextSizeClass("heading");
   const captionClass = getTextSizeClass("caption");
   const bodyClass = getTextSizeClass("body");
-  const { go } = useNavigate();
   const { coreRights, searchesAndWarrants, reminders } = useRights();
 
   return (
     <PageLayout>
-      <main className="mx-auto max-w-md px-4 py-6 sm:max-w-2xl sm:px-6 pb-8">
-        <p className={cn("text-muted-foreground mb-8", captionClass)}>
-          These rights apply in many U.S. situations.
-        </p>
-
+      <main className="mx-auto max-w-md px-4 sm:max-w-2xl sm:px-6 pb-8">
+        <div
+          className={cn(
+            "sticky z-10",
+            "bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80",
+            "border-b border-border/30",
+            "px-4 py-3 -mx-4 mb-6",
+            "sm:px-6 sm:-mx-6",
+          )}
+        >
+          <div className="flex flex-col">
+            <div className="flex items-center">
+              <div
+                className={cn(
+                  "min-h-11 px-3 -ml-3",
+                  "flex items-center gap-1",
+                  "text-muted-foreground font-medium",
+                )}
+              >
+                <Shield className="h-6 w-6 text-primary" aria-hidden="true" />
+              </div>
+              <h1 className={cn("font-semibold text-foreground", headingClass)}>
+                Immediate Rights
+              </h1>
+            </div>
+            <p className="italic">
+              These rights apply in many U.S. situations.
+            </p>
+          </div>
+        </div>
         <RightsList rights={coreRights} />
         <WarrantGrid items={searchesAndWarrants} />
         <RememberCard reminders={reminders} />
