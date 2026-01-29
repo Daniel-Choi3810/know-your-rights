@@ -2,6 +2,7 @@ import { cn } from "@/lib/utils";
 import { useOfflineStatus } from "@/lib/hooks/useOfflineStatus";
 import { useT } from "@/lib/i18n";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { ChevronLeftIcon, Earth, Pencil } from "lucide-react";
 
 export function AppHeader() {
   const { offlineReady, needsReload, badgeText, reload } = useOfflineStatus();
@@ -19,14 +20,17 @@ export function AppHeader() {
         <div className="flex items-center justify-between gap-3">
           {/* Left: Title + trust hook */}
           <div className="min-w-0 flex-1">
-            <h1
-              className={cn(
-                "truncate",
-                "text-xl sm:text-2xl font-semibold text-foreground tracking-tight",
-              )}
-            >
-              {t("header.title")}
-            </h1>
+            <div className="flex items-center space-x-2">
+              <Earth className="w-4" />
+              <h1
+                className={cn(
+                  "truncate",
+                  "text-xl sm:text-2xl font-semibold text-foreground tracking-tight",
+                )}
+              >
+                {t("header.title")}
+              </h1>
+            </div>
 
             <p
               className={cn(

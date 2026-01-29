@@ -17,7 +17,7 @@ const en = {
   "header.finishSetupAria": "Finish offline setup by reloading the page",
 
   // Home
-  "home.rightsCard.title": "Immediate Rights",
+  "home.rightsCard.title": "View Immediate Rights",
   "home.rightsCard.boldText": "See more information",
   "home.rightsCard.rest": "for your rights in the USA.",
   "home.heading": "What\u2019s happening right now?",
@@ -92,11 +92,13 @@ const en = {
   // Resources
   "resources.title": "Resources",
   "resources.intro.title": "Help & trusted information",
-  "resources.intro.body": "These resources connect you to help and information outside this app.",
+  "resources.intro.body":
+    "These resources connect you to help and information outside this app.",
   "resources.offlineNotice": "Some links may not open while offline.",
   "resources.callNow": "Call now",
   "resources.website": "Website",
-  "resources.disclaimer": "Not legal advice. Resources are provided for informational purposes.",
+  "resources.disclaimer":
+    "Not legal advice. Resources are provided for informational purposes.",
 
   // About
   "about.title": "About",
@@ -127,7 +129,8 @@ const en = {
   "about.info.whatThisIsNot.item3":
     "This information is educational in nature and may not apply to all locations.",
   "about.info.privacy.title": "Privacy",
-  "about.info.privacy.item1": "No tracking, analytics, or third-party services.",
+  "about.info.privacy.item1":
+    "No tracking, analytics, or third-party services.",
   "about.info.privacy.item2":
     "No accounts, logins, or personal information collection.",
   "about.info.privacy.item3":
@@ -135,13 +138,16 @@ const en = {
 
   // Resource section titles & helpers
   "resources.section.helpNow.title": "Get Help Now",
-  "resources.section.helpNow.helper": "If you need immediate legal or community support.",
+  "resources.section.helpNow.helper":
+    "If you need immediate legal or community support.",
   "resources.section.legalOrgs.title": "Legal & Community Organizations",
-  "resources.section.legalOrgs.helper": "Trusted groups offering legal information and assistance.",
+  "resources.section.legalOrgs.helper":
+    "Trusted groups offering legal information and assistance.",
   "resources.section.prep.title": "Preparation",
   "resources.section.prep.helper": "Learn more when you have time.",
   "resources.section.community.title": "Community & Support",
-  "resources.section.community.helper": "Community groups, mutual aid, and support organizations.",
+  "resources.section.community.helper":
+    "Community groups, mutual aid, and support organizations.",
 
   // 404
   "notFound.title": "We can\u2019t find that page",
@@ -165,9 +171,10 @@ const es: Record<keyof typeof en, string> = {
   "header.title": "Conoce Tus Derechos",
   "header.tagline": "Privado y sin conexi\u00f3n",
   "header.finishSetup": "\u21bb Completar",
-  "header.finishSetupAria": "Completar configuraci\u00f3n sin conexi\u00f3n recargando la p\u00e1gina",
+  "header.finishSetupAria":
+    "Completar configuraci\u00f3n sin conexi\u00f3n recargando la p\u00e1gina",
 
-  "home.rightsCard.title": "Derechos inmediatos",
+  "home.rightsCard.title": "Ver Derechos inmediatos",
   "home.rightsCard.boldText": "Ver m\u00e1s informaci\u00f3n",
   "home.rightsCard.rest": "sobre tus derechos en EE.UU.",
   "home.heading": "\u00bfQu\u00e9 est\u00e1 pasando ahora?",
@@ -235,11 +242,14 @@ const es: Record<keyof typeof en, string> = {
 
   "resources.title": "Recursos",
   "resources.intro.title": "Ayuda e informaci\u00f3n confiable",
-  "resources.intro.body": "Estos recursos te conectan con ayuda e informaci\u00f3n fuera de esta app.",
-  "resources.offlineNotice": "Algunos enlaces pueden no abrir sin conexi\u00f3n.",
+  "resources.intro.body":
+    "Estos recursos te conectan con ayuda e informaci\u00f3n fuera de esta app.",
+  "resources.offlineNotice":
+    "Algunos enlaces pueden no abrir sin conexi\u00f3n.",
   "resources.callNow": "Llamar ahora",
   "resources.website": "Sitio web",
-  "resources.disclaimer": "No es consejo legal. Los recursos se proporcionan con fines informativos.",
+  "resources.disclaimer":
+    "No es consejo legal. Los recursos se proporcionan con fines informativos.",
 
   "about.title": "Acerca de",
   "about.tagline": "Sin conexi\u00f3n, privado, educativo.",
@@ -268,20 +278,24 @@ const es: Record<keyof typeof en, string> = {
   "about.info.whatThisIsNot.item3":
     "Esta informaci\u00f3n es educativa y puede no aplicar en todas las ubicaciones.",
   "about.info.privacy.title": "Privacidad",
-  "about.info.privacy.item1": "Sin rastreo, an\u00e1lisis ni servicios de terceros.",
+  "about.info.privacy.item1":
+    "Sin rastreo, an\u00e1lisis ni servicios de terceros.",
   "about.info.privacy.item2":
     "Sin cuentas, inicios de sesi\u00f3n ni recolecci\u00f3n de informaci\u00f3n personal.",
   "about.info.privacy.item3":
     "Solo configuraciones de accesibilidad almacenadas localmente en tu dispositivo.",
 
   "resources.section.helpNow.title": "Obt\u00e9n ayuda ahora",
-  "resources.section.helpNow.helper": "Si necesitas apoyo legal o comunitario inmediato.",
+  "resources.section.helpNow.helper":
+    "Si necesitas apoyo legal o comunitario inmediato.",
   "resources.section.legalOrgs.title": "Organizaciones legales y comunitarias",
-  "resources.section.legalOrgs.helper": "Grupos confiables que ofrecen informaci\u00f3n y asistencia legal.",
+  "resources.section.legalOrgs.helper":
+    "Grupos confiables que ofrecen informaci\u00f3n y asistencia legal.",
   "resources.section.prep.title": "Preparaci\u00f3n",
   "resources.section.prep.helper": "Aprende m\u00e1s cuando tengas tiempo.",
   "resources.section.community.title": "Comunidad y apoyo",
-  "resources.section.community.helper": "Grupos comunitarios, ayuda mutua y organizaciones de apoyo.",
+  "resources.section.community.helper":
+    "Grupos comunitarios, ayuda mutua y organizaciones de apoyo.",
 
   "notFound.title": "No encontramos esa p\u00e1gina",
   "notFound.description": "El enlace puede estar desactualizado o incompleto.",

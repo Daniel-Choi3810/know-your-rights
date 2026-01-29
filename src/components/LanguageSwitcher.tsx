@@ -37,8 +37,9 @@ export function LanguageSwitcher() {
         >
           <span
             className={cn(
+              "font-semibold",
               lang === optionLang
-                ? "font-semibold"
+                ? ""
                 : "bg-background text-muted-foreground hover:bg-muted/50",
             )}
           >
