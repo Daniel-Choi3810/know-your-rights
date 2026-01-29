@@ -3,10 +3,12 @@ import { Card } from "@/components/ui/card";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 import { SOURCES, LAST_REVIEWED } from "../constants";
 
 export function SourcesSection() {
   const { largeTextMode } = useAccessibility();
+  const t = useT();
   const titleClass = getTextSizeClass("title", largeTextMode);
   const bodyClass = getTextSizeClass("body", largeTextMode);
   const captionClass = getTextSizeClass("caption", largeTextMode);
@@ -14,7 +16,7 @@ export function SourcesSection() {
   return (
     <section className="mb-6">
       <h2 className={cn("font-bold text-muted-foreground mb-2", titleClass)}>
-        Sources & updates
+        {t("about.sourcesTitle")}
       </h2>
 
       <Card className="border border-border/50 shadow-sm p-5">
@@ -26,7 +28,7 @@ export function SourcesSection() {
                 captionClass,
               )}
             >
-              Last reviewed
+              {t("about.lastReviewed")}
             </p>
             <p className={cn("text-foreground", bodyClass)}>{LAST_REVIEWED}</p>
           </div>
@@ -38,7 +40,7 @@ export function SourcesSection() {
                 captionClass,
               )}
             >
-              Sourced from
+              {t("about.sourcedFrom")}
             </p>
             <ul className={cn("space-y-2", bodyClass)}>
               {SOURCES.map((source) => (

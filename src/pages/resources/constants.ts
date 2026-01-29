@@ -1,3 +1,5 @@
+import type { TranslationKey } from "@/lib/i18n";
+
 export interface ResourceItemData {
   name: string;
   description?: string;
@@ -8,16 +10,16 @@ export interface ResourceItemData {
 
 export interface ResourceSectionData {
   id: string;
-  title: string;
-  helper: string;
+  titleKey: TranslationKey;
+  helperKey: TranslationKey;
   items: ResourceItemData[];
 }
 
 export const RESOURCE_SECTIONS: readonly ResourceSectionData[] = [
   {
     id: "help-now",
-    title: "Get Help Now",
-    helper: "If you need immediate legal or community support.",
+    titleKey: "resources.section.helpNow.title",
+    helperKey: "resources.section.helpNow.helper",
     items: [
       {
         name: "Legal Aid Society",
@@ -43,8 +45,8 @@ export const RESOURCE_SECTIONS: readonly ResourceSectionData[] = [
   },
   {
     id: "legal-orgs",
-    title: "Legal & Advocacy Organizations",
-    helper: "Trusted groups offering legal information and assistance.",
+    titleKey: "resources.section.legalOrgs.title",
+    helperKey: "resources.section.legalOrgs.helper",
     items: [
       {
         name: "National Civil Rights Bureau",
@@ -67,8 +69,8 @@ export const RESOURCE_SECTIONS: readonly ResourceSectionData[] = [
   },
   {
     id: "prep",
-    title: "Preparation & Know-Before",
-    helper: "Learn more when you have time.",
+    titleKey: "resources.section.prep.title",
+    helperKey: "resources.section.prep.helper",
     items: [
       {
         name: "Rights Guide Archives",
@@ -89,8 +91,8 @@ export const RESOURCE_SECTIONS: readonly ResourceSectionData[] = [
   },
   {
     id: "community",
-    title: "Community & Support",
-    helper: "Community groups, mutual aid, and support organizations.",
+    titleKey: "resources.section.community.title",
+    helperKey: "resources.section.community.helper",
     items: [
       {
         name: "Neighborhood Action Network",

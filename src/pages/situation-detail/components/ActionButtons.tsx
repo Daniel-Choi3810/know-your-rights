@@ -1,8 +1,8 @@
-import { ChevronLeft as ChevronLeftIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 import { BackButton } from "@/components/BackButton";
 
 interface ActionButtonsProps {
@@ -17,6 +17,7 @@ export function ActionButtons({
   onBack,
 }: ActionButtonsProps) {
   const { largeTextMode } = useAccessibility();
+  const t = useT();
   const captionClass = getTextSizeClass("caption", largeTextMode);
 
   return (
@@ -32,7 +33,7 @@ export function ActionButtons({
             captionClass,
           )}
         >
-          More details
+          {t("detail.moreDetails")}
         </Button>
         <Button
           type="button"
@@ -44,7 +45,7 @@ export function ActionButtons({
             captionClass,
           )}
         >
-          Key rights overview
+          {t("detail.immediateRights")}
         </Button>
       </div>
 

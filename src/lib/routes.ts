@@ -5,7 +5,7 @@ import { useCallback } from "preact/hooks";
  */
 export const ROUTES = {
   home: "/",
-  quickRights: "/quick-rights",
+  rights: "/rights",
   situations: "/situations",
   situationDetail: (id: string) => `/situations/${id}`,
   resources: "/resources",

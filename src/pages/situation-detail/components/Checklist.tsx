@@ -3,16 +3,19 @@ import {
   ArrowDown,
   ArrowDown as ArrowDownIcon,
   CheckCircle2 as CheckCircle2Icon,
+  ChevronLeftIcon,
 } from "lucide-react";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 
 interface ChecklistProps {
   items: string[];
   checkedItems: Record<string, boolean>;
   onToggle: (key: string) => void;
   situationId: string;
+  situationTitle: string;
 }
 
 export function Checklist({
@@ -20,9 +23,11 @@ export function Checklist({
   checkedItems,
   onToggle,
   situationId,
+  situationTitle,
 }: ChecklistProps) {
   const { largeTextMode } = useAccessibility();
-  const headingClass = getTextSizeClass("heading", largeTextMode);
+  const t = useT();
+  const headingClass = getTextSizeClass("title", largeTextMode);
   const bodyClass = getTextSizeClass("body", largeTextMode);
 
   return (
@@ -39,10 +44,10 @@ export function Checklist({
             className="h-5 w-5 text-primary shrink-0"
             aria-hidden="true"
           />
-          What to do right now
+          {situationTitle}
         </h2>
         <div className="flex items-center gap-x-1 text-xs text-muted-foreground ml-7 mt-0.5 mb-2">
-          <p className="">Tap below to check off</p>
+          <p>{t("detail.checklistHint")}</p>
           <ArrowDown width="15px" />
         </div>
       </div>
@@ -57,7 +62,7 @@ export function Checklist({
               <div className="flex flex-col gap-3 items-center justify-center">
                 <span
                   className={cn(
-                    "text-xs font-medium tabular-nums",
+                    "text-xs tabular-nums",
                     isChecked ? "text-muted-foreground" : "text-foreground",
                   )}
                   aria-hidden="true"
@@ -66,8 +71,8 @@ export function Checklist({
                 </span>
                 {idx + 1 < items.length && (
                   <ArrowDownIcon
-                    strokeWidth={3}
-                    size={12}
+                    strokeWidth={1}
+                    size={10}
                     className="text-muted-foreground"
                     aria-hidden="true"
                   />

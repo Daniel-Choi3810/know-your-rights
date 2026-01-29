@@ -3,17 +3,19 @@ import { Card } from "@/components/ui/card";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 import { CONTACT_EMAIL } from "../constants";
 
 export function FeedbackSection() {
   const { largeTextMode } = useAccessibility();
+  const t = useT();
   const titleClass = getTextSizeClass("title", largeTextMode);
   const bodyClass = getTextSizeClass("body", largeTextMode);
 
   return (
     <section className="mb-6">
       <h2 className={cn("font-bold text-muted-foreground mb-2", titleClass)}>
-        Feedback
+        {t("about.feedbackTitle")}
       </h2>
 
       {/* Distinct card styling for actionable section */}
@@ -25,8 +27,7 @@ export function FeedbackSection() {
       >
         <div className="space-y-3">
           <p className={cn("text-muted-foreground leading-relaxed", bodyClass)}>
-            Have suggestions or found an error? Send us feedback (links may not
-            work offline).
+            {t("about.feedbackBody")}
           </p>
 
           <div className="pt-1">
@@ -46,7 +47,7 @@ export function FeedbackSection() {
               )}
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
-              Email us
+              {t("about.emailUs")}
             </a>
           </div>
         </div>

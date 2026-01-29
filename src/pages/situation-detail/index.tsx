@@ -4,25 +4,31 @@ import { useRoute } from "preact-iso";
 import { PageLayout } from "@/components/Layout/PageLayout";
 import { useNavigate } from "@/lib/hooks/useNavigate";
 import { ROUTES } from "@/lib/routes";
-
 import {
-  Header,
   Checklist,
   ScriptCards,
   ConditionalAccordion,
   RightsSection,
   ActionButtons,
 } from "./components";
-import { SITUATION_DATA, DEFAULT_SITUATION_ID } from "./constants";
 import { useBackNavigate } from "@/lib/hooks/useBackNavigate";
+import { useSituations } from "@/lib/hooks/useContent";
+import { useT } from "@/lib/i18n";
+import { NotFoundPage } from "../_404";
+import { SecondaryPageHeader } from "@/components/SecondaryPageHeader";
 
 export function SituationDetailPage() {
   const { params } = useRoute();
   const { go } = useNavigate();
   const handleBack = useBackNavigate();
-  const situationId = params.id ?? DEFAULT_SITUATION_ID;
-  const situation =
-    SITUATION_DATA[situationId] ?? SITUATION_DATA[DEFAULT_SITUATION_ID];
+  const t = useT();
+  const situations = useSituations();
+  const situationId = params.id;
+  const situation = situationId ? situations[situationId] : null;
+
+  if (!situation) {
+    return <NotFoundPage />;
+  }
 
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
   const [copiedScript, setCopiedScript] = useState<string | null>(null);
@@ -51,7 +57,7 @@ export function SituationDetailPage() {
   };
 
   const handleEmergencyChecklist = () => {
-    go(ROUTES.quickRights);
+    go(ROUTES.rights);
   };
 
   useEffect(() => {
@@ -63,14 +69,14 @@ export function SituationDetailPage() {
   return (
     <PageLayout>
       <div className="min-h-screen bg-background text-foreground font-sans">
-        <Header title={situation.title} onBack={handleBack} />
-
-        <main className="mx-auto max-w-md px-4 py-6 sm:max-w-2xl sm:px-6 pb-24">
+        <main className="mx-auto max-w-md px-4 sm:max-w-2xl sm:px-6 pb-24">
+          <SecondaryPageHeader title={t("detail.header")} onBack={handleBack} />
           <Checklist
             items={situation.checklist}
             checkedItems={checkedItems}
             onToggle={handleToggleChecklistItem}
             situationId={situationId}
+            situationTitle={situation.title}
           />
 
           <ScriptCards

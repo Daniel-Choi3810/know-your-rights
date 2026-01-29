@@ -1,0 +1,171 @@
+{
+  "door": {
+    "title": "Alguien en la puerta",
+    "context": "home",
+    "checklist": [
+      "Paso 1 - marcador de posici\u00f3n",
+      "Paso 2 - marcador de posici\u00f3n",
+      "Paso 3 - marcador de posici\u00f3n",
+      "Paso 4 - marcador de posici\u00f3n",
+      "Paso 5 - marcador de posici\u00f3n",
+      "Paso 6 - marcador de posici\u00f3n"
+    ],
+    "scripts": [
+      "No doy mi consentimiento para un registro.",
+      "Quiero hablar con un abogado.",
+      "\u00bfSoy libre de irme?",
+      "No respondo preguntas sin mi abogado presente.",
+      "Quiero ver su orden judicial."
+    ],
+    "conditionals": [
+      {
+        "heading": "Si dicen que tienen una orden judicial",
+        "steps": ["Marcador de posici\u00f3n", "Marcador de posici\u00f3n", "Marcador de posici\u00f3n", "Marcador de posici\u00f3n"]
+      },
+      {
+        "heading": "Si piden permiso para entrar",
+        "steps": ["Marcador de posici\u00f3n", "Marcador de posici\u00f3n", "Marcador de posici\u00f3n", "Marcador de posici\u00f3n"]
+      },
+      {
+        "heading": "Si quieren registrarte a ti o tus pertenencias",
+        "steps": ["Marcador de posici\u00f3n", "Marcador de posici\u00f3n", "Marcador de posici\u00f3n", "Marcador de posici\u00f3n"]
+      },
+      {
+        "heading": "Si te arrestan",
+        "steps": ["Marcador de posici\u00f3n", "Marcador de posici\u00f3n", "Marcador de posici\u00f3n", "Marcador de posici\u00f3n"]
+      }
+    ],
+    "rights": [
+      "Marcador de derechos",
+      "Marcador de derechos",
+      "Marcador de derechos",
+      "Marcador de derechos",
+      "Marcador de derechos"
+    ]
+  },
+  "public": {
+    "title": "Detenido en p\u00fablico",
+    "context": "public",
+    "checklist": [
+      "Marcador de posici\u00f3n",
+      "Marcador de posici\u00f3n",
+      "Marcador de posici\u00f3n",
+      "Marcador de posici\u00f3n"
+    ],
+    "scripts": [
+      "No respondo preguntas sin mi abogado.",
+      "No doy mi consentimiento para un registro.",
+      "\u00bfSoy libre de irme?",
+      "Quiero hablar con un abogado."
+    ],
+    "conditionals": [
+      {
+        "heading": "Si te piden identificaci\u00f3n",
+        "steps": ["Marcador de posici\u00f3n", "Marcador de posici\u00f3n", "Marcador de posici\u00f3n"]
+      },
+      {
+        "heading": "Si piden registrarte",
+        "steps": ["Marcador de posici\u00f3n", "Marcador de posici\u00f3n", "Marcador de posici\u00f3n"]
+      }
+    ],
+    "rights": ["Marcador de derechos", "Marcador de derechos"]
+  },
+  "work": {
+    "title": "En el trabajo",
+    "context": "work",
+    "checklist": [
+      "Marcador de posici\u00f3n",
+      "Marcador de posici\u00f3n",
+      "Marcador de posici\u00f3n",
+      "Marcador de posici\u00f3n"
+    ],
+    "scripts": [
+      "Quiero presentar una queja formal sobre esto.",
+      "Necesito adaptaciones razonables para mi discapacidad.",
+      "Quiero hablar con un representante sindical.",
+      "Quiero que esta conversaci\u00f3n quede documentada."
+    ],
+    "conditionals": [
+      {
+        "heading": "Si enfrentas discriminaci\u00f3n",
+        "steps": ["Marcador de posici\u00f3n", "Marcador de posici\u00f3n", "Marcador de posici\u00f3n", "Marcador de posici\u00f3n"]
+      }
+    ],
+    "rights": ["Marcador de derechos", "Marcador de derechos"]
+  },
+  "vehicle": {
+    "title": "En un veh\u00edculo",
+    "context": "vehicle",
+    "checklist": [
+      "Marcador de posici\u00f3n",
+      "Marcador de posici\u00f3n",
+      "Marcador de posici\u00f3n",
+      "Marcador de posici\u00f3n"
+    ],
+    "scripts": [
+      "No doy mi consentimiento para un registro.",
+      "Quiero hablar con un abogado.",
+      "No respondo preguntas sobre a d\u00f3nde voy.",
+      "\u00bfSoy libre de irme?"
+    ],
+    "conditionals": [
+      {
+        "heading": "Si te piden bajar del veh\u00edculo",
+        "steps": ["Marcador de posici\u00f3n", "Marcador de posici\u00f3n", "Marcador de posici\u00f3n"]
+      },
+      {
+        "heading": "Si piden registrar tu veh\u00edculo",
+        "steps": ["Marcador de posici\u00f3n", "Marcador de posici\u00f3n", "Marcador de posici\u00f3n"]
+      }
+    ],
+    "rights": ["Marcador de derechos", "Marcador de derechos"]
+  },
+  "detained": {
+    "title": "Detenido o en custodia",
+    "context": "custody",
+    "checklist": [
+      "Marcador de posici\u00f3n",
+      "Marcador de posici\u00f3n",
+      "Marcador de posici\u00f3n",
+      "Marcador de posici\u00f3n"
+    ],
+    "scripts": [
+      "Quiero hablar con un abogado.",
+      "No respondo preguntas sin mi abogado presente.",
+      "Quiero guardar silencio."
+    ],
+    "conditionals": [
+      {
+        "heading": "Si la polic\u00eda intenta interrogarte",
+        "steps": ["Marcador de posici\u00f3n", "Marcador de posici\u00f3n", "Marcador de posici\u00f3n"]
+      },
+      {
+        "heading": "Si te dicen que debes hablar",
+        "steps": ["Marcador de posici\u00f3n", "Marcador de posici\u00f3n", "Marcador de posici\u00f3n"]
+      }
+    ],
+    "rights": ["Marcador de derechos", "Marcador de derechos"]
+  },
+  "help": {
+    "title": "Ayudando a alguien",
+    "context": "witness",
+    "checklist": [
+      "Marcador de posici\u00f3n",
+      "Marcador de posici\u00f3n",
+      "Marcador de posici\u00f3n",
+      "Marcador de posici\u00f3n"
+    ],
+    "scripts": [
+      "Estoy grabando por seguridad y documentaci\u00f3n.",
+      "Soy testigo y quiero dar mi informaci\u00f3n.",
+      "No respondo preguntas sobre otras personas."
+    ],
+    "conditionals": [
+      {
+        "heading": "Si la polic\u00eda pregunta qu\u00e9 viste",
+        "steps": ["Marcador de posici\u00f3n", "Marcador de posici\u00f3n", "Marcador de posici\u00f3n"]
+      }
+    ],
+    "rights": ["Marcador de derechos", "Marcador de derechos"]
+  }
+}

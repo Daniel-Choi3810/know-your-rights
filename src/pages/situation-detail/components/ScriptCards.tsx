@@ -7,6 +7,7 @@ import {
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 
 interface ScriptCardsProps {
   scripts: string[];
@@ -20,12 +21,13 @@ export function ScriptCards({
   onCopy,
 }: ScriptCardsProps) {
   const { largeTextMode } = useAccessibility();
+  const t = useT();
   const headingClass = getTextSizeClass("heading", largeTextMode);
   const bodyClass = getTextSizeClass("body", largeTextMode);
 
   return (
     <section className="mb-8" aria-labelledby="scripts-heading">
-      <div className="mb-2">
+      <div className="mb-4">
         <h2
           id="scripts-heading"
           className={cn(
@@ -37,17 +39,13 @@ export function ScriptCards({
             className="h-5 w-5 text-primary shrink-0"
             aria-hidden="true"
           />
-          Exact words to say
+          {t("detail.scriptsHeading")}
         </h2>
-        <div className="flex items-center gap-x-1 text-xs text-muted-foreground ml-7 mt-0.5">
-          <p className="">Tap the words below to copy</p>
-          <ArrowDown width="15px" />
-        </div>
       </div>
 
       {/* Live region for copy feedback */}
       <div aria-live="polite" aria-atomic="true" className="sr-only">
-        {copiedScript && "Copied to clipboard"}
+        {copiedScript && t("detail.copiedToClipboard")}
       </div>
 
       <div className="space-y-1.5">

@@ -2,6 +2,7 @@ import { Card } from "@/components/ui/card";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 import type { InfoSectionData } from "../constants";
 
 interface InfoSectionProps {
@@ -12,6 +13,7 @@ interface InfoSectionProps {
 
 export function InfoSection({ section, isFirst = false }: InfoSectionProps) {
   const { largeTextMode } = useAccessibility();
+  const t = useT();
   const headingClass = getTextSizeClass("heading", largeTextMode);
   const titleClass = getTextSizeClass("title", largeTextMode);
   const bodyClass = getTextSizeClass("body", largeTextMode);
@@ -29,7 +31,7 @@ export function InfoSection({ section, isFirst = false }: InfoSectionProps) {
             : cn("text-muted-foreground", titleClass)
         )}
       >
-        {section.title}
+        {t(section.titleKey)}
       </h2>
 
       <Card
@@ -39,7 +41,7 @@ export function InfoSection({ section, isFirst = false }: InfoSectionProps) {
         )}
       >
         {section.items.map((item) => (
-          <div key={item.text} className="flex gap-3 items-start">
+          <div key={item.textKey} className="flex gap-3 items-start">
             <Icon
               className={cn(
                 "h-5 w-5 shrink-0 mt-0.5",
@@ -48,7 +50,7 @@ export function InfoSection({ section, isFirst = false }: InfoSectionProps) {
               aria-hidden="true"
             />
             <p className={cn("text-foreground leading-relaxed", bodyClass)}>
-              {item.text}
+              {t(item.textKey)}
             </p>
           </div>
         ))}

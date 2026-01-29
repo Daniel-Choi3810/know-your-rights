@@ -16,15 +16,15 @@ export function RightsList({ rights }: RightsListProps) {
 
   return (
     <section className="mb-12">
-      <h2
+      {/* <h2
         className={cn(
           "font-bold text-foreground mb-4 flex items-center gap-2",
           headingClass,
         )}
       >
         <Shield className="h-6 w-6 text-primary" aria-hidden="true" />
-        Core Rights
-      </h2>
+        Main Rights
+      </h2> */}
 
       <div className="space-y-4">
         {rights.map((right) => (

@@ -3,6 +3,7 @@ import { Card } from "@/components/ui/card";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 
 interface RememberCardProps {
   reminders: readonly string[];
@@ -10,6 +11,7 @@ interface RememberCardProps {
 
 export function RememberCard({ reminders }: RememberCardProps) {
   const { largeTextMode } = useAccessibility();
+  const t = useT();
   const headingClass = getTextSizeClass("title", largeTextMode);
   const bodyClass = getTextSizeClass("body", largeTextMode);
 
@@ -23,7 +25,7 @@ export function RememberCard({ reminders }: RememberCardProps) {
           )}
         >
           <AlertCircle className="h-6 w-6" aria-hidden="true" />
-          Remember This
+          {t("rights.rememberThis")}
         </h3>
 
         <ul className="space-y-3">

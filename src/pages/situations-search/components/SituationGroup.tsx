@@ -5,26 +5,30 @@ import type {
   SituationContext,
   SituationData,
 } from "../../situation-detail/types";
-import { SITUATION_CONTEXTS } from "../../situation-detail/types";
-import { CONTEXT_ICONS, SITUATION_ID_BY_TITLE } from "../constants";
+import { SITUATION_CONTEXT_KEYS } from "../../situation-detail/types";
+import { CONTEXT_ICONS } from "../constants";
+import { useT } from "@/lib/i18n";
 import { SituationCard } from "./SituationCard";
 
 interface SituationGroupProps {
   context: SituationContext;
   situations: SituationData[];
   onSituationSelect: (id: string) => void;
+  situationIdByTitle: Record<string, string>;
 }
 
 export function SituationGroup({
   context,
-  situations: situations,
+  situations,
   onSituationSelect,
+  situationIdByTitle,
 }: SituationGroupProps) {
   const { largeTextMode } = useAccessibility();
+  const t = useT();
   const headingClass = getTextSizeClass("title", largeTextMode);
 
   const Icon = CONTEXT_ICONS[context];
-  const contextLabel = SITUATION_CONTEXTS[context];
+  const contextLabel = t(SITUATION_CONTEXT_KEYS[context]);
 
   return (
     <section>
@@ -42,7 +46,7 @@ export function SituationGroup({
 
       <div className="space-y-2">
         {situations.map((situation) => {
-          const situationId = SITUATION_ID_BY_TITLE[situation.title] ?? "";
+          const situationId = situationIdByTitle[situation.title] ?? "";
           return (
             <SituationCard
               key={situationId}

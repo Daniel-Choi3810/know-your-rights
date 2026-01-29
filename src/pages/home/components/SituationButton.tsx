@@ -2,11 +2,12 @@ import type { LucideIcon } from "lucide-react";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
+import { useT, type TranslationKey } from "@/lib/i18n";
 
 export interface Situation {
   id: string;
-  title: string;
-  hint: string;
+  titleKey: TranslationKey;
+  hintKey: TranslationKey;
   icon: LucideIcon;
 }
 
@@ -20,6 +21,7 @@ export function SituationButton({
   onNavigate,
 }: SituationButtonProps) {
   const { largeTextMode } = useAccessibility();
+  const t = useT();
   const Icon = situation.icon;
   const bodyClass = getTextSizeClass("body", largeTextMode);
 
@@ -43,10 +45,10 @@ export function SituationButton({
       <Icon className="h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
       <div className="mt-3 flex flex-col">
         <p className={cn("font-semibold text-foreground", bodyClass)}>
-          {situation.title}
+          {t(situation.titleKey)}
         </p>
         <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
-          {situation.hint}
+          {t(situation.hintKey)}
         </p>
       </div>
     </button>

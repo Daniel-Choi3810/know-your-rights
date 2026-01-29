@@ -1,7 +1,8 @@
 import { useMemo } from "preact/hooks";
-import { SITUATION_CONTEXTS } from "../../situation-detail/types";
-import type { SituationData } from "../../situation-detail/types";
-import { SITUATIONS_BY_CONTEXT } from "../constants";
+import { SITUATION_CONTEXT_KEYS } from "../../situation-detail/types";
+import type { SituationData, SituationContext } from "../../situation-detail/types";
+import type { SituationsContent } from "@/lib/content";
+import { useT } from "@/lib/i18n";
 
 interface UseSituationSearchResult {
   filteredSituations: Record<string, SituationData[]>;
@@ -46,24 +47,51 @@ function expandQuery(query: string): string[] {
 }
 
 /**
- * Hook to filter situations based on search query.
- * Searches across title, context label, checklist items, scripts, and conditionals.
+ * Hook to filter situations based on context filters and search query.
+ * Filters by context first (OR logic), then narrows by search text.
  */
 export function useSituationSearch(
   searchQuery: string,
+  situationsData?: SituationsContent,
+  activeFilters?: ReadonlySet<SituationContext>,
 ): UseSituationSearchResult {
-  const filteredSituations = useMemo(() => {
-    const trimmedQuery = searchQuery.trim();
+  const t = useT();
+  const situationsByContext = useMemo(() => {
+    if (!situationsData) return {};
+    const grouped: Record<string, SituationData[]> = {};
+    Object.values(situationsData).forEach((situation) => {
+      if (!grouped[situation.context]) {
+        grouped[situation.context] = [];
+      }
+      grouped[situation.context].push(situation);
+    });
+    return grouped;
+  }, [situationsData]);
 
+  const filteredSituations = useMemo(() => {
+    // Step 1: apply context filters (OR logic)
+    let base = situationsByContext;
+    if (activeFilters && activeFilters.size > 0) {
+      const contextFiltered: Record<string, SituationData[]> = {};
+      for (const [context, situations] of Object.entries(base)) {
+        if (activeFilters.has(context as SituationContext)) {
+          contextFiltered[context] = situations;
+        }
+      }
+      base = contextFiltered;
+    }
+
+    // Step 2: apply search query within filtered contexts
+    const trimmedQuery = searchQuery.trim();
     if (!trimmedQuery) {
-      return SITUATIONS_BY_CONTEXT;
+      return base;
     }
 
     const baseQuery = trimmedQuery.toLowerCase();
     const queries = expandQuery(baseQuery);
     const filtered: Record<string, SituationData[]> = {};
 
-    Object.entries(SITUATIONS_BY_CONTEXT).forEach(([context, situations]) => {
+    Object.entries(base).forEach(([context, situations]) => {
       const matches = situations.filter((situation) => {
         // Check if any query variant matches
         return queries.some((query) => {
@@ -71,7 +99,8 @@ export function useSituationSearch(
           if (situation.title.toLowerCase().includes(query)) return true;
 
           // Check context label
-          const contextLabel = SITUATION_CONTEXTS[context];
+          const contextKey = SITUATION_CONTEXT_KEYS[context as SituationContext];
+          const contextLabel = contextKey ? t(contextKey) : undefined;
           if (contextLabel?.toLowerCase().includes(query)) return true;
 
           // Check checklist items
@@ -113,7 +142,7 @@ export function useSituationSearch(
     });
 
     return filtered;
-  }, [searchQuery]);
+  }, [searchQuery, situationsByContext, activeFilters, t]);
 
   const hasResults = Object.keys(filteredSituations).length > 0;
   const totalResults = Object.values(filteredSituations).reduce(

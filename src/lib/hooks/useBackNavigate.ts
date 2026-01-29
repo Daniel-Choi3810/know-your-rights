@@ -2,7 +2,8 @@ import { useCallback } from "preact/hooks";
 import { ROUTES } from "../routes";
 import { useNavigate } from "./useNavigate";
 
-export function useBackNavigate(fallback = ROUTES.home) {
+type RouteValue = (typeof ROUTES)[keyof typeof ROUTES];
+export function useBackNavigate(fallback: RouteValue = ROUTES.home) {
   const { go } = useNavigate();
 
   const handleBack = useCallback(() => {
@@ -13,7 +14,7 @@ export function useBackNavigate(fallback = ROUTES.home) {
     }
 
     // Fallback route (explicit, predictable)
-    go(fallback, true);
+    go(fallback as string, true);
   }, [go, fallback]);
 
   return handleBack;
