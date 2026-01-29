@@ -27,7 +27,7 @@ export function Checklist({
 }: ChecklistProps) {
   const { largeTextMode } = useAccessibility();
   const t = useT();
-  const headingClass = getTextSizeClass("caption", largeTextMode);
+  const headingClass = getTextSizeClass("title", largeTextMode);
   const bodyClass = getTextSizeClass("body", largeTextMode);
 
   return (

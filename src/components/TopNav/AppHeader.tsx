@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import { useOfflineStatus } from "@/lib/hooks/useOfflineStatus";
 import { useT } from "@/lib/i18n";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { ChevronLeftIcon, Earth, Pencil } from "lucide-react";
+import { Earth } from "lucide-react";
 
 export function AppHeader() {
   const { offlineReady, needsReload, badgeText, reload } = useOfflineStatus();
@@ -20,12 +20,15 @@ export function AppHeader() {
         <div className="flex items-center justify-between gap-3">
           {/* Left: Title + trust hook */}
           <div className="min-w-0 flex-1">
-            <div className="flex items-center space-x-1">
-              <Earth className="w-4" />
+            <div className="flex items-center gap-1 min-w-0">
+              <Earth className="w-6 shrink-0" />
+
               <h1
                 className={cn(
                   "truncate",
                   "text-xl sm:text-2xl font-semibold text-foreground tracking-tight",
+                  // Only hide on extremely tight screens
+                  "max-[360px]:hidden",
                 )}
               >
                 {t("header.title")}
@@ -34,16 +37,15 @@ export function AppHeader() {
 
             <p
               className={cn(
-                "mt-0.5",
-                "italic font-medium",
-                "truncate",
+                "mt-0.5 italic font-medium truncate",
                 "text-xs sm:text-sm text-muted-foreground",
+                // Optionally hide tagline slightly earlier than title
+                "max-[400px]:hidden",
               )}
             >
               {t("header.tagline")}
             </p>
           </div>
-
           {/* Right: offline status + language toggle */}
           <div className="flex items-center gap-2 shrink-0">
             {needsReload ? (

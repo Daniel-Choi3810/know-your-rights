@@ -10,7 +10,10 @@ interface FilterPillsProps {
   onReset: () => void;
 }
 
-const FILTER_OPTIONS: readonly { context: SituationContext; labelKey: TranslationKey }[] = [
+const FILTER_OPTIONS: readonly {
+  context: SituationContext;
+  labelKey: TranslationKey;
+}[] = [
   { context: "home", labelKey: "filter.home" },
   { context: "public", labelKey: "filter.public" },
   { context: "work", labelKey: "filter.work" },
@@ -38,69 +41,71 @@ export function FilterPills({ filters, onToggle, onReset }: FilterPillsProps) {
             "bg-linear-to-l from-background to-transparent",
           )}
         />
-        <div
-          className={cn(
-            "flex gap-2 overflow-x-auto",
-            "no-scrollbar",
-            // Ensure content can tuck under the fade so the last pill looks clipped
-            "pr-10",
-            // Prevent layout jump from scrollbars on some browsers:
-            "pb-1 -mb-1",
-            // Smooth mobile horizontal intent:
-            "touch-pan-x",
-            // Nice snapping without feeling “carousel-y”
-            "snap-x snap-mandatory",
-          )}
-        >
-          {FILTER_OPTIONS.map(({ context, labelKey }) => {
-            const Icon = CONTEXT_ICONS[context];
-            const isActive = filters.has(context);
-
-            return (
+        <div className="flex flex-col gap-y-3">
+          <div
+            className={cn(
+              "flex gap-2 overflow-x-auto",
+              "no-scrollbar",
+              // Ensure content can tuck under the fade so the last pill looks clipped
+              "pr-10",
+              // Prevent layout jump from scrollbars on some browsers:
+              "pb-1 -mb-1",
+              // Smooth mobile horizontal intent:
+              "touch-pan-x",
+              // Nice snapping without feeling “carousel-y”
+              "snap-x snap-mandatory",
+            )}
+          >
+            {FILTER_OPTIONS.map(({ context, labelKey }) => {
+              const Icon = CONTEXT_ICONS[context];
+              const isActive = filters.has(context);
+              return (
+                <button
+                  key={context}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => onToggle(context)}
+                  className={cn(
+                    "shrink-0 snap-start",
+                    "inline-flex items-center gap-2 rounded-full px-3",
+                    "min-h-11",
+                    "font-medium border-2",
+                    "transition-colors motion-reduce:transition-none",
+                    "focus-visible:outline-none focus-visible:ring-2",
+                    "focus-visible:ring-primary focus-visible:ring-offset-2",
+                    isActive
+                      ? "bg-primary text-primary-foreground border-primary"
+                      : "bg-card text-foreground border-border/50 hover:border-primary/50 hover:bg-muted",
+                    bodyClass,
+                  )}
+                >
+                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  {t(labelKey)}
+                </button>
+              );
+            })}
+          </div>
+          {hasActive && (
+            <div>
               <button
-                key={context}
                 type="button"
-                aria-pressed={isActive}
-                onClick={() => onToggle(context)}
+                onClick={onReset}
+                aria-label={t("search.resetFilters")}
                 className={cn(
                   "shrink-0 snap-start",
-                  "inline-flex items-center gap-2 rounded-full px-3",
-                  "min-h-11",
-                  "font-medium border-2",
+                  "inline-flex items-center rounded-full px-3",
+                  "min-h-0! min-w-0!",
+                  "border-2",
+                  "text-muted-foreground hover:text-foreground hover:border-primary/50 hover:bg-muted",
                   "transition-colors motion-reduce:transition-none",
                   "focus-visible:outline-none focus-visible:ring-2",
                   "focus-visible:ring-primary focus-visible:ring-offset-2",
-                  isActive
-                    ? "bg-primary text-primary-foreground border-primary"
-                    : "bg-card text-foreground border-border/50 hover:border-primary/50 hover:bg-muted",
-                  bodyClass,
+                  captionClass,
                 )}
               >
-                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                {t(labelKey)}
+                {t("search.clear")}
               </button>
-            );
-          })}
-
-          {hasActive && (
-            <button
-              type="button"
-              onClick={onReset}
-              aria-label={t("search.resetFilters")}
-              className={cn(
-                "shrink-0 snap-start",
-                "inline-flex items-center rounded-full px-3",
-                "min-h-11",
-                "border-2 border-border/50",
-                "text-muted-foreground hover:text-foreground hover:border-primary/50 hover:bg-muted",
-                "transition-colors motion-reduce:transition-none",
-                "focus-visible:outline-none focus-visible:ring-2",
-                "focus-visible:ring-primary focus-visible:ring-offset-2",
-                captionClass,
-              )}
-            >
-              {t("search.reset")}
-            </button>
+            </div>
           )}
         </div>
       </div>

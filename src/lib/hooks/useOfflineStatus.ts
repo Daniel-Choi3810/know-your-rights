@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "preact/hooks";
+import { useT } from "../i18n";
 
 interface OfflineStatus {
   /** True when the SW is activated, precache is done, AND the SW controls this page */
@@ -39,6 +40,7 @@ export function useOfflineStatus(): OfflineStatus {
   const [isOffline, setIsOffline] = useState(
     typeof navigator !== "undefined" ? !navigator.onLine : false,
   );
+  const t = useT();
 
   // Track navigator.onLine changes
   useEffect(() => {
@@ -119,13 +121,13 @@ export function useOfflineStatus(): OfflineStatus {
 
   let badgeText: string;
   if (offlineReady) {
-    badgeText = "Offline ready";
+    badgeText = t("header.offline.ready");
   } else if (needsReload) {
-    badgeText = "Reload to finish";
+    badgeText = t("header.offline.reload");
   } else if (isOffline) {
-    badgeText = "Offline (limited)";
+    badgeText = t("header.offline.limited");
   } else {
-    badgeText = "Offline loading";
+    badgeText = t("header.offline.loading");
   }
 
   return { offlineReady, isOffline, needsReload, badgeText, reload };

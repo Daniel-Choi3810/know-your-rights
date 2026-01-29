@@ -15,6 +15,10 @@ const en = {
   "header.tagline": "Private and Offline",
   "header.finishSetup": "\u21bb Finish setup",
   "header.finishSetupAria": "Finish offline setup by reloading the page",
+  "header.offline.ready": "Offline ready",
+  "header.offline.reload": "Reload to finish",
+  "header.offline.limited": "Offline (limited)",
+  "header.offline.loading": "Offline loading",
 
   // Home
   "home.rightsCard.title": "Here Are Your Rights",
@@ -173,6 +177,10 @@ const es: Record<keyof typeof en, string> = {
   "header.finishSetup": "\u21bb Completar",
   "header.finishSetupAria":
     "Completar configuraci\u00f3n sin conexi\u00f3n recargando la p\u00e1gina",
+  "header.offline.ready": "Listo sin internet",
+  "header.offline.reload": "Recargue para terminar",
+  "header.offline.limited": "Sin internet (limitado)",
+  "header.offline.loading": "Cargando sin internet",
 
   "home.rightsCard.title": "Conoce Tus Derechos",
   "home.rightsCard.boldText": "Ver m\u00e1s informaci\u00f3n",
