@@ -17,7 +17,7 @@ const en = {
   "header.finishSetupAria": "Finish offline setup by reloading the page",
 
   // Home
-  "home.rightsCard.title": "View Immediate Rights",
+  "home.rightsCard.title": "Here Are Your Rights",
   "home.rightsCard.boldText": "See more information",
   "home.rightsCard.rest": "for your rights in the USA.",
   "home.heading": "What\u2019s happening right now?",
@@ -174,7 +174,7 @@ const es: Record<keyof typeof en, string> = {
   "header.finishSetupAria":
     "Completar configuraci\u00f3n sin conexi\u00f3n recargando la p\u00e1gina",
 
-  "home.rightsCard.title": "Ver Derechos inmediatos",
+  "home.rightsCard.title": "Conoce Tus Derechos",
   "home.rightsCard.boldText": "Ver m\u00e1s informaci\u00f3n",
   "home.rightsCard.rest": "sobre tus derechos en EE.UU.",
   "home.heading": "\u00bfQu\u00e9 est\u00e1 pasando ahora?",
