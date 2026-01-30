@@ -12,7 +12,7 @@ export function OfflineNotice() {
   return (
     <div
       className={cn(
-        "mb-8 flex items-center gap-3 p-3 rounded-md",
+        "mb-4 flex items-center gap-3 p-3 rounded-md",
         "border border-gray-300 bg-muted/80",
       )}
     >

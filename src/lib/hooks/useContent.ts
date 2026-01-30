@@ -1,17 +1,23 @@
-import { useState, useEffect } from "preact/hooks";
-import {
-  loadSituations,
-  loadRights,
-  type SituationsContent,
-  type RightsContent,
-} from "@/lib/content";
 import { useLanguage } from "@/context/LanguageContext";
-import { SITUATION_DATA } from "@/pages/situation-detail/constants";
+import {
+  ResourcesContent,
+  loadAbout,
+  loadResources,
+  loadRights,
+  loadSituations,
+  type AboutContent,
+  type RightsContent,
+  type SituationsContent,
+} from "@/lib/content";
+import { SOURCES } from "@/pages/about/constants";
+import { RESOURCE_SECTIONS } from "@/pages/resources/constants";
 import {
   CORE_RIGHTS,
-  SEARCHES_AND_WARRANTS,
   REMINDERS,
+  SEARCHES_AND_WARRANTS,
 } from "@/pages/rights/constants";
+import { SITUATION_DATA } from "@/pages/situation-detail/constants";
+import { useEffect, useState } from "preact/hooks";
 
 /**
  * Load situations content from JSON with inline fallback.
@@ -48,6 +54,46 @@ export function useRights(): RightsContent {
 
   useEffect(() => {
     loadRights()
+      .then(setData)
+      .catch(() => {
+        // Inline fallback already set as initial state
+      });
+  }, [lang]);
+
+  return data;
+}
+
+/**
+ * Load situations content from JSON with inline fallback.
+ * Returns data immediately from inline constants, then updates
+ * from JSON if available. Re-fetches when language changes.
+ */
+export function useResources(): ResourcesContent {
+  const { lang } = useLanguage();
+  const [data, setData] = useState<ResourcesContent>(RESOURCE_SECTIONS);
+
+  useEffect(() => {
+    loadResources()
+      .then(setData)
+      .catch(() => {
+        // Inline fallback already set as initial state
+      });
+  }, [lang]);
+
+  return data;
+}
+
+/**
+ * Load about content from JSON with inline fallback.
+ * Returns data immediately from inline constants, then updates
+ * from JSON if available. Re-fetches when language changes.
+ */
+export function useAbout(): AboutContent {
+  const { lang } = useLanguage();
+  const [data, setData] = useState<AboutContent>({ sources: SOURCES });
+
+  useEffect(() => {
+    loadAbout()
       .then(setData)
       .catch(() => {
         // Inline fallback already set as initial state

@@ -1,21 +1,21 @@
-import { useCallback, useEffect, useState } from "react";
 import { useRoute } from "preact-iso";
+import { useEffect, useState } from "react";
 
 import { PageLayout } from "@/components/Layout/PageLayout";
-import { useNavigate } from "@/lib/hooks/useNavigate";
-import { ROUTES } from "@/lib/routes";
-import {
-  Checklist,
-  ScriptCards,
-  ConditionalAccordion,
-  RightsSection,
-  ActionButtons,
-} from "./components";
+import { SecondaryPageHeader } from "@/components/SecondaryPageHeader";
 import { useBackNavigate } from "@/lib/hooks/useBackNavigate";
 import { useSituations } from "@/lib/hooks/useContent";
+import { useNavigate } from "@/lib/hooks/useNavigate";
 import { useT } from "@/lib/i18n";
+import { ROUTES } from "@/lib/routes";
 import { NotFoundPage } from "../_404";
-import { SecondaryPageHeader } from "@/components/SecondaryPageHeader";
+import {
+  ActionButtons,
+  Checklist,
+  ConditionalAccordion,
+  RightsSection,
+  ScriptCards,
+} from "./components";
 
 export function SituationDetailPage() {
   const { params } = useRoute();
@@ -69,7 +69,7 @@ export function SituationDetailPage() {
   return (
     <PageLayout>
       <div className="min-h-screen bg-background text-foreground font-sans">
-        <main className="mx-auto max-w-md px-4 sm:max-w-2xl sm:px-6 pb-24">
+        <main className="mx-auto max-w-md px-6 sm:max-w-2xl sm:px-6 pb-24">
           <SecondaryPageHeader title={t("detail.header")} onBack={handleBack} />
           <Checklist
             items={situation.checklist}
@@ -78,17 +78,13 @@ export function SituationDetailPage() {
             situationId={situationId}
             situationTitle={situation.title}
           />
-
           <ScriptCards
             scripts={situation.scripts}
             copiedScript={copiedScript}
             onCopy={handleCopyScript}
           />
-
           <ConditionalAccordion conditionals={situation.conditionals} />
-
           <RightsSection rights={situation.rights} />
-
           <ActionButtons
             onMoreDetails={handleMoreDetails}
             onEmergencyChecklist={handleEmergencyChecklist}

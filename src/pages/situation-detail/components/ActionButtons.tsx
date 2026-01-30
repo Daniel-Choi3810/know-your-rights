@@ -1,4 +1,4 @@
-import { BackButton } from "@/components/BackButton";
+import { GhostBackButton } from "@/components/GhostBackButton";
 import { Button } from "@/components/ui/button";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { useT } from "@/lib/i18n";
@@ -65,7 +65,7 @@ export function ActionButtons({
       </div>
 
       {/* Bottom back button for users who scroll to end */}
-      <BackButton onBack={onBack} />
+      <GhostBackButton onBack={onBack} />
     </div>
   );
 }

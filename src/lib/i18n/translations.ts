@@ -9,6 +9,7 @@ const en = {
   "nav.about": "About",
   "nav.situations": "Situations",
   "nav.primary": "Primary navigation",
+  "nav.back": "Back",
 
   // Header
   "header.title": "Know Your Rights",
@@ -109,6 +110,7 @@ const en = {
   "about.tagline": "Offline, private, educational.",
   "about.sourcesTitle": "Sources & updates",
   "about.lastReviewed": "Last reviewed",
+  "about.reviewedDate": "January 2026",
   "about.sourcedFrom": "Sourced from",
   "about.feedbackTitle": "Feedback",
   "about.feedbackBody":
@@ -142,8 +144,7 @@ const en = {
 
   // Resource section titles & helpers
   "resources.section.helpNow.title": "Get Help Now",
-  "resources.section.helpNow.helper":
-    "If you need immediate legal or community support.",
+  "resources.section.helpNow.helper": "Immediate legal or community support.",
   "resources.section.legalOrgs.title": "Legal & Community Organizations",
   "resources.section.legalOrgs.helper":
     "Trusted groups offering legal information and assistance.",
@@ -171,6 +172,7 @@ const es: Record<keyof typeof en, string> = {
   "nav.about": "Info",
   "nav.situations": "Situaciones",
   "nav.primary": "Navegaci\u00f3n principal",
+  "nav.back": "Atr\u00E1s",
 
   "header.title": "Conoce Tus Derechos",
   "header.tagline": "Privado y sin conexi\u00f3n",
@@ -263,6 +265,7 @@ const es: Record<keyof typeof en, string> = {
   "about.tagline": "Sin conexi\u00f3n, privado, educativo.",
   "about.sourcesTitle": "Fuentes y actualizaciones",
   "about.lastReviewed": "\u00daltima revisi\u00f3n",
+  "about.reviewedDate": "Enero 2026",
   "about.sourcedFrom": "Fuentes",
   "about.feedbackTitle": "Comentarios",
   "about.feedbackBody":
@@ -294,8 +297,7 @@ const es: Record<keyof typeof en, string> = {
     "Solo configuraciones de accesibilidad almacenadas localmente en tu dispositivo.",
 
   "resources.section.helpNow.title": "Obt\u00e9n ayuda ahora",
-  "resources.section.helpNow.helper":
-    "Si necesitas apoyo legal o comunitario inmediato.",
+  "resources.section.helpNow.helper": "Legal o comunitario inmediato.",
   "resources.section.legalOrgs.title": "Organizaciones legales y comunitarias",
   "resources.section.legalOrgs.helper":
     "Grupos confiables que ofrecen informaci\u00f3n y asistencia legal.",

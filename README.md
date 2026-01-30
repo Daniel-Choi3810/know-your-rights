@@ -48,14 +48,14 @@ npm run dev
 
 ### Development Commands
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start dev server at http://localhost:5173 |
-| `npm run build` | Build for production to `dist/` |
-| `npm run preview` | Preview production build at http://localhost:4173 |
-| `npm run storybook` | Launch Storybook at http://localhost:6006 |
-| `npm run build-storybook` | Build static Storybook |
-| `npm run test` | Run unit tests |
+| Command                   | Description                                       |
+| ------------------------- | ------------------------------------------------- |
+| `npm run dev`             | Start dev server at http://localhost:5173         |
+| `npm run build`           | Build for production to `dist/`                   |
+| `npm run preview`         | Preview production build at http://localhost:4173 |
+| `npm run storybook`       | Launch Storybook at http://localhost:6006         |
+| `npm run build-storybook` | Build static Storybook                            |
+| `npm run test`            | Run unit tests                                    |
 
 ## Tech Stack
 
@@ -99,17 +99,25 @@ src/
 │   │   └── constants.ts # Content data
 │   └── settings/
 ├── lib/
-│   ├── content.ts       # Async content loaders (JSON fetch + in-memory cache)
+│   ├── content.ts       # Async content loaders (JSON fetch + in-memory cache) - now includes loaders for situations, rights, resources, and about content
 │   ├── hooks/
-│   │   └── useContent.ts # useSituations() and useRights() hooks
+│   │   ├── useContent.ts # useSituations(), useRights(), useResources(), useAbout() hooks (initialize from inline fallback then fetch JSON)
+│   │   └── useEnrichedResources.ts # Combines resources JSON with translation metadata into pre-translated sections
 │   └── ...
 └── types/               # TypeScript definitions
 
 public/
 ├── content/
-│   └── en/
-│       ├── situations.json  # All situation data (precached by SW)
-│       └── rights.json      # Core rights, warrants, reminders (precached by SW)
+│   ├── en/
+│   │   ├── situations.json  # All situation data (precached by SW)
+│   │   ├── rights.json      # Core rights, warrants, reminders (precached by SW)
+│   │   ├── resources.json   # Resource items (structural content)
+│   │   └── about.json       # About page sources/metadata
+│   └── es/
+│       ├── situations.json  # Spanish situation data (precached by SW)
+│       ├── rights.json      # Spanish rights data (precached by SW)
+│       ├── resources.json   # Spanish resource items
+│       └── about.json       # Spanish about sources
 ├── icons/                   # PWA icons (192, 512, maskable)
 ├── favicon.svg
 └── manifest.webmanifest     # PWA manifest

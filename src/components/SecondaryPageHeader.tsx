@@ -1,6 +1,6 @@
-import { ChevronLeftIcon } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { getTextSizeClass } from "@/lib/textSize";
+import { cn } from "@/lib/utils";
+import { ChevronLeftIcon } from "lucide-react";
 
 interface SecondaryPageHeaderProps {
   title: string;
@@ -23,7 +23,7 @@ export function SecondaryPageHeader({
         "sticky z-10",
         "bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80",
         "border-b border-border/30",
-        "px-4 py-3 -mx-4 mb-6",
+        "px-4 py-3 -mx-4 mb-4",
         "sm:px-6 sm:-mx-6",
       )}
     >

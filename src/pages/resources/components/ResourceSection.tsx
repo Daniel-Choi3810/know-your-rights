@@ -1,17 +1,15 @@
 import { useAccessibility } from "@/context/AccessibilityContext";
+import type { EnrichedResourceSection } from "@/lib/hooks/useEnrichedResources";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
-import { useT } from "@/lib/i18n";
-import type { ResourceSectionData } from "../constants";
 import { ResourceCard } from "./ResourceCard";
 
 interface ResourceSectionProps {
-  section: ResourceSectionData;
+  section: EnrichedResourceSection;
 }
 
 export function ResourceSection({ section }: ResourceSectionProps) {
   const { largeTextMode } = useAccessibility();
-  const t = useT();
   const titleClass = getTextSizeClass("title", largeTextMode);
   const captionClass = getTextSizeClass("caption", largeTextMode);
 
@@ -19,10 +17,10 @@ export function ResourceSection({ section }: ResourceSectionProps) {
     <section className="mb-10">
       <div className="mb-4">
         <h2 className={cn("font-bold text-foreground mb-1", titleClass)}>
-          {t(section.titleKey)}
+          {section.title}
         </h2>
         <p className={cn("text-muted-foreground", captionClass)}>
-          {t(section.helperKey)}
+          {section.helper}
         </p>
       </div>
 

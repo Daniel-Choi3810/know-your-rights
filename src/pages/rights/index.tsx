@@ -1,14 +1,13 @@
 import { PageLayout } from "@/components/Layout/PageLayout";
+import { useNavigate } from "@/lib/hooks/useNavigate";
+import { useT } from "@/lib/i18n";
+import { ROUTES } from "@/lib/routes";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
-import { useT } from "@/lib/i18n";
-import { BookOpen, Info, ChevronRight, Shield } from "lucide-react";
-import { useNavigate } from "@/lib/hooks/useNavigate";
-import { ROUTES } from "@/lib/routes";
+import { BookOpen, ChevronRight, Info, Shield } from "lucide-react";
 
-import { RightsList, WarrantGrid, RememberCard } from "./components";
 import { useRights } from "@/lib/hooks/useContent";
-import { useBackNavigate } from "@/lib/hooks/useBackNavigate";
+import { RememberCard, RightsList, WarrantGrid } from "./components";
 
 export default function RightsPage() {
   const { go } = useNavigate();
@@ -20,7 +19,7 @@ export default function RightsPage() {
 
   return (
     <PageLayout>
-      <main className="mx-auto max-w-md px-4 sm:max-w-2xl sm:px-6 pb-8">
+      <main className="mx-auto max-w-md px-6 sm:max-w-2xl sm:px-6 pb-8">
         <div
           className={cn(
             "sticky z-10",
@@ -45,9 +44,7 @@ export default function RightsPage() {
                 {t("rights.title")}
               </h1>
             </div>
-            <p className="italic">
-              {t("rights.subtitle")}
-            </p>
+            <p className="italic">{t("rights.subtitle")}</p>
           </div>
         </div>
         <RightsList rights={coreRights} />
@@ -119,6 +116,11 @@ export default function RightsPage() {
             </button>
           </div>
         </section>
+        {/* ✅ Spacer so last card can slide under the fade / bottom nav area */}
+        <div className="h-[calc(4rem+env(safe-area-inset-bottom)+24px)]" />
+
+        {/* ✅ Sticky fade that creates the “cutoff” cue */}
+        <div className="pointer-events-none sticky bottom-0 h-24 bg-linear-to-t from-background to-transparent" />
       </main>
     </PageLayout>
   );

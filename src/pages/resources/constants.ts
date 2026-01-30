@@ -10,16 +10,38 @@ export interface ResourceItemData {
 
 export interface ResourceSectionData {
   id: string;
-  titleKey: TranslationKey;
-  helperKey: TranslationKey;
   items: ResourceItemData[];
 }
+
+/**
+ * Metadata mapping for resource sections to translation keys.
+ * Keeps translations separate from content data.
+ */
+export const RESOURCE_SECTION_METADATA: Record<
+  string,
+  { titleKey: TranslationKey; helperKey: TranslationKey }
+> = {
+  "help-now": {
+    titleKey: "resources.section.helpNow.title",
+    helperKey: "resources.section.helpNow.helper",
+  },
+  "legal-orgs": {
+    titleKey: "resources.section.legalOrgs.title",
+    helperKey: "resources.section.legalOrgs.helper",
+  },
+  prep: {
+    titleKey: "resources.section.prep.title",
+    helperKey: "resources.section.prep.helper",
+  },
+  community: {
+    titleKey: "resources.section.community.title",
+    helperKey: "resources.section.community.helper",
+  },
+};
 
 export const RESOURCE_SECTIONS: readonly ResourceSectionData[] = [
   {
     id: "help-now",
-    titleKey: "resources.section.helpNow.title",
-    helperKey: "resources.section.helpNow.helper",
     items: [
       {
         name: "Legal Aid Society",
@@ -45,8 +67,6 @@ export const RESOURCE_SECTIONS: readonly ResourceSectionData[] = [
   },
   {
     id: "legal-orgs",
-    titleKey: "resources.section.legalOrgs.title",
-    helperKey: "resources.section.legalOrgs.helper",
     items: [
       {
         name: "National Civil Rights Bureau",
@@ -69,8 +89,6 @@ export const RESOURCE_SECTIONS: readonly ResourceSectionData[] = [
   },
   {
     id: "prep",
-    titleKey: "resources.section.prep.title",
-    helperKey: "resources.section.prep.helper",
     items: [
       {
         name: "Rights Guide Archives",
@@ -91,8 +109,6 @@ export const RESOURCE_SECTIONS: readonly ResourceSectionData[] = [
   },
   {
     id: "community",
-    titleKey: "resources.section.community.title",
-    helperKey: "resources.section.community.helper",
     items: [
       {
         name: "Neighborhood Action Network",

@@ -1,7 +1,7 @@
-import { cn } from "@/lib/utils";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useOfflineStatus } from "@/lib/hooks/useOfflineStatus";
 import { useT } from "@/lib/i18n";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { cn } from "@/lib/utils";
 import { Earth } from "lucide-react";
 
 export function AppHeader() {
@@ -21,12 +21,12 @@ export function AppHeader() {
           {/* Left: Title + trust hook */}
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1 min-w-0">
-              <Earth className="w-6 shrink-0" />
+              <Earth className="w-4 shrink-0" />
 
               <h1
                 className={cn(
                   "truncate",
-                  "text-xl sm:text-2xl font-semibold text-foreground tracking-tight",
+                  "text-lg sm:text-2xl font-semibold text-foreground tracking-tight",
                   // Only hide on extremely tight screens
                   "max-[360px]:hidden",
                 )}
@@ -40,7 +40,7 @@ export function AppHeader() {
                 "mt-0.5 italic font-medium truncate",
                 "text-xs sm:text-sm text-muted-foreground",
                 // Optionally hide tagline slightly earlier than title
-                "max-[400px]:hidden",
+                "max-[300px]:hidden",
               )}
             >
               {t("header.tagline")}

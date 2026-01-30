@@ -81,7 +81,7 @@ export default function SituationsSearchPage() {
           "shadow-sm",
         )}
       >
-        <div className="flex flex-col gap-y-2 mx-auto max-w-md px-4 py-3 sm:max-w-2xl sm:px-6">
+        <div className="flex flex-col gap-y-2 mx-auto max-w-md px-6 py-3 sm:max-w-2xl sm:px-6">
           <h1 className={cn("font-semibold text-foreground", headingClass)}>
             {t("search.heading")}
           </h1>
@@ -94,7 +94,7 @@ export default function SituationsSearchPage() {
         </div>
       </div>
 
-      <main className="mx-auto max-w-md px-4 py-6 sm:max-w-2xl sm:px-6 pb-8">
+      <main className="mx-auto max-w-md px-6 py-6 sm:max-w-2xl sm:px-6 pb-8">
         <SearchDisclosure value={searchQuery} onChange={handleSearchChange} />
 
         {/* Result count when actively filtering */}
