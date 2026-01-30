@@ -1,6 +1,6 @@
-import { ShieldIcon, InfoIcon, LockIcon } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import type { TranslationKey } from "@/lib/i18n";
+import type { LucideIcon } from "lucide-react";
+import { InfoIcon, LockIcon, ShieldIcon } from "lucide-react";
 
 export interface InfoItem {
   textKey: TranslationKey;
@@ -51,6 +51,10 @@ export interface SourceItem {
   url: string;
 }
 
+/**
+ * Inline fallback sources (used when JSON unavailable).
+ * Same content as /public/content/{lang}/about.json
+ */
 export const SOURCES: readonly SourceItem[] = [
   {
     name: "American Civil Liberties Union (ACLU)",
@@ -69,7 +73,5 @@ export const SOURCES: readonly SourceItem[] = [
     url: "https://www.nlg.org/know-your-rights/",
   },
 ] as const;
-
-export const LAST_REVIEWED = "January 2026";
 
 export const CONTACT_EMAIL = "contact@knowyourrights.app";

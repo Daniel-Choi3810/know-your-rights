@@ -5,9 +5,11 @@ An offline-first Preact PWA providing rights information and step-by-step situat
 ## Project Overview
 
 ### Core Mission
+
 Provide immediate, actionable guidance for people encountering law enforcement or immigration situations. The app prioritizes "what do I do right now?" over comprehensive legal education.
 
 ### Design Principles
+
 - **"Do" before "Read"**: Action checklists first, explanations second
 - **One-hand use**: Large tap targets (min 44px), simple navigation, short screens
 - **Offline-first**: All situation content packaged and cached for airplane mode
@@ -16,16 +18,16 @@ Provide immediate, actionable guidance for people encountering law enforcement o
 
 ## Tech Stack
 
-| Category | Technology |
-|----------|------------|
-| Framework | Preact with preact-iso (routing) |
-| Build | Vite |
-| Language | TypeScript |
-| Styling | Tailwind CSS v4 |
-| Components | shadcn/ui + Storybook |
-| Unit Tests | Vitest |
-| E2E Tests | Playwright |
-| PWA | Workbox via vite-plugin-pwa |
+| Category   | Technology                       |
+| ---------- | -------------------------------- |
+| Framework  | Preact with preact-iso (routing) |
+| Build      | Vite                             |
+| Language   | TypeScript                       |
+| Styling    | Tailwind CSS v4                  |
+| Components | shadcn/ui + Storybook            |
+| Unit Tests | Vitest                           |
+| E2E Tests  | Playwright                       |
+| PWA        | Workbox via vite-plugin-pwa      |
 
 ## Project Structure
 
@@ -103,7 +105,9 @@ public/
 ## Architecture Patterns
 
 ### Page Layout Pattern
+
 All pages wrap content in `<PageLayout>` which provides:
+
 - Fixed bottom navigation
 - Proper padding to prevent nav overlap
 - End-of-content gradient fade for visual separation
@@ -121,6 +125,7 @@ export function SomePage() {
 ```
 
 ### Accessibility Context
+
 Global accessibility settings managed via React Context.
 Large text is enabled by default for better readability in high-stress situations.
 
@@ -129,7 +134,9 @@ const { largeTextMode } = useAccessibility(); // Always returns true
 ```
 
 ### Centralized Routes
+
 All routes defined in `src/lib/routes.ts`:
+
 ```tsx
 import { ROUTES } from "@/lib/routes";
 go(ROUTES.quickRights);
@@ -137,21 +144,27 @@ go(ROUTES.situationDetail(id));
 ```
 
 ### Barrel Exports
+
 Page-specific components use barrel exports:
+
 ```tsx
 // Import multiple components from one path
 import { Header, QuickRightsCard, SituationGrid } from "./components";
 ```
 
 ### Class Name Utility
+
 Use `cn()` for conditional class names:
+
 ```tsx
 import { cn } from "@/lib/utils";
 className={cn("base-class", conditional && "conditional-class")}
 ```
 
 ### Content Loading (JSON + Inline Fallback)
+
 Pages load content from precached JSON files via hooks, with inline constants as immediate fallback (no loading spinners):
+
 ```tsx
 import { useSituations, useRights } from "@/lib/hooks/useContent";
 
@@ -162,8 +175,20 @@ const { coreRights, searchesAndWarrants, reminders } = useRights();
 
 Content JSON lives in `public/content/{lang}/` and is precached by the service worker. The fetch path is language-aware via `localStorage.getItem("kyr-lang")`.
 
+Notes on the recent refactor:
+
+- Resource and About content are stored as language-neutral JSON (structural data only) in `/public/content/{lang}/` and are combined at runtime with translation metadata kept in constants (e.g. `RESOURCE_SECTION_METADATA`) using enrichment hooks like `useEnrichedResources()` and `useAbout()`.
+- This keeps JSON files identical across languages, centralizes UI strings in `src/lib/i18n/translations.ts`, and preserves the inline constant fallback so pages render even without network access.
+
+Testing offline behavior:
+
+- `npm run dev` (Vite dev server): service worker and production caching are unreliable — offline testing may fail here and that's expected.
+- `npm run build && npm run preview`: use the production preview to validate SW precaching and offline behavior. Load the site online first so the SW can install and cache assets, then set DevTools → Network → Offline and reload to confirm offline functionality.
+
 ### Text Size Variants
+
 Use `getTextSizeClass()` for consistent text sizing (large text by default):
+
 ```tsx
 import { getTextSizeClass } from "@/lib/textSize";
 
@@ -175,17 +200,18 @@ const captionClass = getTextSizeClass("caption");
 ## Content Schema
 
 ### Situation JSON Structure
+
 ```typescript
 interface Situation {
   id: string;
   title: string;
   summary: string;
-  tags: string[];  // e.g., "door", "workplace", "traffic-stop", "detention"
+  tags: string[]; // e.g., "door", "workplace", "traffic-stop", "detention"
   urgencyLevel: "low" | "medium" | "high";
   steps: {
-    short: string;      // "Stay calm. Don't open the door."
-    details?: string;   // Expandable explanation
-    script?: string;    // Exact words to say
+    short: string; // "Stay calm. Don't open the door."
+    details?: string; // Expandable explanation
+    script?: string; // Exact words to say
   }[];
   scripts: {
     phrase: string;
@@ -201,47 +227,48 @@ interface Situation {
     name: string;
     value: string;
   }[];
-  lastReviewed: string;  // ISO date
+  lastReviewed: string; // ISO date
   jurisdictionNote?: string;
 }
 ```
 
 ## Key Components
 
-| Component | Purpose | Status |
-|-----------|---------|--------|
-| `PageLayout` | Consistent page structure with nav | ✅ Done |
-| `BottomNavBar` | Fixed bottom navigation | ✅ Done |
-| `Header` | Shared sticky header with title | ✅ Done |
-| `SituationButton` | Situation card in home grid | ✅ Done |
-| `SituationGrid` | Grid of situation buttons | ✅ Done |
-| `QuickRightsCard` | Primary CTA card | ✅ Done |
-| `SituationCard` | Card for situation list (searchable) | ✅ Done |
-| `SituationGroup` | Groups situations by context with icon | ✅ Done |
-| `SearchBar` | Sticky search with clear button | ✅ Done |
-| `EmptyState` | No results with suggestions | ✅ Done |
-| `Checklist` | Numbered step checklist with checkboxes | ✅ Done |
-| `ScriptCards` | Tappable copy cards for phrases | ✅ Done |
-| `RightsSection` | Collapsible rights reference | ✅ Done |
-| `ConditionalAccordion` | Expandable conditional branches | ✅ Done |
-| `ActionButtons` | Emergency hotline + share buttons | ✅ Done |
-| `RightsList` | Core rights list with dividers | ✅ Done |
-| `WarrantGrid` | 2-column search/warrant cards | ✅ Done |
-| `RememberCard` | Highlighted reminder callout | ✅ Done |
-| `ResourceCard` | Resource with call/website actions | ✅ Done |
-| `ResourceSection` | Grouped resources with header | ✅ Done |
-| `OfflineNotice` | Offline warning banner | ✅ Done |
-| `InfoSection` | Reusable card with icon list (about page) | ✅ Done |
-| `SourcesSection` | Last reviewed + sources list | ✅ Done |
-| `FeedbackSection` | Contact card with email action | ✅ Done |
-| `EmergencyNotice` | Emergency services callout | ✅ Done |
-| `LanguageSwitcher` | Toggle English/Spanish | ✅ Done |
-| `UpdateBanner` | "New content available" notification | 🔲 Todo |
-| `SafetyNoticeModal` | First-launch disclaimer | 🔲 Todo |
+| Component              | Purpose                                   | Status  |
+| ---------------------- | ----------------------------------------- | ------- |
+| `PageLayout`           | Consistent page structure with nav        | ✅ Done |
+| `BottomNavBar`         | Fixed bottom navigation                   | ✅ Done |
+| `Header`               | Shared sticky header with title           | ✅ Done |
+| `SituationButton`      | Situation card in home grid               | ✅ Done |
+| `SituationGrid`        | Grid of situation buttons                 | ✅ Done |
+| `QuickRightsCard`      | Primary CTA card                          | ✅ Done |
+| `SituationCard`        | Card for situation list (searchable)      | ✅ Done |
+| `SituationGroup`       | Groups situations by context with icon    | ✅ Done |
+| `SearchBar`            | Sticky search with clear button           | ✅ Done |
+| `EmptyState`           | No results with suggestions               | ✅ Done |
+| `Checklist`            | Numbered step checklist with checkboxes   | ✅ Done |
+| `ScriptCards`          | Tappable copy cards for phrases           | ✅ Done |
+| `RightsSection`        | Collapsible rights reference              | ✅ Done |
+| `ConditionalAccordion` | Expandable conditional branches           | ✅ Done |
+| `ActionButtons`        | Emergency hotline + share buttons         | ✅ Done |
+| `RightsList`           | Core rights list with dividers            | ✅ Done |
+| `WarrantGrid`          | 2-column search/warrant cards             | ✅ Done |
+| `RememberCard`         | Highlighted reminder callout              | ✅ Done |
+| `ResourceCard`         | Resource with call/website actions        | ✅ Done |
+| `ResourceSection`      | Grouped resources with header             | ✅ Done |
+| `OfflineNotice`        | Offline warning banner                    | ✅ Done |
+| `InfoSection`          | Reusable card with icon list (about page) | ✅ Done |
+| `SourcesSection`       | Last reviewed + sources list              | ✅ Done |
+| `FeedbackSection`      | Contact card with email action            | ✅ Done |
+| `EmergencyNotice`      | Emergency services callout                | ✅ Done |
+| `LanguageSwitcher`     | Toggle English/Spanish                    | ✅ Done |
+| `UpdateBanner`         | "New content available" notification      | 🔲 Todo |
+| `SafetyNoticeModal`    | First-launch disclaimer                   | 🔲 Todo |
 
 ## Pages Specification
 
 ### Home (`/`)
+
 - "What's happening?" situation picker with large buttons:
   - Someone is at the door
   - Stopped in public
@@ -253,6 +280,7 @@ interface Situation {
 - Offline status indicator
 
 ### Situations Search (`/situations`)
+
 - Sticky search bar with real-time filtering
 - Situations grouped by context (At the Door, In Public, etc.) with icons
 - Cards show title and first checklist item as preview
@@ -260,6 +288,7 @@ interface Situation {
 - Pre-computed data for O(1) lookups
 
 ### Situation Detail (`/situations/:id`)
+
 - **Header**: Back button, title, share action
 - **Checklist**: Numbered steps with checkable items, visual feedback on completion
 - **Scripts**: Full-card tappable copy with "Tap to copy" hint, success animation
@@ -268,26 +297,33 @@ interface Situation {
 - **Action Buttons**: Emergency hotline + share buttons at bottom
 
 ### Quick Rights (`/quick-rights`)
+
 Condensed "in the moment" guide with three sections:
+
 - **Core Rights**: 6 fundamental rights (silence, refuse searches, attorney, etc.)
 - **Searches & Warrants**: 2-column grid explaining warrant requirements
 - **Remember This**: Highlighted callout with key reminders
 
 ### Resources (`/resources`)
+
 Organized external help with four sections:
+
 - **Get Help Now**: Emergency legal aid and hotlines
 - **Legal & Advocacy Organizations**: National resources
 - **Preparation & Know-Before**: Educational materials
 - **Community & Support**: Mutual aid and wellness
 
 Features:
+
 - Offline notice banner at top
 - Blue accent on Website links (indicates external navigation)
 - Call buttons remain neutral gray
 - Footer disclaimer
 
 ### About (`/about`)
+
 App information and legal disclaimers with visual hierarchy:
+
 - **What this app is**: Step-by-step guidance, copyable scripts, offline-first (prominent header)
 - **What this app is not**: Not legal advice disclaimers (muted card variant)
 - **Privacy**: No tracking, no accounts, local storage only
@@ -296,11 +332,13 @@ App information and legal disclaimers with visual hierarchy:
 - **Emergency notice**: 911 callout with destructive accent
 
 Features:
+
 - Header uses `statusVariant="muted"` for de-emphasized offline badge
 - First section header prominent, subsequent headers muted
 - Feedback card visually distinct for actionable content
 
 ### Settings (`/settings`)
+
 - Language (English/Spanish)
 - Audio toggle / low-data mode
 - Clear app data (cache reset)
@@ -308,20 +346,24 @@ Features:
 ## Offline Strategy
 
 ### Precache (essential, always available)
+
 - Core app shell (HTML, CSS, JS) — Vite build output
 - `public/content/en/situations.json` and `rights.json`
 - PWA icons and favicon
 - Managed by Workbox via `vite-plugin-pwa` with `globPatterns: ["**/*.{js,css,html,svg,png,ico,json,woff,woff2}"]`
 
 ### Runtime Cache
+
 - Same-origin static assets (style, script, image): CacheFirst with 30-day expiration
 - External links (resources page): not cached, may fail offline
 
 ### SPA Navigation Fallback
+
 - Workbox `navigateFallback: "/index.html"` ensures all SPA routes work offline
 - Denylist: `/^\/api/` and `/\.[^/]+$/` (file extensions)
 
 ### Service Worker Update
+
 - `registerType: "autoUpdate"` — SW updates automatically on reload
 - No user prompt required; new content available on next visit
 
@@ -361,6 +403,7 @@ npm run test         # Run Vitest tests
 ## Milestones
 
 ### MVP
+
 - [x] Core navigation and routing
 - [x] Home page with situation picker
 - [x] Bottom navigation bar
@@ -378,11 +421,13 @@ npm run test         # Run Vitest tests
 - [ ] Basic Storybook component library
 
 ### v1.1 (Usability & Trust)
+
 - [ ] Audio playback for scripts
 - [ ] Content update banner + versioning
 - [ ] Improved resource organization
 
 ### v1.2 (Scaling Content)
+
 - [ ] Expand to more situations
 - [ ] "Helper mode" (helping someone else)
 - [ ] Print/share rights card as image
@@ -390,12 +435,14 @@ npm run test         # Run Vitest tests
 ## Code Conventions
 
 ### Component Structure
+
 - Use functional components with hooks
 - Keep components small and focused (<100 lines ideally)
 - Colocate page-specific components in `pages/[page]/components/`
 - Use barrel exports (`index.ts`) for component directories
 
 ### Styling
+
 - Use Tailwind CSS utility classes
 - Use `cn()` utility for conditional classes
 - Softened borders (`border-border/50`) for reduced visual weight
@@ -403,6 +450,7 @@ npm run test         # Run Vitest tests
 - Always include `motion-reduce:transition-none`
 
 ### Accessibility
+
 - All buttons must have `type="button"`
 - All icons must have `aria-hidden="true"`
 - Interactive elements need `aria-label` or visible text
@@ -410,12 +458,14 @@ npm run test         # Run Vitest tests
 - Use consistent focus ring pattern
 
 ### TypeScript
+
 - Use TypeScript strict mode
 - Define interfaces for all props
 - Use `readonly` for constant arrays
 - Prefer `type` imports where possible
 
 ### State Management
+
 - Use React Context for global state (accessibility, theme)
 - Persist user preferences to localStorage
 - Keep state minimal and colocated

@@ -1,6 +1,7 @@
-import { ChevronLeftIcon } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 import { getTextSizeClass } from "@/lib/textSize";
+import { cn } from "@/lib/utils";
+import { ChevronLeftIcon } from "lucide-react";
 
 interface GhostBackButtonProps {
   onBack: () => void;
@@ -11,6 +12,7 @@ interface GhostBackButtonProps {
  * Minimal styling, full width, easy to tap.
  */
 export function GhostBackButton({ onBack }: GhostBackButtonProps) {
+  const t = useT();
   const captionClass = getTextSizeClass("caption");
 
   return (
@@ -18,7 +20,7 @@ export function GhostBackButton({ onBack }: GhostBackButtonProps) {
       type="button"
       onClick={onBack}
       className={cn(
-        "w-full min-h-11 mt-8 mb-4",
+        "w-full min-h-11 mt-6 mb-4",
         "flex items-center justify-center gap-1",
         "text-muted-foreground font-medium",
         "rounded-md",
@@ -30,7 +32,7 @@ export function GhostBackButton({ onBack }: GhostBackButtonProps) {
       )}
     >
       <ChevronLeftIcon className="h-4 w-4" aria-hidden="true" />
-      <span>Back</span>
+      <span>{t("nav.back")}</span>
     </button>
   );
 }

@@ -3,6 +3,8 @@
  * Falls back to inline data if fetch fails (offline without cache, etc.)
  */
 
+import type { SourceItem } from "@/pages/about/constants";
+import { ResourceSectionData } from "@/pages/resources/constants";
 import type { SituationData } from "@/pages/situation-detail/types";
 
 // -- Types --
@@ -20,10 +22,18 @@ export interface RightsContent {
 
 export type SituationsContent = Record<string, SituationData>;
 
+export type ResourcesContent = readonly ResourceSectionData[];
+
+export interface AboutContent {
+  sources: readonly SourceItem[];
+}
+
 // -- In-memory cache --
 
 let cachedSituations: SituationsContent | null = null;
 let cachedRights: RightsContent | null = null;
+let cachedResources: ResourcesContent | null = null;
+let cachedAbout: AboutContent | null = null;
 
 // -- Language --
 
@@ -62,7 +72,8 @@ export function setLang(lang: SupportedLang): void {
 
 async function fetchJSON<T>(path: string): Promise<T> {
   const response = await fetch(path);
-  if (!response.ok) throw new Error(`Failed to fetch ${path}: ${response.status}`);
+  if (!response.ok)
+    throw new Error(`Failed to fetch ${path}: ${response.status}`);
   return response.json();
 }
 
@@ -74,7 +85,9 @@ export async function loadSituations(): Promise<SituationsContent> {
   if (cachedSituations) return cachedSituations;
 
   const lang = getLang();
-  const data = await fetchJSON<SituationsContent>(`/content/${lang}/situations.json`);
+  const data = await fetchJSON<SituationsContent>(
+    `/content/${lang}/situations.json`,
+  );
   cachedSituations = data;
   return data;
 }
@@ -93,9 +106,35 @@ export async function loadRights(): Promise<RightsContent> {
 }
 
 /**
- * Clear cached content (e.g., on language change).
+ * Loads resources content from JSON.
+ * Returns cached data if available, otherwise fetches.
  */
+export async function loadResources(): Promise<ResourcesContent> {
+  if (cachedResources) return cachedResources;
+
+  const lang = getLang();
+  const data = await fetchJSON<ResourcesContent>(
+    `/content/${lang}/resources.json`,
+  );
+  cachedResources = data;
+  return data;
+}
+
+/**
+ * Loads about content from JSON.
+ * Returns cached data if available, otherwise fetches.
+ */
+export async function loadAbout(): Promise<AboutContent> {
+  if (cachedAbout) return cachedAbout;
+
+  const lang = getLang();
+  const data = await fetchJSON<AboutContent>(`/content/${lang}/about.json`);
+  cachedAbout = data;
+  return data;
+}
 export function clearContentCache(): void {
   cachedSituations = null;
   cachedRights = null;
+  cachedResources = null;
+  cachedAbout = null;
 }
