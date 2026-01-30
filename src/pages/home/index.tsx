@@ -25,7 +25,7 @@ export function HomePage() {
 
   return (
     <PageLayout>
-      <main className="flex-1 mx-auto w-full max-w-md px-6 py-6 sm:max-w-2xl sm:px-6">
+      <main className="flex-1 mx-auto w-full max-w-md px-6 pt-6 sm:max-w-2xl sm:px-6">
         <div className="mb-8 mt-4">
           <RightsCard onNavigate={handleRightsClick} />
         </div>
@@ -37,9 +37,9 @@ export function HomePage() {
         />
 
         {/* Extra breathing room at bottom for short viewports */}
-        <div className="h-4" aria-hidden="true" />
+        {/* <div className="h-4" aria-hidden="true" /> */}
         {/* ✅ Spacer so last card can slide under the fade / bottom nav area */}
-        <div className="h-[calc(4rem+env(safe-area-inset-bottom)+24px)]" />
+        {/* <div className="h-[calc(4rem+env(safe-area-inset-bottom)+24px)]" /> */}
 
         {/* ✅ Sticky fade that creates the “cutoff” cue */}
         <div className="pointer-events-none sticky bottom-0 h-24 bg-linear-to-t from-background to-transparent" />

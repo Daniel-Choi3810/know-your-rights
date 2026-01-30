@@ -20,7 +20,7 @@ export function GhostBackButton({ onBack }: GhostBackButtonProps) {
       type="button"
       onClick={onBack}
       className={cn(
-        "w-full min-h-11 mt-6 mb-4",
+        "w-full min-h-11 mt-6",
         "flex items-center justify-center gap-1",
         "text-muted-foreground font-medium",
         "rounded-md",

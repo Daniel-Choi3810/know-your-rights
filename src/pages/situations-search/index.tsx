@@ -134,9 +134,6 @@ export default function SituationsSearchPage() {
                 })}
             </div>
 
-            {/* ✅ Spacer so last card can slide under the fade / bottom nav area */}
-            <div className="h-[calc(4rem+env(safe-area-inset-bottom)+24px)]" />
-
             {/* ✅ Sticky fade that creates the “cutoff” cue */}
             <div className="pointer-events-none sticky bottom-0 h-24 bg-linear-to-t from-background to-transparent" />
           </div>
