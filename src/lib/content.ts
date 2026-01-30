@@ -5,6 +5,7 @@
 
 import { ResourceSectionData } from "@/pages/resources/constants";
 import type { SituationData } from "@/pages/situation-detail/types";
+import type { SourceItem } from "@/pages/about/constants";
 
 // -- Types --
 
@@ -23,11 +24,16 @@ export type SituationsContent = Record<string, SituationData>;
 
 export type ResourcesContent = readonly ResourceSectionData[];
 
+export interface AboutContent {
+  sources: readonly SourceItem[];
+}
+
 // -- In-memory cache --
 
 let cachedSituations: SituationsContent | null = null;
 let cachedRights: RightsContent | null = null;
 let cachedResources: ResourcesContent | null = null;
+let cachedAbout: AboutContent | null = null;
 
 // -- Language --
 
@@ -115,10 +121,20 @@ export async function loadResources(): Promise<ResourcesContent> {
 }
 
 /**
- * Clear cached content (e.g., on language change).
+ * Loads about content from JSON.
+ * Returns cached data if available, otherwise fetches.
  */
+export async function loadAbout(): Promise<AboutContent> {
+  if (cachedAbout) return cachedAbout;
+
+  const lang = getLang();
+  const data = await fetchJSON<AboutContent>(`/content/${lang}/about.json`);
+  cachedAbout = data;
+  return data;
+}
 export function clearContentCache(): void {
   cachedSituations = null;
   cachedRights = null;
   cachedResources = null;
+  cachedAbout = null;
 }

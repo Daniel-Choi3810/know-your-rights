@@ -1,7 +1,7 @@
 import { useAccessibility } from "@/context/AccessibilityContext";
+import type { EnrichedResourceSection } from "@/lib/hooks/useEnrichedResources";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
-import type { EnrichedResourceSection } from "@/lib/hooks/useEnrichedResources";
 import { ResourceCard } from "./ResourceCard";
 
 interface ResourceSectionProps {

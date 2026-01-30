@@ -3,6 +3,7 @@
 ## Summary of Data Patterns
 
 ### 1. **Home Page** (`src/pages/home`)
+
 - **Pattern**: Static UI configuration in constants
 - **Data source**: `SITUATIONS` array with metadata (id, titleKey, hintKey, icon)
 - **Content loading**: No dynamic content - uses translation keys for i18n
@@ -12,14 +13,15 @@
 ---
 
 ### 2. **About Page** (`src/pages/about`)
+
 - **Pattern**: Hybrid - metadata + inline content mixed in constants
-- **Data source**: 
+- **Data source**:
   - `INFO_SECTIONS`: Section titles and items with translation keys ✅
   - `SOURCES`: Hardcoded contact URLs and organizations
   - `CONTACT_EMAIL`: Single constant
 - **Content loading**: Inline in `constants.ts`, no JSON loading
 - **Needs refactoring**: **YES - MEDIUM PRIORITY**
-- **Reason**: 
+- **Reason**:
   - `SOURCES` array is hardcoded metadata (organization names, URLs) that could be in JSON
   - Multi-language support not yet implemented for source names
   - If sources need updates, code change required
@@ -29,8 +31,9 @@
 ---
 
 ### 3. **Rights Page** (`src/pages/rights`)
+
 - **Pattern**: **Already refactored!** ✅ Content loaded from JSON via `useRights()` hook
-- **Data source**: 
+- **Data source**:
   - Falls back to inline `CORE_RIGHTS`, `SEARCHES_AND_WARRANTS`, `REMINDERS` in `constants.ts`
   - Loads from `/content/{lang}/rights.json` if available
 - **Content loading**: `loadRights()` in `content.ts` with caching + language support
@@ -40,6 +43,7 @@
 ---
 
 ### 4. **Situations (via Situation Detail & Search)** (`src/pages/situation-detail`)
+
 - **Pattern**: **Already refactored!** ✅ Content loaded from JSON via `useSituations()` hook
 - **Data source**:
   - Inline `SITUATION_DATA` in `constants.ts` (used as fallback)
@@ -52,6 +56,7 @@
 ---
 
 ### 5. **Situations Search Page** (`src/pages/situations-search`)
+
 - **Pattern**: Derivative - uses situation data + adds search/filter logic
 - **Data source**: Consumes `useSituations()` hook (from situation-detail)
 - **Content loading**: Inherits JSON loading from `useSituations()`
@@ -61,6 +66,7 @@
 ---
 
 ### 6. **Resources Page** (`src/pages/resources`)
+
 - **Pattern**: **Already refactored!** ✅ Content loaded from JSON via hooks
 - **Data source**:
   - Falls back to inline `RESOURCE_SECTIONS` in `constants.ts`
@@ -74,20 +80,21 @@
 
 ## Refactoring Priority Queue
 
-| Priority | Page | Status | Effort | Benefit |
-|----------|------|--------|--------|---------|
-| 1 | About | **CANDIDATE** | Low | Medium |
-| — | Rights | ✅ Done | — | — |
-| — | Situations | ✅ Done | — | — |
-| — | Resources | ✅ Done | — | — |
-| — | Situations Search | ✅ Done | — | — |
-| — | Home | N/A | — | — |
+| Priority | Page              | Status        | Effort | Benefit |
+| -------- | ----------------- | ------------- | ------ | ------- |
+| 1        | About             | **CANDIDATE** | Low    | Medium  |
+| —        | Rights            | ✅ Done       | —      | —       |
+| —        | Situations        | ✅ Done       | —      | —       |
+| —        | Resources         | ✅ Done       | —      | —       |
+| —        | Situations Search | ✅ Done       | —      | —       |
+| —        | Home              | N/A           | —      | —       |
 
 ---
 
 ## About Page: Specific Refactoring Opportunities
 
 ### Current State (Hardcoded)
+
 ```typescript
 // constants.ts
 export const SOURCES: readonly SourceItem[] = [
@@ -100,13 +107,16 @@ export const SOURCES: readonly SourceItem[] = [
 ```
 
 ### Potential Improvements
+
 1. **Extract `SOURCES` to JSON**: Move organization metadata to `/content/{lang}/sources.json` or `/content/{lang}/about.json`
 2. **Add localization**: Source organization names could vary by language (some organizations have language-specific names)
 3. **Simplify constants.ts**: Keep only UI structure (`INFO_SECTIONS`) and metadata keys
 4. **Add a `useAboutSources()` hook**: Consistent with other content loading patterns
 
 ### Recommendation
+
 Create new JSON file structure:
+
 ```
 /content/en/about.json
 {
@@ -124,13 +134,13 @@ Create new JSON file structure:
 
 ## Summary: What's Already Optimized ✅
 
-| Component | Status | Approach |
-|-----------|--------|----------|
-| Rights | ✅ Refactored | JSON-loaded with inline fallback |
-| Situations | ✅ Refactored | JSON-loaded with inline fallback |
-| Resources | ✅ Refactored | JSON-loaded with metadata enrichment |
-| Search | ✅ Optimized | Inherits from situations, with pre-computed indexes |
-| About | 🔸 Candidate | Only `SOURCES` needs extraction |
-| Home | ✅ Optimal | UI config only, no data content |
+| Component  | Status        | Approach                                            |
+| ---------- | ------------- | --------------------------------------------------- |
+| Rights     | ✅ Refactored | JSON-loaded with inline fallback                    |
+| Situations | ✅ Refactored | JSON-loaded with inline fallback                    |
+| Resources  | ✅ Refactored | JSON-loaded with metadata enrichment                |
+| Search     | ✅ Optimized  | Inherits from situations, with pre-computed indexes |
+| About      | 🔸 Candidate  | Only `SOURCES` needs extraction                     |
+| Home       | ✅ Optimal    | UI config only, no data content                     |
 
 **Conclusion**: The project already has excellent patterns in place! Only the **About page's sources metadata** would benefit from the same JSON-loading treatment.

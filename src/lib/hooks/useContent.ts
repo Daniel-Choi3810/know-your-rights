@@ -4,8 +4,10 @@ import {
   loadResources,
   loadRights,
   loadSituations,
+  loadAbout,
   type RightsContent,
   type SituationsContent,
+  type AboutContent,
 } from "@/lib/content";
 import { RESOURCE_SECTIONS } from "@/pages/resources/constants";
 import {
@@ -14,6 +16,7 @@ import {
   SEARCHES_AND_WARRANTS,
 } from "@/pages/rights/constants";
 import { SITUATION_DATA } from "@/pages/situation-detail/constants";
+import { SOURCES } from "@/pages/about/constants";
 import { useEffect, useState } from "preact/hooks";
 
 /**
@@ -71,6 +74,26 @@ export function useResources(): ResourcesContent {
 
   useEffect(() => {
     loadResources()
+      .then(setData)
+      .catch(() => {
+        // Inline fallback already set as initial state
+      });
+  }, [lang]);
+
+  return data;
+}
+
+/**
+ * Load about content from JSON with inline fallback.
+ * Returns data immediately from inline constants, then updates
+ * from JSON if available. Re-fetches when language changes.
+ */
+export function useAbout(): AboutContent {
+  const { lang } = useLanguage();
+  const [data, setData] = useState<AboutContent>({ sources: SOURCES });
+
+  useEffect(() => {
+    loadAbout()
       .then(setData)
       .catch(() => {
         // Inline fallback already set as initial state

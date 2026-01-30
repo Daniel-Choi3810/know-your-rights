@@ -4,11 +4,12 @@ import { useT } from "@/lib/i18n";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
 import { ExternalLink } from "lucide-react";
-import { SOURCES } from "../constants";
+import { useAbout } from "@/lib/hooks/useContent";
 
 export function SourcesSection() {
   const { largeTextMode } = useAccessibility();
   const t = useT();
+  const about = useAbout();
   const titleClass = getTextSizeClass("title", largeTextMode);
   const bodyClass = getTextSizeClass("body", largeTextMode);
   const captionClass = getTextSizeClass("caption", largeTextMode);
@@ -45,7 +46,7 @@ export function SourcesSection() {
               {t("about.sourcedFrom")}
             </p>
             <ul className={cn("space-y-2", bodyClass)}>
-              {SOURCES.map((source) => (
+              {about.sources.map((source) => (
                 <li key={source.name}>
                   <a
                     href={source.url}

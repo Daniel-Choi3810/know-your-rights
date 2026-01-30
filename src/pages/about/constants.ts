@@ -51,6 +51,10 @@ export interface SourceItem {
   url: string;
 }
 
+/**
+ * Inline fallback sources (used when JSON unavailable).
+ * Same content as /public/content/{lang}/about.json
+ */
 export const SOURCES: readonly SourceItem[] = [
   {
     name: "American Civil Liberties Union (ACLU)",

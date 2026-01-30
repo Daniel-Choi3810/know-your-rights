@@ -1,9 +1,9 @@
-import { useMemo } from "preact/hooks";
 import { useLanguage } from "@/context/LanguageContext";
-import { useResources } from "./useContent";
-import { RESOURCE_SECTION_METADATA } from "@/pages/resources/constants";
-import type { ResourceItemData } from "@/pages/resources/constants";
 import { useT } from "@/lib/i18n";
+import type { ResourceItemData } from "@/pages/resources/constants";
+import { RESOURCE_SECTION_METADATA } from "@/pages/resources/constants";
+import { useMemo } from "preact/hooks";
+import { useResources } from "./useContent";
 
 export interface EnrichedResourceSection {
   id: string;
