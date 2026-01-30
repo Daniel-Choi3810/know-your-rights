@@ -25,7 +25,7 @@ const en = {
   "home.rightsCard.boldText": "See more information",
   "home.rightsCard.rest": "for your rights in the USA.",
   "home.heading": "What\u2019s happening right now?",
-  "home.subheading": "Or, choose a situation below",
+  "home.subheading": "Choose a situation below",
   "home.viewAll": "See all situations \u2192",
 
   // Situation titles + hints
@@ -50,8 +50,8 @@ const en = {
   "detail.conditionalsHeading": "If this happens\u2026",
   "detail.rightsReference": "Reference",
   "detail.knowYourRights": "Know your rights",
-  "detail.moreDetails": "More details",
-  "detail.immediateRights": "Immediate rights overview",
+  "detail.moreResources": "More Resources",
+  "detail.immediateRights": "Immediate Rights",
 
   // Search
   "search.heading": "What\u2019s happening right now?",
@@ -62,7 +62,7 @@ const en = {
   "search.noMatches": "No matches",
   "search.noMatchesHint": "Try another situation or use Find by word.",
   "search.searchHere": "Search here (optional)",
-  "search.placeholder": "Search by word\u2026",
+  "search.placeholder": "Type what\u2019s happening",
   "search.searchHereSimple": "Search here...",
   "search.reset": "Reset",
   "search.clearSearch": "Clear search",
@@ -79,12 +79,12 @@ const en = {
   "context.witness": "Helping someone else",
 
   // Filter pills
-  "filter.home": "At home",
-  "filter.public": "Out in public",
-  "filter.work": "At work",
-  "filter.vehicle": "In a car",
-  "filter.custody": "Arrested",
-  "filter.witness": "Helping someone else",
+  "filter.home": "Home",
+  "filter.public": "Public",
+  "filter.work": "Work",
+  "filter.vehicle": "Car",
+  "filter.custody": "Arrest",
+  "filter.witness": "Helping",
 
   // Rights page
   "rights.title": "Immediate Rights",
@@ -186,7 +186,7 @@ const es: Record<keyof typeof en, string> = {
   "home.rightsCard.boldText": "Ver m\u00e1s informaci\u00f3n",
   "home.rightsCard.rest": "sobre tus derechos en EE.UU.",
   "home.heading": "\u00bfQu\u00e9 est\u00e1 pasando ahora?",
-  "home.subheading": "O elige una situaci\u00f3n abajo",
+  "home.subheading": "Elige una situaci\u00f3n abajo",
   "home.viewAll": "Ver todas las situaciones \u2192",
 
   "situation.door.title": "Alguien en la puerta",
@@ -209,7 +209,7 @@ const es: Record<keyof typeof en, string> = {
   "detail.conditionalsHeading": "Si esto pasa\u2026",
   "detail.rightsReference": "Referencia",
   "detail.knowYourRights": "Conoce tus derechos",
-  "detail.moreDetails": "M\u00e1s detalles",
+  "detail.moreResources": "M\u00e1s Recursos",
   "detail.immediateRights": "Resumen de derechos",
 
   "search.heading": "\u00bfQu\u00e9 est\u00e1 pasando ahora?",
@@ -220,7 +220,7 @@ const es: Record<keyof typeof en, string> = {
   "search.noMatches": "Sin resultados",
   "search.noMatchesHint": "Prueba otra situaci\u00f3n o busca por palabra.",
   "search.searchHere": "Buscar aqu\u00ed (opcional)",
-  "search.placeholder": "Buscar por palabra\u2026",
+  "search.placeholder": "Escribe lo que est\u00e1 pasando",
   "search.searchHereSimple": "Buscar aqu\u00ed...",
   "search.reset": "Restablecer",
   "search.clearSearch": "Borrar b\u00fasqueda",
@@ -235,12 +235,12 @@ const es: Record<keyof typeof en, string> = {
   "context.custody": "Detenido/custodia",
   "context.witness": "Ayudando a alguien",
 
-  "filter.home": "En casa",
-  "filter.public": "En p\u00fablico",
-  "filter.work": "En el trabajo",
-  "filter.vehicle": "En un carro",
-  "filter.custody": "Arrestado",
-  "filter.witness": "Ayudando a alguien",
+  "filter.home": "Casa",
+  "filter.public": "Público",
+  "filter.work": "Trabajo",
+  "filter.vehicle": "Auto",
+  "filter.custody": "Arresto",
+  "filter.witness": "Ayudando",
 
   "rights.title": "Derechos inmediatos",
   "rights.subtitle": "Estos derechos aplican en muchas situaciones en EE.UU.",

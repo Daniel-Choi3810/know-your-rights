@@ -1,8 +1,8 @@
-import { Info } from "lucide-react";
 import { useAccessibility } from "@/context/AccessibilityContext";
+import { useT } from "@/lib/i18n";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
-import { useT } from "@/lib/i18n";
+import { Info } from "lucide-react";
 
 export function OfflineNotice() {
   const { largeTextMode } = useAccessibility();
@@ -13,7 +13,7 @@ export function OfflineNotice() {
     <div
       className={cn(
         "mb-8 flex items-center gap-3 p-3 rounded-md",
-        "border border-border/70 bg-muted/40",
+        "border border-gray-300 bg-muted/80",
       )}
     >
       <Info

@@ -1,13 +1,13 @@
+import { useNavigate } from "@/lib/hooks/useNavigate";
+import { useT, type TranslationKey } from "@/lib/i18n";
+import { ROUTES } from "@/lib/routes";
+import { cn } from "@/lib/utils";
 import {
   Home as HomeIcon,
   LucideIcon,
-  Search as SearchIcon,
+  Notebook,
   Shield as ShieldIcon,
 } from "lucide-react";
-import { useNavigate } from "@/lib/hooks/useNavigate";
-import { ROUTES } from "@/lib/routes";
-import { cn } from "@/lib/utils";
-import { useT, type TranslationKey } from "@/lib/i18n";
 
 interface NavTab {
   id: string;
@@ -21,10 +21,15 @@ const PRIMARY_TABS: readonly NavTab[] = [
   {
     id: "search",
     labelKey: "nav.situations",
-    icon: SearchIcon,
+    icon: Notebook,
     path: ROUTES.situations,
   },
-  { id: "rights", labelKey: "nav.rights", icon: ShieldIcon, path: ROUTES.rights },
+  {
+    id: "rights",
+    labelKey: "nav.rights",
+    icon: ShieldIcon,
+    path: ROUTES.rights,
+  },
 ] as const;
 
 /**

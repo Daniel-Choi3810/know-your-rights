@@ -1,6 +1,7 @@
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
+import { ChevronRight } from "lucide-react";
 
 interface SituationCardProps {
   title: string;
@@ -27,19 +28,24 @@ export function SituationCard({ title, preview, onClick }: SituationCardProps) {
         "group",
       )}
     >
-      <p
-        className={cn(
-          "font-medium text-foreground leading-tight",
-          "transition-colors motion-reduce:transition-none",
-          "group-hover:text-primary",
-          bodyClass,
-        )}
-      >
-        {title}
-      </p>
-      <p className="text-muted-foreground mt-1 text-sm line-clamp-1">
-        {preview}
-      </p>
+      <div className="flex items-center justify-between">
+        <div className="flex flex-col">
+          <p
+            className={cn(
+              "font-medium text-foreground leading-tight",
+              "transition-colors motion-reduce:transition-none",
+              "group-hover:text-primary",
+              bodyClass,
+            )}
+          >
+            {title}
+          </p>
+          <p className="text-muted-foreground mt-1 text-sm line-clamp-1">
+            {preview}
+          </p>
+        </div>
+        <ChevronRight className="w-4 h-4 text-muted-foreground/60" />
+      </div>
     </button>
   );
 }

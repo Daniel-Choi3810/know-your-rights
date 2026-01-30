@@ -1,5 +1,5 @@
-import type { ComponentChildren } from "preact";
 import { AppHeader, TopSegmentedNav } from "@/components/TopNav";
+import type { ComponentChildren } from "preact";
 
 interface PageLayoutProps {
   children: ComponentChildren;

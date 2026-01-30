@@ -1,13 +1,12 @@
-import {
-  Shield as ShieldIcon,
-  Copy as CopyIcon,
-  CheckCircle2 as CheckCircle2Icon,
-  ArrowDown,
-} from "lucide-react";
 import { useAccessibility } from "@/context/AccessibilityContext";
+import { useT } from "@/lib/i18n";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
-import { useT } from "@/lib/i18n";
+import {
+  CheckCircle2 as CheckCircle2Icon,
+  Copy as CopyIcon,
+  Shield as ShieldIcon,
+} from "lucide-react";
 
 interface ScriptCardsProps {
   scripts: string[];
