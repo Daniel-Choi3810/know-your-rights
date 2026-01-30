@@ -1,0 +1,100 @@
+[
+  {
+    "id": "help-now",
+    "titleKey": "Obtén ayuda ahora",
+    "helperKey": "Apoyo legal o comunitario inmediato.",
+    "items": [
+      {
+        "name": "Legal Aid Society",
+        "description": "Asistencia legal gratuita para personas de bajos ingresos.",
+        "note": "Disponible las 24 horas",
+        "phone": "+1-555-0101",
+        "website": "https://example.com/legal-aid"
+      },
+      {
+        "name": "Community Support Hotline",
+        "description": "Apoyo en crisis y servicios de referencia.",
+        "note": "Atención bilingüe",
+        "phone": "+1-555-0102",
+        "website": "https://example.com/support"
+      },
+      {
+        "name": "Local Rights Coalition",
+        "description": "Organización comunitaria y asistencia de emergencia.",
+        "phone": "+1-555-0103",
+        "website": "https://example.com/rights-coalition"
+      }
+    ]
+  },
+  {
+    "id": "legal-orgs",
+    "titleKey": "Organizaciones legales y comunitarias",
+    "helperKey": "Grupos confiables que ofrecen información y apoyo legal.",
+    "items": [
+      {
+        "name": "National Civil Rights Bureau",
+        "description": "Investigación y políticas sobre protecciones de derechos civiles.",
+        "note": "Recurso nacional",
+        "website": "https://example.com/civil-rights"
+      },
+      {
+        "name": "Constitutional Rights Center",
+        "description": "Educación sobre protecciones constitucionales.",
+        "website": "https://example.com/constitution-center"
+      },
+      {
+        "name": "Immigrant Rights Alliance",
+        "description": "Recursos específicos sobre inmigración y derechos.",
+        "note": "Varios idiomas",
+        "website": "https://example.com/immigrant-rights"
+      }
+    ]
+  },
+  {
+    "id": "prep",
+    "titleKey": "Preparación",
+    "helperKey": "Aprenda más cuando tenga tiempo.",
+    "items": [
+      {
+        "name": "Rights Guide Archives",
+        "description": "Base de datos con guías detalladas y preguntas frecuentes.",
+        "website": "https://example.com/guides"
+      },
+      {
+        "name": "Legal Literacy Project",
+        "description": "Materiales educativos gratuitos sobre la ley y los derechos.",
+        "website": "https://example.com/literacy"
+      },
+      {
+        "name": "Know Your Rights Workshops",
+        "description": "Encuentre talleres gratuitos y capacitaciones comunitarias.",
+        "website": "https://example.com/workshops"
+      }
+    ]
+  },
+  {
+    "id": "community",
+    "titleKey": "Comunidad y apoyo",
+    "helperKey": "Grupos comunitarios, ayuda mutua y organizaciones de apoyo.",
+    "items": [
+      {
+        "name": "Neighborhood Action Network",
+        "description": "Organización local y programas de ayuda mutua.",
+        "phone": "+1-555-0104",
+        "website": "https://example.com/neighborhood-action"
+      },
+      {
+        "name": "Mental Health & Wellness Hub",
+        "description": "Recursos de consejería y bienestar para procesar el trauma.",
+        "phone": "+1-555-0105",
+        "website": "https://example.com/wellness"
+      },
+      {
+        "name": "Community Bail Fund",
+        "description": "Apoyo para personas detenidas que no pueden pagar la fianza.",
+        "phone": "+1-555-0106",
+        "website": "https://example.com/bail-fund"
+      }
+    ]
+  }
+]

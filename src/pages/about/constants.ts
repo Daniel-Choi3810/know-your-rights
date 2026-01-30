@@ -1,6 +1,6 @@
-import { ShieldIcon, InfoIcon, LockIcon } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import type { TranslationKey } from "@/lib/i18n";
+import type { LucideIcon } from "lucide-react";
+import { InfoIcon, LockIcon, ShieldIcon } from "lucide-react";
 
 export interface InfoItem {
   textKey: TranslationKey;
@@ -69,7 +69,5 @@ export const SOURCES: readonly SourceItem[] = [
     url: "https://www.nlg.org/know-your-rights/",
   },
 ] as const;
-
-export const LAST_REVIEWED = "January 2026";
 
 export const CONTACT_EMAIL = "contact@knowyourrights.app";

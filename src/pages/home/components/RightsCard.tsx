@@ -1,13 +1,8 @@
-import {
-  Pointer as PointerIcon,
-  ChevronRight as ChevronRightIcon,
-  ArrowRight,
-  ArrowRightCircle,
-} from "lucide-react";
 import { useAccessibility } from "@/context/AccessibilityContext";
+import { useT } from "@/lib/i18n";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
-import { useT } from "@/lib/i18n";
+import { ArrowRightCircle } from "lucide-react";
 
 interface RightsCardProps {
   onNavigate: () => void;
@@ -16,7 +11,7 @@ interface RightsCardProps {
 export function RightsCard({ onNavigate }: RightsCardProps) {
   const { largeTextMode } = useAccessibility();
   const t = useT();
-  const titleClass = getTextSizeClass("title", largeTextMode);
+  const headingClass = getTextSizeClass("heading", largeTextMode);
 
   return (
     <button
@@ -24,7 +19,7 @@ export function RightsCard({ onNavigate }: RightsCardProps) {
       onClick={onNavigate}
       className={cn(
         "w-full",
-        "min-h-16 px-5 py-4",
+        "min-h-16 px-5 py-6",
         "flex items-center justify-between gap",
         "rounded-2xl",
         // Make it feel like a real button (not a card/banner)
@@ -40,12 +35,12 @@ export function RightsCard({ onNavigate }: RightsCardProps) {
     >
       {/* <div className="flex items-center gap-3"> */}
       {/* <PointerIcon className="h-6 w-6 shrink-0" aria-hidden="true" /> */}
-      <span className={cn("font-semibold", titleClass)}>
+      <span className={cn("font-semibold", headingClass)}>
         {t("home.rightsCard.title")}
       </span>
       {/* </div> */}
 
-      <ArrowRightCircle className="h-10 w-10 shrink-0" aria-hidden="true" />
+      <ArrowRightCircle className="h-12 w-12 shrink-0" aria-hidden="true" />
     </button>
   );
 }

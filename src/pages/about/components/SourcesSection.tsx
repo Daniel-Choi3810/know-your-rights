@@ -1,10 +1,10 @@
-import { ExternalLink } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { useAccessibility } from "@/context/AccessibilityContext";
+import { useT } from "@/lib/i18n";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
-import { useT } from "@/lib/i18n";
-import { SOURCES, LAST_REVIEWED } from "../constants";
+import { ExternalLink } from "lucide-react";
+import { SOURCES } from "../constants";
 
 export function SourcesSection() {
   const { largeTextMode } = useAccessibility();
@@ -30,7 +30,9 @@ export function SourcesSection() {
             >
               {t("about.lastReviewed")}
             </p>
-            <p className={cn("text-foreground", bodyClass)}>{LAST_REVIEWED}</p>
+            <p className={cn("text-foreground", bodyClass)}>
+              {t("about.reviewedDate")}
+            </p>
           </div>
 
           <div>
@@ -56,7 +58,7 @@ export function SourcesSection() {
                       "hover:text-primary/80 hover:underline",
                       "focus-visible:outline-none focus-visible:ring-2",
                       "focus-visible:ring-primary focus-visible:ring-offset-2",
-                      "rounded-sm"
+                      "rounded-sm",
                     )}
                   >
                     {source.name}
