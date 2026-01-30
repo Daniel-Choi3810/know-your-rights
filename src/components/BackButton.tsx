@@ -1,8 +1,8 @@
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
+import { cn } from "@/lib/utils";
 import { ChevronLeftIcon } from "lucide-react";
 import { Button } from "./ui/button";
-import { cn } from "@/lib/utils";
 
 interface BackButtonProps {
   onBack: () => void;

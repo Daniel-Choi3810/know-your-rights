@@ -1,9 +1,9 @@
-import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { useAccessibility } from "@/context/AccessibilityContext";
+import { useT } from "@/lib/i18n";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
-import { useT } from "@/lib/i18n";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
 
 interface RememberCardProps {
   reminders: readonly string[];
@@ -17,11 +17,11 @@ export function RememberCard({ reminders }: RememberCardProps) {
 
   return (
     <section className="mb-4">
-      <Card className="p-6 border border-primary/20 bg-primary/5">
+      <Card className="p-4 border border-primary/20 bg-primary/5">
         <h3
           className={cn(
-            "font-bold text-primary mb-4 flex items-center gap-2",
-            headingClass
+            "font-bold text-primary mb-2 flex items-center gap-2",
+            headingClass,
           )}
         >
           <AlertCircle className="h-6 w-6" aria-hidden="true" />

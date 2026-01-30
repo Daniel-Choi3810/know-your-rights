@@ -1,8 +1,8 @@
-import { Shield } from "lucide-react";
 import { AccordionItem } from "@/components/Accordion";
+import { useT } from "@/lib/i18n";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
-import { useT } from "@/lib/i18n";
+import { Shield } from "lucide-react";
 
 interface RightsSectionProps {
   rights: string[];

@@ -1,14 +1,16 @@
 import {
-  Home,
-  Users,
+  AlertTriangle,
   Briefcase,
   Car,
-  AlertTriangle,
-  HelpCircle,
+  HandHelpingIcon,
+  Home,
+  Users,
 } from "lucide-react";
-import type { SituationContext } from "../situation-detail/types";
 import { SITUATION_DATA } from "../situation-detail/constants";
-import type { SituationData } from "../situation-detail/types";
+import type {
+  SituationContext,
+  SituationData,
+} from "../situation-detail/types";
 
 /** Icons for each situation context */
 export const CONTEXT_ICONS: Record<SituationContext, typeof Home> = {
@@ -17,7 +19,7 @@ export const CONTEXT_ICONS: Record<SituationContext, typeof Home> = {
   work: Briefcase,
   vehicle: Car,
   custody: AlertTriangle,
-  witness: HelpCircle,
+  witness: HandHelpingIcon,
 };
 
 /** Pre-computed situations grouped by context (avoids recalculation) */

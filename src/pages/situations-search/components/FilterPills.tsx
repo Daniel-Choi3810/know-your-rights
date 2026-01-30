@@ -1,6 +1,6 @@
-import { cn } from "@/lib/utils";
-import { getTextSizeClass } from "@/lib/textSize";
 import { useT, type TranslationKey } from "@/lib/i18n";
+import { getTextSizeClass } from "@/lib/textSize";
+import { cn } from "@/lib/utils";
 import type { SituationContext } from "../../situation-detail/types";
 import { CONTEXT_ICONS } from "../constants";
 
@@ -30,84 +30,77 @@ export function FilterPills({ filters, onToggle, onReset }: FilterPillsProps) {
 
   return (
     <div role="group" aria-label={t("search.filterBy")}>
-      {/* OUTER WRAPPER creates the “cut off pill” affordance */}
-      <div className="relative -mx-4 px-4">
-        {/* RIGHT EDGE FADE overlay (not interactive) */}
+      <div className="flex flex-col">
+        {/* Pills */}
         <div
-          aria-hidden="true"
           className={cn(
-            "pointer-events-none absolute inset-y-0 right-0 z-10 w-10",
-            // Fade from transparent to page background
-            "bg-linear-to-l from-background to-transparent",
+            "grid grid-cols-3 gap-2 gap-y-3",
+            // keep the grid tight and consistent on small screens
+            "sm:gap-3",
           )}
-        />
-        <div className="flex flex-col gap-y-3">
-          <div
-            className={cn(
-              "flex gap-2 overflow-x-auto",
-              "no-scrollbar",
-              // Ensure content can tuck under the fade so the last pill looks clipped
-              "pr-10",
-              // Prevent layout jump from scrollbars on some browsers:
-              "pb-1 -mb-1",
-              // Smooth mobile horizontal intent:
-              "touch-pan-x",
-              // Nice snapping without feeling “carousel-y”
-              "snap-x snap-mandatory",
-            )}
-          >
-            {FILTER_OPTIONS.map(({ context, labelKey }) => {
-              const Icon = CONTEXT_ICONS[context];
-              const isActive = filters.has(context);
-              return (
-                <button
-                  key={context}
-                  type="button"
-                  aria-pressed={isActive}
-                  onClick={() => onToggle(context)}
-                  className={cn(
-                    "shrink-0 snap-start",
-                    "inline-flex items-center gap-2 rounded-full px-3",
-                    "min-h-11",
-                    "font-medium border-2",
-                    "transition-colors motion-reduce:transition-none",
-                    "focus-visible:outline-none focus-visible:ring-2",
-                    "focus-visible:ring-primary focus-visible:ring-offset-2",
-                    isActive
-                      ? "bg-primary text-primary-foreground border-primary"
-                      : "bg-card text-foreground border-border/50 hover:border-primary/50 hover:bg-muted",
-                    bodyClass,
-                  )}
-                >
-                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  {t(labelKey)}
-                </button>
-              );
-            })}
-          </div>
-          {hasActive && (
-            <div>
+        >
+          {FILTER_OPTIONS.map(({ context, labelKey }) => {
+            const Icon = CONTEXT_ICONS[context];
+            const isActive = filters.has(context);
+
+            return (
               <button
+                key={context}
                 type="button"
-                onClick={onReset}
-                aria-label={t("search.resetFilters")}
+                aria-pressed={isActive}
+                onClick={() => onToggle(context)}
                 className={cn(
-                  "shrink-0 snap-start",
-                  "inline-flex items-center rounded-full px-3",
-                  "min-h-0! min-w-0!",
-                  "border-2",
-                  "text-muted-foreground hover:text-foreground hover:border-primary/50 hover:bg-muted",
-                  "transition-colors motion-reduce:transition-none",
-                  "focus-visible:outline-none focus-visible:ring-2",
-                  "focus-visible:ring-primary focus-visible:ring-offset-2",
-                  captionClass,
+                  // layout
+                  "inline-flex items-center justify-center gap-2",
+                  "h-4 max-w-28 rounded-full py-4",
+                  "min-w-0! min-h-0!",
+                  // type
+                  "text-sm font-medium leading-none",
+                  // look (clean + light)
+                  "border bg-background",
+                  "shadow-sm",
+                  // behavior
+                  "select-none touch-manipulation",
+                  "transition-colors duration-200 motion-reduce:transition-none",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2",
+                  // state
+                  isActive
+                    ? "bg-primary text-primary-foreground border-primary"
+                    : "text-foreground hover:bg-muted/50 hover:border-border",
+                  bodyClass,
                 )}
               >
-                {t("search.clear")}
+                <Icon
+                  className="h-4 w-4 shrink-0 opacity-80"
+                  aria-hidden="true"
+                />
+                {/* keeps labels from feeling clunky; centers nicely */}
+                <span className="truncate">{t(labelKey)}</span>
               </button>
-            </div>
-          )}
+            );
+          })}
         </div>
+
+        {/* Clear (make it NOT compete with filters) */}
+        {hasActive && (
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={onReset}
+              aria-label={t("search.resetFilters")}
+              className={cn(
+                "text-xs font-medium",
+                "text-muted-foreground hover:text-foreground",
+                "underline underline-offset-4",
+                "transition-colors duration-200 motion-reduce:transition-none",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2",
+                captionClass,
+              )}
+            >
+              {t("search.clear")}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

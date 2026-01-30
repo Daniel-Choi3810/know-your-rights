@@ -3,12 +3,7 @@ import { SecondaryPageHeader } from "@/components/SecondaryPageHeader";
 import { GhostBackButton } from "@/components/GhostBackButton";
 import { useT } from "@/lib/i18n";
 
-import {
-  IntroSection,
-  OfflineNotice,
-  ResourceSection,
-  Disclaimer,
-} from "./components";
+import { OfflineNotice, ResourceSection, Disclaimer } from "./components";
 import { RESOURCE_SECTIONS } from "./constants";
 import { useBackNavigate } from "@/lib/hooks/useBackNavigate";
 import { ROUTES } from "@/lib/routes";

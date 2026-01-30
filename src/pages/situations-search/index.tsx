@@ -1,21 +1,20 @@
-import { useState, useCallback, useMemo } from "preact/hooks";
-import { useNavigate } from "@/lib/hooks/useNavigate";
-import { ROUTES } from "@/lib/routes";
 import { PageLayout } from "@/components/Layout/PageLayout";
+import { useNavigate } from "@/lib/hooks/useNavigate";
+import { useT } from "@/lib/i18n";
+import { ROUTES } from "@/lib/routes";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
-import { useT } from "@/lib/i18n";
+import { useCallback, useMemo, useState } from "preact/hooks";
 import type { SituationContext } from "../situation-detail/types";
 
+import { useSituations } from "@/lib/hooks/useContent";
 import {
+  EmptyState,
   FilterPills,
   SearchDisclosure,
-  SituationGroup,
-  EmptyState,
+  SituationCard,
 } from "./components";
 import { useSituationSearch } from "./hooks/useSituationSearch";
-import { useSituations } from "@/lib/hooks/useContent";
-import { SITUATIONS } from "../home/constants";
 
 export default function SituationsSearchPage() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -76,20 +75,16 @@ export default function SituationsSearchPage() {
       {/* Sticky filter area — compact, reduced shadow */}
       <div
         className={cn(
-          "sticky top-19 z-10",
+          "top-0 z-10",
           "bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80",
           "border-b border-border/30",
           "shadow-sm",
         )}
       >
-        <div className="flex flex-col mx-auto max-w-md px-4 py-3 sm:max-w-2xl sm:px-6">
+        <div className="flex flex-col gap-y-2 mx-auto max-w-md px-4 py-3 sm:max-w-2xl sm:px-6">
           <h1 className={cn("font-semibold text-foreground", headingClass)}>
             {t("search.heading")}
           </h1>
-
-          <span className="text-gray-600 italic mb-2 ">
-            {t("search.moreOptions")}
-          </span>
 
           <FilterPills
             filters={activeFilters}
@@ -100,7 +95,6 @@ export default function SituationsSearchPage() {
       </div>
 
       <main className="mx-auto max-w-md px-4 py-6 sm:max-w-2xl sm:px-6 pb-8">
-        {/* Secondary: collapsible word search */}
         <SearchDisclosure value={searchQuery} onChange={handleSearchChange} />
 
         {/* Result count when actively filtering */}
@@ -109,24 +103,42 @@ export default function SituationsSearchPage() {
             className={cn("text-muted-foreground mt-4", captionClass)}
             aria-live="polite"
           >
-            {t("search.showingResults")} {totalResults} {totalResults === 1 ? t("search.result") : t("search.results")}
+            {t("search.showingResults")} {totalResults}{" "}
+            {totalResults === 1 ? t("search.result") : t("search.results")}
+          </p>
+        )}
+
+        {searchQuery === "" && (
+          <p className={cn("mt-4 mb-2 text-muted-foreground", captionClass)}>
+            Or choose a situation below
           </p>
         )}
 
         {/* Grouped situation cards or empty state */}
         {hasResults ? (
-          <div className="mt-6 space-y-8">
-            {Object.entries(filteredSituations).map(
-              ([context, contextSituations]) => (
-                <SituationGroup
-                  key={context}
-                  context={context as SituationContext}
-                  situations={contextSituations}
-                  onSituationSelect={handleSituationSelect}
-                  situationIdByTitle={situationIdByTitle}
-                />
-              ),
-            )}
+          <div className="mt-2">
+            {/* Cards */}
+            <div className="space-y-3">
+              {Object.values(filteredSituations)
+                .flat()
+                .map((situation) => {
+                  const situationId = situationIdByTitle[situation.title] ?? "";
+                  return (
+                    <SituationCard
+                      key={situationId}
+                      title={situation.title}
+                      preview={situation.checklist[0] ?? ""}
+                      onClick={() => handleSituationSelect(situationId)}
+                    />
+                  );
+                })}
+            </div>
+
+            {/* ✅ Spacer so last card can slide under the fade / bottom nav area */}
+            <div className="h-[calc(4rem+env(safe-area-inset-bottom)+24px)]" />
+
+            {/* ✅ Sticky fade that creates the “cutoff” cue */}
+            <div className="pointer-events-none sticky bottom-0 h-24 bg-linear-to-t from-background to-transparent" />
           </div>
         ) : (
           <EmptyState />
