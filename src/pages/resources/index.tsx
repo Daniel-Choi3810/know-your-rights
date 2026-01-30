@@ -4,14 +4,14 @@ import { SecondaryPageHeader } from "@/components/SecondaryPageHeader";
 import { useT } from "@/lib/i18n";
 
 import { useBackNavigate } from "@/lib/hooks/useBackNavigate";
-import { useResources } from "@/lib/hooks/useContent";
+import { useEnrichedResources } from "@/lib/hooks/useEnrichedResources";
 import { ROUTES } from "@/lib/routes";
 import { Disclaimer, OfflineNotice, ResourceSection } from "./components";
 
 export default function ResourcesPage() {
   const handleBack = useBackNavigate(ROUTES.rights);
   const t = useT();
-  const resources = useResources();
+  const resources = useEnrichedResources();
 
   return (
     <PageLayout>

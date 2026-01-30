@@ -1,8 +1,6 @@
 [
   {
     "id": "help-now",
-    "titleKey": "Obtén ayuda ahora",
-    "helperKey": "Apoyo legal o comunitario inmediato.",
     "items": [
       {
         "name": "Legal Aid Society",
@@ -28,8 +26,6 @@
   },
   {
     "id": "legal-orgs",
-    "titleKey": "Organizaciones legales y comunitarias",
-    "helperKey": "Grupos confiables que ofrecen información y apoyo legal.",
     "items": [
       {
         "name": "National Civil Rights Bureau",
@@ -52,8 +48,6 @@
   },
   {
     "id": "prep",
-    "titleKey": "Preparación",
-    "helperKey": "Aprenda más cuando tenga tiempo.",
     "items": [
       {
         "name": "Rights Guide Archives",
@@ -74,8 +68,6 @@
   },
   {
     "id": "community",
-    "titleKey": "Comunidad y apoyo",
-    "helperKey": "Grupos comunitarios, ayuda mutua y organizaciones de apoyo.",
     "items": [
       {
         "name": "Neighborhood Action Network",
