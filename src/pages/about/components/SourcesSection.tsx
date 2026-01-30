@@ -1,10 +1,10 @@
 import { Card } from "@/components/ui/card";
 import { useAccessibility } from "@/context/AccessibilityContext";
+import { useAbout } from "@/lib/hooks/useContent";
 import { useT } from "@/lib/i18n";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
 import { ExternalLink } from "lucide-react";
-import { useAbout } from "@/lib/hooks/useContent";
 
 export function SourcesSection() {
   const { largeTextMode } = useAccessibility();

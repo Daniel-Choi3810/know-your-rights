@@ -162,6 +162,14 @@ const { coreRights, searchesAndWarrants, reminders } = useRights();
 
 Content JSON lives in `public/content/{lang}/` and is precached by the service worker. The fetch path is language-aware via `localStorage.getItem("kyr-lang")`.
 
+Notes on the recent refactor:
+- Resource and About content are stored as language-neutral JSON (structural data only) in `/public/content/{lang}/` and are combined at runtime with translation metadata kept in constants (e.g. `RESOURCE_SECTION_METADATA`) using enrichment hooks like `useEnrichedResources()` and `useAbout()`.
+- This keeps JSON files identical across languages, centralizes UI strings in `src/lib/i18n/translations.ts`, and preserves the inline constant fallback so pages render even without network access.
+
+Testing offline behavior:
+- `npm run dev` (Vite dev server): service worker and production caching are unreliable — offline testing may fail here and that's expected.
+- `npm run build && npm run preview`: use the production preview to validate SW precaching and offline behavior. Load the site online first so the SW can install and cache assets, then set DevTools → Network → Offline and reload to confirm offline functionality.
+
 ### Text Size Variants
 Use `getTextSizeClass()` for consistent text sizing (large text by default):
 ```tsx

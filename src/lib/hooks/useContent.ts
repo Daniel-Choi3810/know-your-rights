@@ -1,14 +1,15 @@
 import { useLanguage } from "@/context/LanguageContext";
 import {
   ResourcesContent,
+  loadAbout,
   loadResources,
   loadRights,
   loadSituations,
-  loadAbout,
+  type AboutContent,
   type RightsContent,
   type SituationsContent,
-  type AboutContent,
 } from "@/lib/content";
+import { SOURCES } from "@/pages/about/constants";
 import { RESOURCE_SECTIONS } from "@/pages/resources/constants";
 import {
   CORE_RIGHTS,
@@ -16,7 +17,6 @@ import {
   SEARCHES_AND_WARRANTS,
 } from "@/pages/rights/constants";
 import { SITUATION_DATA } from "@/pages/situation-detail/constants";
-import { SOURCES } from "@/pages/about/constants";
 import { useEffect, useState } from "preact/hooks";
 
 /**

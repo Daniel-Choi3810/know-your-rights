@@ -3,9 +3,9 @@
  * Falls back to inline data if fetch fails (offline without cache, etc.)
  */
 
+import type { SourceItem } from "@/pages/about/constants";
 import { ResourceSectionData } from "@/pages/resources/constants";
 import type { SituationData } from "@/pages/situation-detail/types";
-import type { SourceItem } from "@/pages/about/constants";
 
 // -- Types --
 
