@@ -48,14 +48,14 @@ npm run dev
 
 ### Development Commands
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start dev server at http://localhost:5173 |
-| `npm run build` | Build for production to `dist/` |
-| `npm run preview` | Preview production build at http://localhost:4173 |
-| `npm run storybook` | Launch Storybook at http://localhost:6006 |
-| `npm run build-storybook` | Build static Storybook |
-| `npm run test` | Run unit tests |
+| Command                   | Description                                       |
+| ------------------------- | ------------------------------------------------- |
+| `npm run dev`             | Start dev server at http://localhost:5173         |
+| `npm run build`           | Build for production to `dist/`                   |
+| `npm run preview`         | Preview production build at http://localhost:4173 |
+| `npm run storybook`       | Launch Storybook at http://localhost:6006         |
+| `npm run build-storybook` | Build static Storybook                            |
+| `npm run test`            | Run unit tests                                    |
 
 ## Tech Stack
 
