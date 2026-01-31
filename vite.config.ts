@@ -42,6 +42,20 @@ export default defineConfig({
               },
             },
           },
+          {
+            urlPattern: ({ url }) =>
+              url.origin === self.location.origin &&
+              url.pathname.startsWith("/content/") &&
+              url.pathname.endsWith(".json"),
+            handler: "CacheFirst",
+            options: {
+              cacheName: "content-json",
+              expiration: {
+                maxEntries: 50,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+            },
+          },
         ],
       },
       devOptions: {

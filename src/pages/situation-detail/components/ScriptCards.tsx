@@ -1,5 +1,7 @@
 import { useAccessibility } from "@/context/AccessibilityContext";
+import { useLanguage } from "@/context/LanguageContext";
 import { useT } from "@/lib/i18n";
+import { SCRIPT_REGISTRY } from "@/lib/scripts";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
 import {
@@ -9,7 +11,7 @@ import {
 } from "lucide-react";
 
 interface ScriptCardsProps {
-  scripts: string[];
+  scripts: readonly string[];
   copiedScript: string | null;
   onCopy: (script: string) => void;
 }
@@ -21,6 +23,7 @@ export function ScriptCards({
 }: ScriptCardsProps) {
   const { largeTextMode } = useAccessibility();
   const t = useT();
+  const { lang } = useLanguage();
   const headingClass = getTextSizeClass("heading", largeTextMode);
   const bodyClass = getTextSizeClass("body", largeTextMode);
 
@@ -50,6 +53,8 @@ export function ScriptCards({
       <div className="space-y-1.5">
         {scripts.map((script, idx) => {
           const isCopied = copiedScript === script;
+          const meaning =
+            lang === "es" ? SCRIPT_REGISTRY[script]?.esMeaning : null;
 
           return (
             <button
@@ -68,15 +73,22 @@ export function ScriptCards({
                 "bg-card",
               )}
             >
-              <div className="flex items-center gap-3">
-                <p
-                  className={cn(
-                    "flex-1 min-w-0 text-foreground font-medium leading-relaxed italic",
-                    bodyClass,
+              <div className="flex items-center justify-between gap-3 ">
+                <div className="">
+                  <p
+                    className={cn(
+                      "flex-1 min-w-0 text-foreground font-medium leading-relaxed italic",
+                      bodyClass,
+                    )}
+                  >
+                    "{script}"
+                  </p>
+                  {meaning && (
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      <span className="font-medium">Significa:</span> {meaning}
+                    </p>
                   )}
-                >
-                  "{script}"
-                </p>
+                </div>
                 <span
                   className={cn(
                     "p-2 rounded-md shrink-0",
