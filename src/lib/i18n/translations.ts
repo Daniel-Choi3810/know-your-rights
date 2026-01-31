@@ -70,6 +70,7 @@ const en = {
   "search.clear": "Clear",
   "search.filterBy": "Filter by situation",
   "search.resetFilters": "Reset filters",
+  "search.chooseText": "Or choose a situation below",
 
   // Context labels
   "context.home": "At home",
@@ -231,6 +232,7 @@ const es: Record<keyof typeof en, string> = {
   "search.clear": "Borrar",
   "search.filterBy": "Filtrar por situaci\u00f3n",
   "search.resetFilters": "Restablecer filtros",
+  "search.chooseText": "O elija una situación abajo",
 
   "context.home": "En casa",
   "context.public": "En p\u00fablico",
