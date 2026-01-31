@@ -44,7 +44,7 @@ export function ResourceCard({
         {note && (
           <span
             className={cn(
-              "text-muted-foreground whitespace-nowrap shrink-0 italic",
+              "text-muted-foreground whitespace-normal shrink-0 italic",
               captionClass,
             )}
           >
@@ -55,7 +55,12 @@ export function ResourceCard({
 
       {/* Optional description */}
       {description && (
-        <p className={cn("text-muted-foreground mb-3", captionClass)}>
+        <p
+          className={cn(
+            "text-muted-foreground whitespace-normal mb-3",
+            captionClass,
+          )}
+        >
           {description}
         </p>
       )}
