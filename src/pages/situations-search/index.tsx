@@ -39,14 +39,6 @@ export default function SituationsSearchPage() {
     [situations, lang],
   );
 
-  const situationIdByTitle = useMemo(() => {
-    const mapping: Record<string, string> = {};
-    Object.entries(situationsForSearch).forEach(([id, data]) => {
-      mapping[data.title] = id;
-    });
-    return mapping;
-  }, [situationsForSearch]);
-
   const { filteredSituations, hasResults, totalResults } = useSituationSearch(
     searchQuery,
     situationsForSearch,
@@ -122,7 +114,7 @@ export default function SituationsSearchPage() {
 
         {searchQuery === "" && (
           <p className={cn("mt-4 mb-2 text-muted-foreground", captionClass)}>
-            Or choose a situation below
+            {t("search.chooseText")}
           </p>
         )}
 

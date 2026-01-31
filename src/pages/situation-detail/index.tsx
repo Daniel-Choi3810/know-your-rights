@@ -31,7 +31,7 @@ export function SituationDetailPage() {
 
   const resolved = useMemo(
     () => resolveSituation(situations, situationId, lang),
-    [situations, situationId],
+    [situations, situationId, lang],
   );
 
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
