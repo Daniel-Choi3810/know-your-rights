@@ -57,13 +57,6 @@ export const SITUATION_DATA: Record<string, SituationData> = {
         ],
       },
     ],
-    rights: [
-      "Rights bullet placeholder",
-      "Rights bullet placeholder",
-      "Rights bullet placeholder",
-      "Rights bullet placeholder",
-      "Rights bullet placeholder",
-    ],
   },
   public: {
     title: "Stopped in public",
@@ -90,7 +83,6 @@ export const SITUATION_DATA: Record<string, SituationData> = {
         steps: ["Step placeholder", "Step placeholder", "Step placeholder"],
       },
     ],
-    rights: ["Rights bullet placeholder", "Rights bullet placeholder"],
   },
   work: {
     title: "At work",
@@ -118,7 +110,6 @@ export const SITUATION_DATA: Record<string, SituationData> = {
         ],
       },
     ],
-    rights: ["Rights bullet placeholder", "Rights bullet placeholder"],
   },
   vehicle: {
     title: "In a vehicle",
@@ -145,7 +136,6 @@ export const SITUATION_DATA: Record<string, SituationData> = {
         steps: ["Step placeholder", "Step placeholder", "Step placeholder"],
       },
     ],
-    rights: ["Rights bullet placeholder", "Rights bullet placeholder"],
   },
   detained: {
     title: "Detained or in custody",
@@ -171,7 +161,6 @@ export const SITUATION_DATA: Record<string, SituationData> = {
         steps: ["Step placeholder", "Step placeholder", "Step placeholder"],
       },
     ],
-    rights: ["Rights bullet placeholder", "Rights bullet placeholder"],
   },
   help: {
     title: "Helping someone else",
@@ -193,7 +182,6 @@ export const SITUATION_DATA: Record<string, SituationData> = {
         steps: ["Step placeholder", "Step placeholder", "Step placeholder"],
       },
     ],
-    rights: ["Rights bullet placeholder", "Rights bullet placeholder"],
   },
 };
 

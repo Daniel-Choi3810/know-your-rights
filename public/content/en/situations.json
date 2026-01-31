@@ -20,27 +20,40 @@
     "conditionals": [
       {
         "heading": "If they say they have a warrant",
-        "steps": ["Step placeholder", "Step placeholder", "Step placeholder", "Step placeholder"]
+        "steps": [
+          "Step placeholder",
+          "Step placeholder",
+          "Step placeholder",
+          "Step placeholder"
+        ]
       },
       {
         "heading": "If they ask for permission to enter",
-        "steps": ["Step placeholder", "Step placeholder", "Step placeholder", "Step placeholder"]
+        "steps": [
+          "Step placeholder",
+          "Step placeholder",
+          "Step placeholder",
+          "Step placeholder"
+        ]
       },
       {
         "heading": "If they want to search you or your belongings",
-        "steps": ["Step placeholder", "Step placeholder", "Step placeholder", "Step placeholder"]
+        "steps": [
+          "Step placeholder",
+          "Step placeholder",
+          "Step placeholder",
+          "Step placeholder"
+        ]
       },
       {
         "heading": "If they arrest you",
-        "steps": ["Step placeholder", "Step placeholder", "Step placeholder", "Step placeholder"]
+        "steps": [
+          "Step placeholder",
+          "Step placeholder",
+          "Step placeholder",
+          "Step placeholder"
+        ]
       }
-    ],
-    "rights": [
-      "Rights bullet placeholder",
-      "Rights bullet placeholder",
-      "Rights bullet placeholder",
-      "Rights bullet placeholder",
-      "Rights bullet placeholder"
     ]
   },
   "public": {
@@ -67,8 +80,7 @@
         "heading": "If they ask to search you",
         "steps": ["Step placeholder", "Step placeholder", "Step placeholder"]
       }
-    ],
-    "rights": ["Rights bullet placeholder", "Rights bullet placeholder"]
+    ]
   },
   "work": {
     "title": "At work",
@@ -88,10 +100,14 @@
     "conditionals": [
       {
         "heading": "If you face discrimination",
-        "steps": ["Step placeholder", "Step placeholder", "Step placeholder", "Step placeholder"]
+        "steps": [
+          "Step placeholder",
+          "Step placeholder",
+          "Step placeholder",
+          "Step placeholder"
+        ]
       }
-    ],
-    "rights": ["Rights bullet placeholder", "Rights bullet placeholder"]
+    ]
   },
   "vehicle": {
     "title": "In a vehicle",
@@ -117,8 +133,7 @@
         "heading": "If they ask to search your vehicle",
         "steps": ["Step placeholder", "Step placeholder", "Step placeholder"]
       }
-    ],
-    "rights": ["Rights bullet placeholder", "Rights bullet placeholder"]
+    ]
   },
   "detained": {
     "title": "Detained or in custody",
@@ -143,8 +158,7 @@
         "heading": "If they tell you that you must talk",
         "steps": ["Step placeholder", "Step placeholder", "Step placeholder"]
       }
-    ],
-    "rights": ["Rights bullet placeholder", "Rights bullet placeholder"]
+    ]
   },
   "help": {
     "title": "Helping someone else",
@@ -165,7 +179,6 @@
         "heading": "If police ask what you saw",
         "steps": ["Step placeholder", "Step placeholder", "Step placeholder"]
       }
-    ],
-    "rights": ["Rights bullet placeholder", "Rights bullet placeholder"]
+    ]
   }
 }

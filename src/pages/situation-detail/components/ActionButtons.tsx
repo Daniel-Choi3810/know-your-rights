@@ -22,7 +22,7 @@ export function ActionButtons({
 
   return (
     <div className="mt-8 pt-4 border-t border-border/80">
-      <div className="flex flex-col gap-2 sm:flex-row sm:gap-3">
+      <div className="flex flex-col gap-2 sm:gap-3">
         <h3
           className={cn(
             "text-xs uppercase tracking-wide text-muted-foreground/70 mb-2 ml-1",
