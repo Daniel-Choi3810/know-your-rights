@@ -69,7 +69,7 @@ export function SituationDetailPage() {
   return (
     <PageLayout>
       <div className="min-h-screen bg-background text-foreground font-sans">
-        <main className="mx-auto max-w-md px-6 sm:max-w-2xl sm:px-6 pb-24">
+        <main className="mx-auto max-w-md px-6 sm:max-w-2xl sm:px-6 pb-12">
           <SecondaryPageHeader title={t("detail.header")} onBack={handleBack} />
           <Checklist
             items={situation.checklist}
