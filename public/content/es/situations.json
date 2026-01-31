@@ -10,13 +10,6 @@
       "Paso 5 - marcador de posici\u00f3n",
       "Paso 6 - marcador de posici\u00f3n"
     ],
-    "scripts": [
-      "I do not consent to a search.",
-      "I want to speak to a lawyer.",
-      "Am I free to go?",
-      "I do not answer questions without my lawyer present.",
-      "I want to see your warrant."
-    ],
     "conditionals": [
       {
         "heading": "Si dicen que tienen una orden judicial",
@@ -65,12 +58,6 @@
       "Marcador de posici\u00f3n",
       "Marcador de posici\u00f3n"
     ],
-    "scripts": [
-      "I do not answer questions without my lawyer.",
-      "I do not consent to a search.",
-      "Am I free to leave?",
-      "I want to speak to a lawyer."
-    ],
     "conditionals": [
       {
         "heading": "Si te piden identificaci\u00f3n",
@@ -99,12 +86,6 @@
       "Marcador de posici\u00f3n",
       "Marcador de posici\u00f3n"
     ],
-    "scripts": [
-      "I want to file a formal complaint about this.",
-      "I need reasonable accommodations for my disability.",
-      "I want to speak with a union representative.",
-      "I want this conversation documented."
-    ],
     "conditionals": [
       {
         "heading": "Si enfrentas discriminaci\u00f3n",
@@ -125,12 +106,6 @@
       "Marcador de posici\u00f3n",
       "Marcador de posici\u00f3n",
       "Marcador de posici\u00f3n"
-    ],
-    "scripts": [
-      "I do not consent to a search.",
-      "I want to speak to a lawyer.",
-      "I do not answer questions about where I am going.",
-      "Am I free to go?"
     ],
     "conditionals": [
       {
@@ -160,11 +135,6 @@
       "Marcador de posici\u00f3n",
       "Marcador de posici\u00f3n"
     ],
-    "scripts": [
-      "I want to speak to a lawyer.",
-      "I do not answer questions without my lawyer present.",
-      "I want to remain silent."
-    ],
     "conditionals": [
       {
         "heading": "Si la polic\u00eda intenta interrogarte",
@@ -192,11 +162,6 @@
       "Marcador de posici\u00f3n",
       "Marcador de posici\u00f3n",
       "Marcador de posici\u00f3n"
-    ],
-    "scripts": [
-      "I am recording for safety and documentation.",
-      "I am a witness and want to provide my information.",
-      "I do not answer questions about other people."
     ],
     "conditionals": [
       {
