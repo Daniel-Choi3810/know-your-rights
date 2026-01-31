@@ -47,6 +47,14 @@ export const RESOURCE_SECTIONS: readonly ResourceSectionData[] = [
         website: "https://www.ilrc.org/community-resources",
       },
       {
+        name: "National Immigrant Justice Center (NIJC)",
+        description:
+          "Know-your-rights guidance with practical steps for what to do during an ICE encounter.",
+        note: "Educational resource; not legal advice",
+        website:
+          "https://immigrantjustice.org/for-immigrants/know-your-rights/ice-encounter/",
+      },
+      {
         name: "United We Dream",
         description:
           "National immigrant youth-led network with know-your-rights guidance and support resources.",
