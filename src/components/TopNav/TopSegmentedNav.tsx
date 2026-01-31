@@ -89,7 +89,7 @@ export function TopSegmentedNav() {
                 onClick={() => go(tab.path)}
                 className={cn(
                   "flex-1 min-h-11 px-4 py-2 rounded-full",
-                  "flex items-center justify-center gap-2",
+                  "flex items-center justify-center gap-x-0.5",
                   "font-medium text-sm",
                   "select-none touch-manipulation",
                   // smoother: only animate what matters

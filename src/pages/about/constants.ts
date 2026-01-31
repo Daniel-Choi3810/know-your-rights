@@ -66,11 +66,11 @@ export const SOURCES: readonly SourceItem[] = [
   },
   {
     name: "Immigrant Legal Resource Center (ILRC)",
-    url: "https://www.ilrc.org/know-your-rights",
+    url: "https://www.ilrc.org/community-resources/know-your-rights",
   },
   {
-    name: "National Lawyers Guild",
-    url: "https://www.nlg.org/know-your-rights/",
+    name: "National Immigrant Justice Center (NIJC)",
+    url: "https://immigrantjustice.org/for-immigrants/know-your-rights/",
   },
 ] as const;
 

@@ -1,12 +1,12 @@
+import { Card } from "@/components/ui/card";
+import { useAccessibility } from "@/context/AccessibilityContext";
+import { useT } from "@/lib/i18n";
+import { getTextSizeClass } from "@/lib/textSize";
+import { cn } from "@/lib/utils";
 import {
   ExternalLink as ExternalLinkIcon,
   Phone as PhoneIcon,
 } from "lucide-react";
-import { Card } from "@/components/ui/card";
-import { useAccessibility } from "@/context/AccessibilityContext";
-import { getTextSizeClass } from "@/lib/textSize";
-import { cn } from "@/lib/utils";
-import { useT } from "@/lib/i18n";
 import type { ResourceItemData } from "../constants";
 
 interface ResourceCardProps extends ResourceItemData {}
@@ -92,17 +92,17 @@ export function ResourceCard({
             className={cn(
               "inline-flex items-center justify-center gap-2",
               "min-h-11 px-4 rounded-md",
-              "shadow-xs",
-              "border border-border/50 bg-transparent",
-              "text-primary font-medium",
+              // Primary filled style for Call button
+              "bg-primary text-primary-foreground font-medium",
+              "shadow-sm",
               "transition-colors motion-reduce:transition-none",
-              "hover:bg-primary/5 hover:border-primary/50",
+              "hover:bg-primary/90",
               "focus-visible:outline-none focus-visible:ring-2",
               "focus-visible:ring-primary focus-visible:ring-offset-2",
               captionClass,
             )}
           >
-            <ExternalLinkIcon className="h-4 w-4 text-primary" aria-hidden="true" />
+            <ExternalLinkIcon className="h-4 w-4" aria-hidden="true" />
             <span>{t("resources.website")}</span>
           </a>
         )}

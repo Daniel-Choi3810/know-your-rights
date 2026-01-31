@@ -3,24 +3,22 @@
     "id": "help-now",
     "items": [
       {
-        "name": "Legal Aid Society",
-        "description": "Free legal assistance for low-income individuals.",
-        "note": "Available 24/7",
-        "phone": "+1-555-0101",
-        "website": "https://example.com/legal-aid"
+        "name": "Immigrant Legal Resource Center (ILRC)",
+        "description": "National immigration organization with know-your-rights materials and community resources.",
+        "note": "May direct you to local support",
+        "website": "https://www.ilrc.org/community-resources"
       },
       {
-        "name": "Community Support Hotline",
-        "description": "Crisis support and referral services.",
-        "note": "Bilingual support",
-        "phone": "+1-555-0102",
-        "website": "https://example.com/support"
+        "name": "United We Dream",
+        "description": "National immigrant youth-led network with know-your-rights guidance and support resources.",
+        "note": "Start here if you need next steps",
+        "website": "https://unitedwedream.org/resources/know-your-rights/"
       },
       {
-        "name": "Local Rights Coalition",
-        "description": "Community organizing and emergency assistance.",
-        "phone": "+1-555-0103",
-        "website": "https://example.com/rights-coalition"
+        "name": "Immigration Advocates Network (IMMI)",
+        "description": "Plain-language immigration information to help you understand your options and what may happen next.",
+        "note": "Educational resource; not legal advice",
+        "website": "https://www.immi.org/en/Info/learning-center/"
       }
     ]
   },
@@ -28,21 +26,22 @@
     "id": "legal-orgs",
     "items": [
       {
-        "name": "National Civil Rights Bureau",
-        "description": "Research and policy on civil rights protections.",
-        "note": "National resource",
-        "website": "https://example.com/civil-rights"
+        "name": "AILA Lawyer Search",
+        "description": "Search for an immigration attorney through a national professional association directory.",
+        "note": "Use to find private attorneys",
+        "website": "https://www.ailalawyer.com/"
       },
       {
-        "name": "Constitutional Rights Center",
-        "description": "Education on constitutional protections.",
-        "website": "https://example.com/constitution-center"
+        "name": "National Immigration Legal Services Directory",
+        "description": "Search for nonprofit organizations that provide free or low-cost immigration legal services by location.",
+        "note": "Nationwide directory (nonprofit legal providers)",
+        "website": "https://www.immigrationadvocates.org/nonprofit/legaldirectory/"
       },
       {
-        "name": "Immigrant Rights Alliance",
-        "description": "Resources specific to immigration and rights.",
-        "note": "Multiple languages",
-        "website": "https://example.com/immigrant-rights"
+        "name": "CLINIC (Find Legal Help)",
+        "description": "Find immigration legal services through a nationwide network of nonprofit programs.",
+        "note": "Search by location",
+        "website": "https://www.cliniclegal.org/find-legal-help/affiliates/directory"
       }
     ]
   },
@@ -50,42 +49,28 @@
     "id": "prep",
     "items": [
       {
-        "name": "Rights Guide Archives",
-        "description": "Searchable database of detailed guides and FAQs.",
-        "website": "https://example.com/guides"
+        "name": "National Immigration Law Center (NILC)",
+        "description": "Know-your-rights guides and printable resources for immigrants and families.",
+        "note": "Good for preparation and sharing",
+        "website": "https://www.nilc.org/resources/"
       },
       {
-        "name": "Legal Literacy Project",
-        "description": "Free educational materials on law and rights.",
-        "website": "https://example.com/literacy"
+        "name": "Immigrant Defense Project",
+        "description": "Know-your-rights materials focused on ICE encounters and deportation-defense basics.",
+        "note": "Includes multilingual resources",
+        "website": "https://www.immigrantdefenseproject.org/know-your-rights-with-ice/"
       },
       {
-        "name": "Know Your Rights Workshops",
-        "description": "Find free workshops and community trainings.",
-        "website": "https://example.com/workshops"
-      }
-    ]
-  },
-  {
-    "id": "community",
-    "items": [
-      {
-        "name": "Neighborhood Action Network",
-        "description": "Local organizing and mutual aid programs.",
-        "phone": "+1-555-0104",
-        "website": "https://example.com/neighborhood-action"
+        "name": "ACLU Immigrants' Rights",
+        "description": "Know-your-rights information for immigrants, including what to do during common enforcement encounters.",
+        "note": "Educational resource",
+        "website": "https://www.aclu.org/know-your-rights/immigrants-rights"
       },
       {
-        "name": "Mental Health & Wellness Hub",
-        "description": "Counseling and wellness resources for processing trauma.",
-        "phone": "+1-555-0105",
-        "website": "https://example.com/wellness"
-      },
-      {
-        "name": "Community Bail Fund",
-        "description": "Support for people detained and unable to afford bail.",
-        "phone": "+1-555-0106",
-        "website": "https://example.com/bail-fund"
+        "name": "ACLU We Have Rights",
+        "description": "National campaign with practical steps for interacting with ICE (including mobile-friendly materials).",
+        "note": "Educational resource",
+        "website": "https://www.aclu.org/we-have-rights"
       }
     ]
   }
