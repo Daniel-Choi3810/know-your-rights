@@ -2,50 +2,60 @@
   "coreRights": [
     {
       "title": "Derecho a guardar silencio",
-      "description": "Tienes derecho a no responder preguntas. No mientas; simplemente guarda silencio."
+      "description": "No tienes que responder preguntas. Puedes guardar silencio o decir que ejerces tu derecho a guardar silencio.",
+      "amendments": ["5th", "14th"]
     },
     {
       "title": "Derecho a rechazar registros",
-      "description": "Puedes decir que no a registros de tu persona, hogar o veh\u00edculo sin una orden judicial."
+      "description": "Puedes decir no a registros de tu persona, hogar, tel\u00e9fono o veh\u00edculo si la polic\u00eda no tiene autoridad legal.",
+      "amendments": ["4th", "14th"]
     },
     {
       "title": "Derecho a un abogado",
-      "description": "Puedes solicitar un abogado en cualquier momento. No respondas preguntas hasta que uno est\u00e9 presente."
+      "description": "Puedes pedir un abogado en cualquier momento. No respondas preguntas hasta que un abogado est\u00e9 presente.",
+      "amendments": ["5th", "6th", "14th"]
     },
     {
-      "title": "Derecho a negar consentimiento",
-      "description": "Nunca des tu consentimiento. Di \"No doy mi consentimiento para registros\" clara y calmadamente."
+      "title": "Derecho a no dar consentimiento",
+      "description": "No est\u00e1s obligado a dar consentimiento para registros o interrogatorios. Dilo con claridad y calma.",
+      "amendments": ["4th", "5th"]
     },
     {
-      "title": "Derecho a conocer los cargos",
-      "description": "Tienes derecho a saber por qu\u00e9 est\u00e1s siendo detenido o arrestado."
+      "title": "Derecho a saber por qu\u00e9 te detienen",
+      "description": "Tienes derecho a preguntar por qu\u00e9 te est\u00e1n deteniendo o arrestando.",
+      "amendments": ["6th", "14th"]
     },
     {
-      "title": "Derecho a rechazar contacto",
-      "description": "Puedes pedir no ser interrogado sin tu abogado presente."
+      "title": "Derecho a irte si no est\u00e1s detenido",
+      "description": "Puedes preguntar: \"\u00bfEstoy libre para irme?\" Si la respuesta es s\u00ed, puedes irte con calma.",
+      "amendments": ["4th", "14th"]
     }
   ],
   "searchesAndWarrants": [
     {
-      "title": "Con orden judicial",
-      "description": "La polic\u00eda puede registrar si tiene una orden firmada por un juez."
+      "title": "Con una orden judicial",
+      "description": "La polic\u00eda puede registrar si tiene una orden v\u00e1lida firmada por un juez. Puedes pedir verla.",
+      "amendments": ["4th"]
     },
     {
-      "title": "Sin orden judicial",
-      "description": "La polic\u00eda necesita tu consentimiento o circunstancias especiales (emergencia, a simple vista)."
+      "title": "Sin una orden judicial",
+      "description": "Por lo general, la polic\u00eda necesita tu consentimiento o circunstancias legales espec\u00edficas, como una emergencia.",
+      "amendments": ["4th", "14th"]
     },
     {
-      "title": "Durante paradas de tr\u00e1fico",
-      "description": "La polic\u00eda solo puede registrar tu veh\u00edculo si tiene tu consentimiento o causa probable."
+      "title": "Durante una parada de tr\u00e1fico",
+      "description": "La polic\u00eda puede registrar un veh\u00edculo con tu consentimiento, causa probable o excepciones legales.",
+      "amendments": ["4th", "14th"]
     },
     {
       "title": "Tu hogar",
-      "description": "Tu hogar tiene la mayor protecci\u00f3n\u2014la polic\u00eda casi siempre necesita una orden judicial."
+      "description": "Tu hogar tiene la mayor protecci\u00f3n. La polic\u00eda normalmente necesita una orden o tu consentimiento para entrar.",
+      "amendments": ["4th", "14th"]
     }
   ],
   "reminders": [
-    "Mant\u00e9n la calma y habla claramente. No resistas f\u00edsicamente.",
-    "Mant\u00e9n tus manos visibles en todo momento.",
-    "Nunca mientas a la polic\u00eda; usa el silencio en su lugar."
+    "Mant\u00e9n la calma y habla con claridad. No te resistas f\u00edsicamente.",
+    "Mant\u00e9n las manos visibles y sigue instrucciones legales.",
+    "No mientas. El silencio es tu derecho."
   ]
 }

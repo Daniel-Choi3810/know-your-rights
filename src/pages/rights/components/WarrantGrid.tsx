@@ -1,10 +1,11 @@
-import { Lock } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { useAccessibility } from "@/context/AccessibilityContext";
+import { useT } from "@/lib/i18n";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
-import { useT } from "@/lib/i18n";
+import { Lock } from "lucide-react";
 import type { RightItem } from "../constants";
+import { AmendmentsBadge } from "./AmendmentsBadge";
 
 interface WarrantGridProps {
   items: readonly RightItem[];
@@ -43,6 +44,10 @@ export function WarrantGrid({ items }: WarrantGridProps) {
               <h3 className={cn("font-semibold text-foreground", bodyClass)}>
                 {item.title}
               </h3>
+              <AmendmentsBadge
+                amendments={item.amendments}
+                className="my-2 shrink-0"
+              />
               <p className={cn("text-muted-foreground", captionClass)}>
                 {item.description}
               </p>

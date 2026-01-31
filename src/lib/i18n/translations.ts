@@ -93,6 +93,8 @@ const en = {
   "rights.searchesWarrants": "Searches & Warrants",
   "rights.rememberThis": "Remember This",
   "rights.moreHelp": "More help",
+  "rights.amendment": "Amendment",
+  "rights.amendments": "Amendments",
 
   // Resources
   "resources.title": "Resources",
@@ -249,6 +251,8 @@ const es: Record<keyof typeof en, string> = {
   "rights.searchesWarrants": "Registros y \u00f3rdenes judiciales",
   "rights.rememberThis": "Recuerda esto",
   "rights.moreHelp": "M\u00e1s ayuda",
+  "rights.amendment": "Enmienda",
+  "rights.amendments": "Enmiendas",
 
   "resources.title": "Recursos",
   "resources.intro.title": "Ayuda e informaci\u00f3n confiable",
