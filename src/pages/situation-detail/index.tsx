@@ -1,8 +1,9 @@
 import { useRoute } from "preact-iso";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { PageLayout } from "@/components/Layout/PageLayout";
 import { SecondaryPageHeader } from "@/components/SecondaryPageHeader";
+import { useLanguage } from "@/context/LanguageContext";
 import { useBackNavigate } from "@/lib/hooks/useBackNavigate";
 import { useSituations } from "@/lib/hooks/useContent";
 import { useNavigate } from "@/lib/hooks/useNavigate";
@@ -15,27 +16,44 @@ import {
   ConditionalAccordion,
   ScriptCards,
 } from "./components";
+import { resolveSituation } from "./resolveSituation";
 
 export function SituationDetailPage() {
   const { params } = useRoute();
   const { go } = useNavigate();
-  const handleBack = useBackNavigate();
-  const t = useT();
-  const situations = useSituations();
-  const situationId = params.id;
-  const situation = situationId ? situations[situationId] : null;
+  const { lang } = useLanguage();
 
-  if (!situation) {
-    return <NotFoundPage />;
-  }
+  const t = useT();
+  const handleBack = useBackNavigate();
+  const situations = useSituations();
+
+  const situationId = params.id ?? "";
+
+  const resolved = useMemo(
+    () => resolveSituation(situations, situationId, lang),
+    [situations, situationId],
+  );
 
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
   const [copiedScript, setCopiedScript] = useState<string | null>(null);
 
-  // Reset checklist when situation changes
+  // Reset checklist when situation (or alias) changes
   useEffect(() => {
     setCheckedItems({});
   }, [situationId]);
+
+  // Clear copied state after delay
+  useEffect(() => {
+    if (!copiedScript) return;
+    const timer = setTimeout(() => setCopiedScript(null), 2000);
+    return () => clearTimeout(timer);
+  }, [copiedScript]);
+
+  if (!resolved) {
+    return <NotFoundPage />;
+  }
+
+  const { situation, title, note } = resolved;
 
   const handleToggleChecklistItem = (key: string) => {
     setCheckedItems((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -48,7 +66,6 @@ export function SituationDetailPage() {
       // Clipboard API not available
     }
     setCopiedScript(script);
-    setTimeout(() => setCopiedScript(null), 2000);
   };
 
   const handleMoreDetails = () => {
@@ -58,12 +75,6 @@ export function SituationDetailPage() {
   const handleEmergencyChecklist = () => {
     go(ROUTES.rights);
   };
-
-  useEffect(() => {
-    if (!copiedScript) return;
-    const timer = setTimeout(() => setCopiedScript(null), 2000);
-    return () => clearTimeout(timer);
-  }, [copiedScript]);
 
   return (
     <PageLayout>
@@ -75,7 +86,7 @@ export function SituationDetailPage() {
             checkedItems={checkedItems}
             onToggle={handleToggleChecklistItem}
             situationId={situationId}
-            situationTitle={situation.title}
+            situationTitle={title}
           />
           <ScriptCards
             scripts={situation.scripts}
