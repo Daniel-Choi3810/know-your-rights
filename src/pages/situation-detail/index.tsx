@@ -9,6 +9,7 @@ import { useSituations } from "@/lib/hooks/useContent";
 import { useNavigate } from "@/lib/hooks/useNavigate";
 import { useT } from "@/lib/i18n";
 import { ROUTES } from "@/lib/routes";
+import { SCRIPTS_BY_SITUATION_ID } from "@/lib/scripts";
 import { NotFoundPage } from "../_404";
 import {
   ActionButtons,
@@ -55,6 +56,8 @@ export function SituationDetailPage() {
 
   const { situation, title, note } = resolved;
 
+  const scripts = SCRIPTS_BY_SITUATION_ID[resolved.canonicalId];
+
   const handleToggleChecklistItem = (key: string) => {
     setCheckedItems((prev) => ({ ...prev, [key]: !prev[key] }));
   };
@@ -89,7 +92,7 @@ export function SituationDetailPage() {
             situationTitle={title}
           />
           <ScriptCards
-            scripts={situation.scripts}
+            scripts={scripts}
             copiedScript={copiedScript}
             onCopy={handleCopyScript}
           />

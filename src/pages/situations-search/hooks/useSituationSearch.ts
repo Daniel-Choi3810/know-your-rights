@@ -1,5 +1,6 @@
 import type { SituationsContent } from "@/lib/content";
 import { useT } from "@/lib/i18n";
+import { CONTEXT_TO_CANONICAL, SCRIPTS_BY_SITUATION_ID } from "@/lib/scripts";
 import { useMemo } from "preact/hooks";
 import type {
   SituationContext,
@@ -122,11 +123,11 @@ export function useSituationSearch(
           }
 
           // Check scripts
-          if (
-            situation.scripts.some((script) =>
-              script.toLowerCase().includes(query),
-            )
-          ) {
+          const canonicalId = CONTEXT_TO_CANONICAL[situation.context];
+          const scripts = canonicalId
+            ? SCRIPTS_BY_SITUATION_ID[canonicalId]
+            : [];
+          if (scripts.some((script) => script.toLowerCase().includes(query))) {
             return true;
           }
 
