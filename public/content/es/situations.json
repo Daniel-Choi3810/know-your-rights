@@ -54,13 +54,6 @@
           "Marcador de posici\u00f3n"
         ]
       }
-    ],
-    "rights": [
-      "Marcador de derechos",
-      "Marcador de derechos",
-      "Marcador de derechos",
-      "Marcador de derechos",
-      "Marcador de derechos"
     ]
   },
   "public": {
@@ -95,8 +88,7 @@
           "Marcador de posici\u00f3n"
         ]
       }
-    ],
-    "rights": ["Marcador de derechos", "Marcador de derechos"]
+    ]
   },
   "work": {
     "title": "En el trabajo",
@@ -123,8 +115,7 @@
           "Marcador de posici\u00f3n"
         ]
       }
-    ],
-    "rights": ["Marcador de derechos", "Marcador de derechos"]
+    ]
   },
   "vehicle": {
     "title": "En un veh\u00edculo",
@@ -158,8 +149,7 @@
           "Marcador de posici\u00f3n"
         ]
       }
-    ],
-    "rights": ["Marcador de derechos", "Marcador de derechos"]
+    ]
   },
   "detained": {
     "title": "Detenido o en custodia",
@@ -192,8 +182,7 @@
           "Marcador de posici\u00f3n"
         ]
       }
-    ],
-    "rights": ["Marcador de derechos", "Marcador de derechos"]
+    ]
   },
   "help": {
     "title": "Ayudando a alguien",
@@ -218,7 +207,6 @@
           "Marcador de posici\u00f3n"
         ]
       }
-    ],
-    "rights": ["Marcador de derechos", "Marcador de derechos"]
+    ]
   }
 }

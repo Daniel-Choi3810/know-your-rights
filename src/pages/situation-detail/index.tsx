@@ -13,7 +13,6 @@ import {
   ActionButtons,
   Checklist,
   ConditionalAccordion,
-  RightsSection,
   ScriptCards,
 } from "./components";
 
@@ -84,7 +83,6 @@ export function SituationDetailPage() {
             onCopy={handleCopyScript}
           />
           <ConditionalAccordion conditionals={situation.conditionals} />
-          <RightsSection rights={situation.rights} />
           <ActionButtons
             onMoreDetails={handleMoreDetails}
             onEmergencyChecklist={handleEmergencyChecklist}
