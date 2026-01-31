@@ -1,14 +1,22 @@
-import { useMemo } from "preact/hooks";
-import { SITUATION_CONTEXT_KEYS } from "../../situation-detail/types";
-import type { SituationData, SituationContext } from "../../situation-detail/types";
 import type { SituationsContent } from "@/lib/content";
 import { useT } from "@/lib/i18n";
+import { useMemo } from "preact/hooks";
+import type {
+  SituationContext,
+  SituationData,
+} from "../../situation-detail/types";
+import { SITUATION_CONTEXT_KEYS } from "../../situation-detail/types";
 
 interface UseSituationSearchResult {
-  filteredSituations: Record<string, SituationData[]>;
+  filteredSituations: Record<string, SituationHit[]>;
   hasResults: boolean;
   totalResults: number;
 }
+
+type SituationHit = {
+  id: string;
+  situation: SituationData;
+};
 
 /**
  * Simple synonyms map to improve search matching.
@@ -58,13 +66,13 @@ export function useSituationSearch(
   const t = useT();
   const situationsByContext = useMemo(() => {
     if (!situationsData) return {};
-    const grouped: Record<string, SituationData[]> = {};
-    Object.values(situationsData).forEach((situation) => {
-      if (!grouped[situation.context]) {
-        grouped[situation.context] = [];
-      }
-      grouped[situation.context].push(situation);
+    const grouped: Record<string, SituationHit[]> = {};
+
+    Object.entries(situationsData).forEach(([id, situation]) => {
+      if (!grouped[situation.context]) grouped[situation.context] = [];
+      grouped[situation.context].push({ id, situation });
     });
+
     return grouped;
   }, [situationsData]);
 
@@ -72,7 +80,7 @@ export function useSituationSearch(
     // Step 1: apply context filters (OR logic)
     let base = situationsByContext;
     if (activeFilters && activeFilters.size > 0) {
-      const contextFiltered: Record<string, SituationData[]> = {};
+      const contextFiltered: Record<string, SituationHit[]> = {};
       for (const [context, situations] of Object.entries(base)) {
         if (activeFilters.has(context as SituationContext)) {
           contextFiltered[context] = situations;
@@ -89,17 +97,18 @@ export function useSituationSearch(
 
     const baseQuery = trimmedQuery.toLowerCase();
     const queries = expandQuery(baseQuery);
-    const filtered: Record<string, SituationData[]> = {};
+    const filtered: Record<string, SituationHit[]> = {};
 
-    Object.entries(base).forEach(([context, situations]) => {
-      const matches = situations.filter((situation) => {
+    Object.entries(base).forEach(([context, hits]) => {
+      const matches = hits.filter(({ situation }) => {
         // Check if any query variant matches
         return queries.some((query) => {
           // Check title
           if (situation.title.toLowerCase().includes(query)) return true;
 
           // Check context label
-          const contextKey = SITUATION_CONTEXT_KEYS[context as SituationContext];
+          const contextKey =
+            SITUATION_CONTEXT_KEYS[context as SituationContext];
           const contextLabel = contextKey ? t(contextKey) : undefined;
           if (contextLabel?.toLowerCase().includes(query)) return true;
 

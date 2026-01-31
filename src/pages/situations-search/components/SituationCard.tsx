@@ -5,11 +5,10 @@ import { ChevronRight } from "lucide-react";
 
 interface SituationCardProps {
   title: string;
-  preview: string;
   onClick: () => void;
 }
 
-export function SituationCard({ title, preview, onClick }: SituationCardProps) {
+export function SituationCard({ title, onClick }: SituationCardProps) {
   const { largeTextMode } = useAccessibility();
   const bodyClass = getTextSizeClass("body", largeTextMode);
 
@@ -18,7 +17,7 @@ export function SituationCard({ title, preview, onClick }: SituationCardProps) {
       type="button"
       onClick={onClick}
       className={cn(
-        "w-full text-left p-4 rounded-lg shadow-gray-300 shadow-lg",
+        "w-full text-left p-6 rounded-lg shadow-gray-300 shadow-lg",
         "border border-gray-300 bg-card",
         "transition-all motion-reduce:transition-none",
         "hover:bg-muted hover:border-primary/50",
@@ -39,9 +38,6 @@ export function SituationCard({ title, preview, onClick }: SituationCardProps) {
             )}
           >
             {title}
-          </p>
-          <p className="text-muted-foreground mt-1 text-sm line-clamp-1">
-            {preview}
           </p>
         </div>
         <ChevronRight className="w-4 h-4 text-muted-foreground/60" />
