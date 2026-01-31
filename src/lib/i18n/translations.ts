@@ -144,15 +144,15 @@ const en = {
 
   // Resource section titles & helpers
   "resources.section.helpNow.title": "Get Help Now",
-  "resources.section.helpNow.helper": "Immediate legal or community support.",
-  "resources.section.legalOrgs.title": "Legal & Community Organizations",
+  "resources.section.helpNow.helper":
+    "Nationwide organizations that can guide you to help.",
+  "resources.section.legalOrgs.title":
+    "Find Immigration Legal Help (By Location)",
   "resources.section.legalOrgs.helper":
-    "Trusted groups offering legal information and assistance.",
-  "resources.section.prep.title": "Preparation",
-  "resources.section.prep.helper": "Learn more when you have time.",
-  "resources.section.community.title": "Community & Support",
-  "resources.section.community.helper":
-    "Community groups, mutual aid, and support organizations.",
+    "Trusted directories to find qualified legal help where you live.",
+  "resources.section.prep.title": "Prepare & Learn Your Rights",
+  "resources.section.prep.helper":
+    "Educational resources to understand and prepare for your rights.",
 
   // 404
   "notFound.title": "We can\u2019t find that page",
@@ -297,15 +297,14 @@ const es: Record<keyof typeof en, string> = {
     "Solo configuraciones de accesibilidad almacenadas localmente en tu dispositivo.",
 
   "resources.section.helpNow.title": "Obt\u00e9n ayuda ahora",
-  "resources.section.helpNow.helper": "Legal o comunitario inmediato.",
-  "resources.section.legalOrgs.title": "Organizaciones legales y comunitarias",
+  "resources.section.helpNow.helper":
+    "Organizaciones nacionales que pueden ofrecer información general o ayudarte a encontrar apoyo legal.",
+  "resources.section.legalOrgs.title": "Encuentra ayuda legal de inmigración",
   "resources.section.legalOrgs.helper":
-    "Grupos confiables que ofrecen informaci\u00f3n y asistencia legal.",
-  "resources.section.prep.title": "Preparaci\u00f3n",
-  "resources.section.prep.helper": "Aprende m\u00e1s cuando tengas tiempo.",
-  "resources.section.community.title": "Comunidad y apoyo",
-  "resources.section.community.helper":
-    "Grupos comunitarios, ayuda mutua y organizaciones de apoyo.",
+    "Directorios confiables para buscar abogados y organizaciones legales en tu área.",
+  "resources.section.prep.title": "Prepárate y conoce tus derechos",
+  "resources.section.prep.helper":
+    "Recursos educativos para entender tus derechos y prepararte con anticipación.",
 
   "notFound.title": "No encontramos esa p\u00e1gina",
   "notFound.description": "El enlace puede estar desactualizado o incompleto.",
