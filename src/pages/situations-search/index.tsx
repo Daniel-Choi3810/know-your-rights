@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { useCallback, useMemo, useState } from "preact/hooks";
 import type { SituationContext } from "../situation-detail/types";
 
+import { useLanguage } from "@/context/LanguageContext";
 import { useSituations } from "@/lib/hooks/useContent";
 import {
   EmptyState,
@@ -15,6 +16,7 @@ import {
   SituationCard,
 } from "./components";
 import { useSituationSearch } from "./hooks/useSituationSearch";
+import { withAliasesForSearch } from "./withAliasesForSearch";
 
 export default function SituationsSearchPage() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -25,19 +27,29 @@ export default function SituationsSearchPage() {
   const t = useT();
   const headingClass = getTextSizeClass("heading");
   const captionClass = getTextSizeClass("caption");
+  const { lang } = useLanguage();
   const situations = useSituations();
+
+  const normalizedLang = (lang ?? "en").toLowerCase().startsWith("es")
+    ? "es"
+    : "en";
+
+  const situationsForSearch = useMemo(
+    () => withAliasesForSearch(situations, normalizedLang),
+    [situations, lang],
+  );
 
   const situationIdByTitle = useMemo(() => {
     const mapping: Record<string, string> = {};
-    Object.entries(situations).forEach(([id, data]) => {
+    Object.entries(situationsForSearch).forEach(([id, data]) => {
       mapping[data.title] = id;
     });
     return mapping;
-  }, [situations]);
+  }, [situationsForSearch]);
 
   const { filteredSituations, hasResults, totalResults } = useSituationSearch(
     searchQuery,
-    situations,
+    situationsForSearch,
     activeFilters,
   );
 
@@ -121,14 +133,13 @@ export default function SituationsSearchPage() {
             <div className="space-y-3">
               {Object.values(filteredSituations)
                 .flat()
-                .map((situation) => {
-                  const situationId = situationIdByTitle[situation.title] ?? "";
+                .map(({ id, situation }) => {
                   return (
                     <SituationCard
-                      key={situationId}
+                      key={id}
                       title={situation.title}
-                      preview={situation.checklist[0] ?? ""}
-                      onClick={() => handleSituationSelect(situationId)}
+                      // preview={situation.checklist[0] ?? ""}
+                      onClick={() => handleSituationSelect(id)}
                     />
                   );
                 })}
