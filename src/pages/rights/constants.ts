@@ -1,8 +1,6 @@
-export interface RightItem {
-  title: string;
-  description: string;
-  amendments: readonly string[];
-}
+import type { RightItem } from "@/lib/content";
+
+export type { RightItem };
 
 export const CORE_RIGHTS: readonly RightItem[] = [
   {
