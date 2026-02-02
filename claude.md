@@ -65,9 +65,10 @@ src/
 │   │   ├── constants.ts # Pre-computed SITUATIONS_BY_CONTEXT, icons
 │   │   └── index.tsx
 │   ├── situation-detail/ # Individual situation view
-│   │   ├── components/  # Checklist, ScriptCards, RightsSection, etc.
-│   │   ├── hooks/       # useCopyToClipboard
-│   │   ├── types.ts     # SituationData, SituationContext types
+│   │   ├── components/  # Checklist, InlineScriptReveal, ConditionalAccordion, ActionButtons
+│   │   ├── buildInlineFlow.ts # Normalises ChecklistStep[] → InlineFlowStep[]
+│   │   ├── types.ts     # StepItem, ChecklistStep, ConditionalItem, SituationData, InlineFlowStep
+│   │   ├── constants.ts # Inline fallback situation data
 │   │   └── index.tsx
 │   ├── quick-rights/    # Condensed rights reference
 │   │   ├── components/  # RightsList, WarrantGrid, RememberCard
@@ -199,37 +200,99 @@ const captionClass = getTextSizeClass("caption");
 
 ## Content Schema
 
-### Situation JSON Structure
+### Situation Data Types
+
+Defined in `src/pages/situation-detail/types.ts`:
 
 ```typescript
-interface Situation {
-  id: string;
-  title: string;
-  summary: string;
-  tags: string[]; // e.g., "door", "workplace", "traffic-stop", "detention"
-  urgencyLevel: "low" | "medium" | "high";
-  steps: {
-    short: string; // "Stay calm. Don't open the door."
-    details?: string; // Expandable explanation
-    script?: string; // Exact words to say
-  }[];
-  scripts: {
-    phrase: string;
-    context?: string;
-  }[];
-  donts: string[];
-  branches?: {
-    condition: string;
-    steps: Situation["steps"];
-  }[];
-  resources: {
-    type: "hotline" | "organization" | "preparation";
-    name: string;
-    value: string;
-  }[];
-  lastReviewed: string; // ISO date
-  jurisdictionNote?: string;
+/** A single bullet-point inside a conditional or checklist step. */
+interface StepItem {
+  text: string;
+  script?: string; // 0 or 1 "exact words" phrase — key into SCRIPT_REGISTRY
 }
+
+/** A checklist step that may carry an inline script and/or conditional branches. */
+interface ChecklistStep extends StepItem {
+  conditionals?: ConditionalItem[]; // 0 to many conditional branches
+}
+
+interface ConditionalItem {
+  heading: string;
+  steps: StepItem[]; // each bullet can have its own optional script
+  children?: ConditionalItem[]; // max nesting depth = 2
+}
+
+interface SituationData {
+  title: string;
+  checklist: ChecklistStep[];
+  context: SituationContext; // "home" | "public" | "vehicle" | "work" | "custody" | "witness"
+}
+```
+
+### Situation JSON Structure
+
+Each situation in `public/content/{lang}/situations.json` and `src/pages/situation-detail/constants.ts` follows this shape:
+
+```jsonc
+{
+  "door": {
+    "title": "Someone at the door",
+    "context": "home",
+    "checklist": [
+      { "text": "Plain step with no extras" },
+      {
+        "text": "Step with exact words to say",
+        "script": "I do not consent to a search."
+      },
+      {
+        "text": "Step with script and conditionals",
+        "script": "I want to see your warrant.",
+        "conditionals": [
+          {
+            "heading": "If they say they have a warrant",
+            "steps": [
+              { "text": "Plain bullet" },
+              { "text": "Bullet with script", "script": "I want to speak to a lawyer." }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+### Script Registry
+
+All `script` values must be keys in `SCRIPT_REGISTRY` (`src/lib/scripts.ts`). The registry maps English phrases to Spanish meanings for i18n display:
+
+```typescript
+export const SCRIPT_REGISTRY = {
+  "I do not consent to a search.": {
+    esMeaning: "No doy mi consentimiento para que registren.",
+  },
+  // ... more phrases
+} as const;
+```
+
+To add a new script phrase: register it in `SCRIPT_REGISTRY` with its `esMeaning`, then reference it by exact string in the checklist step's `script` field.
+
+### Editing Situation Content
+
+To update situation content, edit these three files in sync:
+
+1. `src/pages/situation-detail/constants.ts` — inline TypeScript fallback
+2. `public/content/en/situations.json` — English JSON (precached by SW)
+3. `public/content/es/situations.json` — Spanish JSON (precached by SW, `script` values stay in English as SCRIPT_REGISTRY keys)
+
+### Data Flow
+
+```
+JSON / constants.ts (ChecklistStep[])
+    → buildInlineFlow() (normalizes → InlineFlowStep[])
+        → Checklist (renders numbered steps)
+            → InlineScriptReveal (collapsible "Show exact words" per step)
+            → ConditionalAccordion (expandable branches, each with its own script toggle)
 ```
 
 ## Key Components
@@ -246,10 +309,9 @@ interface Situation {
 | `SituationGroup`       | Groups situations by context with icon    | ✅ Done |
 | `SearchBar`            | Sticky search with clear button           | ✅ Done |
 | `EmptyState`           | No results with suggestions               | ✅ Done |
-| `Checklist`            | Numbered step checklist with checkboxes   | ✅ Done |
-| `ScriptCards`          | Tappable copy cards for phrases           | ✅ Done |
-| `RightsSection`        | Collapsible rights reference              | ✅ Done |
-| `ConditionalAccordion` | Expandable conditional branches           | ✅ Done |
+| `Checklist`            | Inline flow: numbered steps + scripts + conditionals | ✅ Done |
+| `InlineScriptReveal`   | Collapsible "Show exact words" per step   | ✅ Done |
+| `ConditionalAccordion` | Expandable conditional branches with per-step script toggle | ✅ Done |
 | `ActionButtons`        | Emergency hotline + share buttons         | ✅ Done |
 | `RightsList`           | Core rights list with dividers            | ✅ Done |
 | `WarrantGrid`          | 2-column search/warrant cards             | ✅ Done |
@@ -289,12 +351,16 @@ interface Situation {
 
 ### Situation Detail (`/situations/:id`)
 
-- **Header**: Back button, title, share action
-- **Checklist**: Numbered steps with checkable items, visual feedback on completion
-- **Scripts**: Full-card tappable copy with "Tap to copy" hint, success animation
-- **Rights Reference**: Collapsible section with don'ts list
-- **Conditionals**: Accordion for branching situations
-- **Action Buttons**: Emergency hotline + share buttons at bottom
+- **Header**: Back button, title
+- **Inline Flow Checklist**: Single unified list combining steps, scripts, and conditionals:
+  - Numbered steps with checkable items and visual feedback on completion
+  - Steps with inline content (script and/or conditionals) get a card border; plain steps have no border
+  - Each step can have 0-1 "exact words" script, revealed via collapsible "Show exact words" toggle
+  - Each step can have 0-many conditional branches rendered as inline accordions (single-open sibling behavior)
+  - Conditional branch bullets can also have per-step scripts, toggled via their own "Show exact words" button
+  - Scripts are tap-to-copy with clipboard feedback and Spanish meaning display
+- **Remember Card**: Key reminders at bottom
+- **Action Buttons**: Resources + quick rights + back buttons at bottom
 
 ### Quick Rights (`/quick-rights`)
 

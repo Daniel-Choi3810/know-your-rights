@@ -1,6 +1,6 @@
 import type { SituationsContent } from "@/lib/content";
 import { useT } from "@/lib/i18n";
-import { CONTEXT_TO_CANONICAL, SCRIPTS_BY_SITUATION_ID } from "@/lib/scripts";
+import type { ChecklistStep } from "../../situation-detail/types";
 import { useMemo } from "preact/hooks";
 import type {
   SituationContext,
@@ -53,6 +53,29 @@ function expandQuery(query: string): string[] {
     queries.push(...synonyms);
   }
   return queries;
+}
+
+/**
+ * Check whether a checklist step (including its script and conditionals)
+ * matches the given search query.
+ */
+function matchStep(step: ChecklistStep, query: string): boolean {
+  if (step.text.toLowerCase().includes(query)) return true;
+  if (step.script?.toLowerCase().includes(query)) return true;
+  if (
+    step.conditionals?.some(
+      (cond) =>
+        cond.heading.toLowerCase().includes(query) ||
+        cond.steps.some(
+          (s) =>
+            s.text.toLowerCase().includes(query) ||
+            s.script?.toLowerCase().includes(query),
+        ),
+    )
+  ) {
+    return true;
+  }
+  return false;
 }
 
 /**
@@ -113,32 +136,8 @@ export function useSituationSearch(
           const contextLabel = contextKey ? t(contextKey) : undefined;
           if (contextLabel?.toLowerCase().includes(query)) return true;
 
-          // Check checklist items
-          if (
-            situation.checklist.some((item) =>
-              item.toLowerCase().includes(query),
-            )
-          ) {
-            return true;
-          }
-
-          // Check scripts
-          const canonicalId = CONTEXT_TO_CANONICAL[situation.context];
-          const scripts = canonicalId
-            ? SCRIPTS_BY_SITUATION_ID[canonicalId]
-            : [];
-          if (scripts.some((script) => script.toLowerCase().includes(query))) {
-            return true;
-          }
-
-          // Check conditionals headings and steps
-          if (
-            situation.conditionals.some(
-              (cond) =>
-                cond.heading.toLowerCase().includes(query) ||
-                cond.steps.some((step) => step.toLowerCase().includes(query)),
-            )
-          ) {
+          // Check checklist items (text, scripts, and conditionals are per-step)
+          if (situation.checklist.some((step) => matchStep(step, query))) {
             return true;
           }
 

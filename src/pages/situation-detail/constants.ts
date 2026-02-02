@@ -5,82 +5,84 @@ export const SITUATION_DATA: Record<string, SituationData> = {
     title: "Someone at the door",
     context: "home",
     checklist: [
-      "Step 1 placeholder",
-      "Step 2 placeholder",
-      "Step 3 placeholder",
-      "Step 4 placeholder",
-      "Step 5 placeholder",
-      "Step 6 placeholder",
-    ],
-    scripts: [
-      "I do not consent to a search.",
-      "I want to speak to a lawyer.",
-      "Am I free to go?",
-      "I do not answer questions without my lawyer present.",
-      "I want to see your warrant.",
-    ],
-    conditionals: [
+      { text: "Step 1 placeholder" },
       {
-        heading: "If they say they have a warrant",
-        steps: [
-          "Step placeholder",
-          "Step placeholder",
-          "Step placeholder",
-          "Step placeholder",
-        ],
+        text: "Step 2 placeholder",
+        script: "I do not consent to a search.",
       },
       {
-        heading: "If they ask for permission to enter",
-        steps: [
-          "Step placeholder",
-          "Step placeholder",
-          "Step placeholder",
-          "Step placeholder",
+        text: "Step 3 placeholder",
+        script: "I want to see your warrant.",
+        conditionals: [
+          {
+            heading: "If they say they have a warrant",
+            steps: [
+              { text: "Step placeholder" },
+              { text: "Step placeholder" },
+              { text: "Step placeholder" },
+              { text: "Step placeholder" },
+            ],
+          },
+          {
+            heading: "If they ask for permission to enter",
+            steps: [
+              { text: "Step placeholder", script: "I do not consent to a search." },
+              { text: "Step placeholder" },
+              { text: "Step placeholder" },
+            ],
+          },
+          {
+            heading: "If they arrest you",
+            steps: [
+              { text: "Step placeholder" },
+              { text: "Step placeholder", script: "I want to speak to a lawyer." },
+              { text: "Step placeholder" },
+            ],
+          },
         ],
       },
+      { text: "Step 4 placeholder" },
       {
-        heading: "If they want to search you or your belongings",
-        steps: [
-          "Step placeholder",
-          "Step placeholder",
-          "Step placeholder",
-          "Step placeholder",
-        ],
+        text: "Step 5 placeholder",
+        script: "I want to speak to a lawyer.",
       },
-      {
-        heading: "If they arrest you",
-        steps: [
-          "Step placeholder",
-          "Step placeholder",
-          "Step placeholder",
-          "Step placeholder",
-        ],
-      },
+      { text: "Step 6 placeholder" },
     ],
   },
   public: {
     title: "Stopped in public",
     context: "public",
     checklist: [
-      "Step placeholder",
-      "Step placeholder",
-      "Step placeholder",
-      "Step placeholder",
-    ],
-    scripts: [
-      "I do not answer questions without my lawyer.",
-      "I do not consent to a search.",
-      "Am I free to leave?",
-      "I want to speak to a lawyer.",
-    ],
-    conditionals: [
+      { text: "Step placeholder" },
       {
-        heading: "If asked for identification",
-        steps: ["Step placeholder", "Step placeholder", "Step placeholder"],
+        text: "Step placeholder",
+        script: "Am I free to leave?",
       },
       {
-        heading: "If they ask to search you",
-        steps: ["Step placeholder", "Step placeholder", "Step placeholder"],
+        text: "Step placeholder",
+        script: "I do not consent to a search.",
+        conditionals: [
+          {
+            heading: "If asked for identification",
+            steps: [
+              { text: "Step placeholder" },
+              { text: "Step placeholder" },
+              { text: "Step placeholder" },
+            ],
+          },
+          {
+            heading: "If they ask to search you",
+            steps: [
+              { text: "Step placeholder", script: "I do not consent to a search." },
+              { text: "Step placeholder" },
+              { text: "Step placeholder" },
+            ],
+          },
+        ],
+      },
+      {
+        text: "Step placeholder",
+        script: "I want to speak to a lawyer.",
       },
     ],
   },
@@ -88,26 +90,28 @@ export const SITUATION_DATA: Record<string, SituationData> = {
     title: "At work",
     context: "work",
     checklist: [
-      "Step placeholder",
-      "Step placeholder",
-      "Step placeholder",
-      "Step placeholder",
-    ],
-    scripts: [
-      "I want to file a formal complaint about this.",
-      "I need reasonable accommodations for my disability.",
-      "I want to speak with a union representative.",
-      "I want this conversation documented.",
-    ],
-    conditionals: [
+      { text: "Step placeholder" },
       {
-        heading: "If you face discrimination",
-        steps: [
-          "Step placeholder",
-          "Step placeholder",
-          "Step placeholder",
-          "Step placeholder",
+        text: "Step placeholder",
+        script: "I am exercising my right to remain silent.",
+      },
+      {
+        text: "Step placeholder",
+        conditionals: [
+          {
+            heading: "If you face discrimination",
+            steps: [
+              { text: "Step placeholder" },
+              { text: "Step placeholder" },
+              { text: "Step placeholder" },
+              { text: "Step placeholder" },
+            ],
+          },
         ],
+      },
+      {
+        text: "Step placeholder",
+        script: "I want to speak to a lawyer.",
       },
     ],
   },
@@ -115,25 +119,36 @@ export const SITUATION_DATA: Record<string, SituationData> = {
     title: "In a vehicle",
     context: "vehicle",
     checklist: [
-      "Step placeholder",
-      "Step placeholder",
-      "Step placeholder",
-      "Step placeholder",
-    ],
-    scripts: [
-      "I do not consent to a search.",
-      "I want to speak to a lawyer.",
-      "I do not answer questions about where I am going.",
-      "Am I free to go?",
-    ],
-    conditionals: [
+      { text: "Step placeholder" },
       {
-        heading: "If asked to step out of the vehicle",
-        steps: ["Step placeholder", "Step placeholder", "Step placeholder"],
+        text: "Step placeholder",
+        script: "I do not consent to a search.",
       },
       {
-        heading: "If they ask to search your vehicle",
-        steps: ["Step placeholder", "Step placeholder", "Step placeholder"],
+        text: "Step placeholder",
+        script: "Am I free to leave?",
+        conditionals: [
+          {
+            heading: "If asked to step out of the vehicle",
+            steps: [
+              { text: "Step placeholder" },
+              { text: "Step placeholder" },
+              { text: "Step placeholder" },
+            ],
+          },
+          {
+            heading: "If they ask to search your vehicle",
+            steps: [
+              { text: "Step placeholder", script: "I do not consent to a search." },
+              { text: "Step placeholder" },
+              { text: "Step placeholder" },
+            ],
+          },
+        ],
+      },
+      {
+        text: "Step placeholder",
+        script: "I want to speak to a lawyer.",
       },
     ],
   },
@@ -141,24 +156,36 @@ export const SITUATION_DATA: Record<string, SituationData> = {
     title: "Detained or in custody",
     context: "custody",
     checklist: [
-      "Step placeholder",
-      "Step placeholder",
-      "Step placeholder",
-      "Step placeholder",
-    ],
-    scripts: [
-      "I want to speak to a lawyer.",
-      "I do not answer questions without my lawyer present.",
-      "I want to remain silent.",
-    ],
-    conditionals: [
+      { text: "Step placeholder" },
       {
-        heading: "If police try to question you",
-        steps: ["Step placeholder", "Step placeholder", "Step placeholder"],
+        text: "Step placeholder",
+        script: "I am exercising my right to remain silent.",
       },
       {
-        heading: "If they tell you that you must talk",
-        steps: ["Step placeholder", "Step placeholder", "Step placeholder"],
+        text: "Step placeholder",
+        script: "I want to speak to a lawyer.",
+        conditionals: [
+          {
+            heading: "If police try to question you",
+            steps: [
+              { text: "Step placeholder", script: "I am exercising my right to remain silent." },
+              { text: "Step placeholder" },
+              { text: "Step placeholder" },
+            ],
+          },
+          {
+            heading: "If they tell you that you must talk",
+            steps: [
+              { text: "Step placeholder" },
+              { text: "Step placeholder", script: "I do not answer questions without my lawyer present." },
+              { text: "Step placeholder" },
+            ],
+          },
+        ],
+      },
+      {
+        text: "Step placeholder",
+        script: "I do not answer questions without my lawyer present.",
       },
     ],
   },
@@ -166,20 +193,28 @@ export const SITUATION_DATA: Record<string, SituationData> = {
     title: "Helping someone else",
     context: "witness",
     checklist: [
-      "Step placeholder",
-      "Step placeholder",
-      "Step placeholder",
-      "Step placeholder",
-    ],
-    scripts: [
-      "I am recording for safety and documentation.",
-      "I am a witness and want to provide my information.",
-      "I do not answer questions about other people.",
-    ],
-    conditionals: [
+      { text: "Step placeholder" },
       {
-        heading: "If police ask what you saw",
-        steps: ["Step placeholder", "Step placeholder", "Step placeholder"],
+        text: "Step placeholder",
+        script: "I am recording for everyone's safety.",
+      },
+      {
+        text: "Step placeholder",
+        script: "I do not consent to a search.",
+        conditionals: [
+          {
+            heading: "If police ask what you saw",
+            steps: [
+              { text: "Step placeholder" },
+              { text: "Step placeholder" },
+              { text: "Step placeholder" },
+            ],
+          },
+        ],
+      },
+      {
+        text: "Step placeholder",
+        script: "I want to speak to a lawyer.",
       },
     ],
   },

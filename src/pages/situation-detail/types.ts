@@ -1,14 +1,33 @@
+/** A single bullet-point inside a conditional or checklist step. */
+export interface StepItem {
+  text: string;
+  /** Optional "exact words" phrase — key into SCRIPT_REGISTRY for esMeaning. */
+  script?: string;
+}
+
+/** A checklist step that may carry an inline script and/or conditional branches. */
+export interface ChecklistStep extends StepItem {
+  conditionals?: ConditionalItem[];
+}
+
 export interface ConditionalItem {
   heading: string;
-  steps: string[];
+  steps: StepItem[];
+  children?: ConditionalItem[];
+  // TODO: deeper nesting (>2 levels) is ignored by the renderer
 }
 
 export interface SituationData {
   title: string;
-  checklist: string[];
-  scripts: string[];
-  conditionals: ConditionalItem[];
+  checklist: ChecklistStep[];
   context: SituationContext;
+}
+
+/** Normalised view-model consumed by the Checklist renderer. */
+export interface InlineFlowStep {
+  text: string;
+  script?: string;
+  conditionals: ConditionalItem[];
 }
 
 import type { TranslationKey } from "@/lib/i18n";
