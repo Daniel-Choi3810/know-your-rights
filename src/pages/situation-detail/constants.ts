@@ -77,6 +77,7 @@ export const SITUATION_DATA: Record<string, SituationData> = {
           },
         ],
       },
+      { text: "Step 4 placeholder" },
       {
         text: "If you are arrested or taken into custody, do not resist. Ask for a lawyer and use your right to remain silent.",
         conditionals: [
@@ -99,6 +100,7 @@ export const SITUATION_DATA: Record<string, SituationData> = {
           },
         ],
       },
+      { text: "Step 6 placeholder" },
     ],
   },
 
