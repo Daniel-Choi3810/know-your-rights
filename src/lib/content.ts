@@ -12,12 +12,13 @@ import type { SituationData } from "@/pages/situation-detail/types";
 export interface RightItem {
   title: string;
   description: string;
+  amendments: readonly string[];
 }
 
 export interface RightsContent {
-  coreRights: RightItem[];
-  searchesAndWarrants: RightItem[];
-  reminders: string[];
+  coreRights: readonly RightItem[];
+  searchesAndWarrants: readonly RightItem[];
+  reminders: readonly string[];
 }
 
 export type SituationsContent = Record<string, SituationData>;
