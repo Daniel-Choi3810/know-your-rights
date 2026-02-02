@@ -127,7 +127,7 @@ export function Checklist({
                   </span>
                   <p
                     className={cn(
-                      "leading-relaxed font-semibold",
+                      "leading-relaxed font-medium",
                       isChecked ? "text-muted-foreground" : "text-foreground",
                       bodyClass,
                     )}

@@ -3,48 +3,107 @@
     "title": "Alguien en la puerta",
     "context": "home",
     "checklist": [
-      { "text": "Paso 1 - marcador de posici\u00f3n" },
       {
-        "text": "Paso 2 - marcador de posici\u00f3n",
-        "script": "I do not consent to a search."
+        "text": "Mantén la calma. Mantén la puerta cerrada y habla a través de la puerta si es posible."
       },
       {
-        "text": "Paso 3 - marcador de posici\u00f3n",
+        "text": "Pregunta quiénes son y por qué están ahí. Pídeles que muestren su identificación a través de una ventana o cámara."
+      },
+      {
+        "text": "No abras la puerta solo porque te lo pidan. Si dicen que tienen una orden judicial, pide verla.",
         "script": "I want to see your warrant.",
         "conditionals": [
           {
             "heading": "Si dicen que tienen una orden judicial",
             "steps": [
-              { "text": "Marcador de posici\u00f3n" },
-              { "text": "Marcador de posici\u00f3n" },
-              { "text": "Marcador de posici\u00f3n" },
-              { "text": "Marcador de posici\u00f3n" }
+              {
+                "text": "Pídeles que deslicen la orden por debajo de la puerta o que la muestren a través de una ventana o cámara para que puedas leerla."
+              },
+              {
+                "text": "Verifica el nombre y la dirección, qué áreas pueden registrar y si está firmada por un juez."
+              },
+              {
+                "text": "Si no coincide contigo o con tu dirección, o no está firmada por un juez, di que no das tu consentimiento para que entren."
+              },
+              {
+                "text": "Si entran de todos modos, no te resistas. Di que no das tu consentimiento y mantén las manos visibles."
+              }
             ]
-          },
+          }
+        ]
+      },
+      {
+        "text": "Si te piden permiso para entrar, puedes decir que no. No tienes que dejarlos entrar sin una orden judicial válida.",
+        "conditionals": [
           {
-            "heading": "Si piden permiso para entrar",
+            "heading": "Si te piden permiso para entrar",
             "steps": [
-              { "text": "Marcador de posici\u00f3n", "script": "I do not consent to a search." },
-              { "text": "Marcador de posici\u00f3n" },
-              { "text": "Marcador de posici\u00f3n" }
+              {
+                "text": "Di claramente que no das permiso para que entren."
+              },
+              {
+                "text": "Repite tu negativa si es necesario y mantén la puerta cerrada."
+              },
+              {
+                "text": "Evita responder preguntas más allá de identificarte si así lo exige la ley en tu área."
+              },
+              {
+                "text": "Si te sientes seguro, considera grabar por tu seguridad y la de ellos.",
+                "script": "I am recording for everyone’s safety."
+              }
             ]
-          },
+          }
+        ]
+      },
+      {
+        "text": "Si quieren registrarte a ti, tu casa o tus pertenencias, puedes negarte. Dilo claramente.",
+        "script": "I do not consent to a search.",
+        "conditionals": [
           {
-            "heading": "Si te arrestan",
+            "heading": "Si quieren registrarte a ti o a tus pertenencias",
             "steps": [
-              { "text": "Marcador de posici\u00f3n" },
-              { "text": "Marcador de posici\u00f3n", "script": "I want to speak to a lawyer." },
-              { "text": "Marcador de posici\u00f3n" }
+              {
+                "text": "Di que no das tu consentimiento para ningún registro.",
+                "script": "I do not consent to a search."
+              },
+              {
+                "text": "No los bloquees físicamente. Si registran de todos modos, sigue repitiendo que no das tu consentimiento."
+              },
+              {
+                "text": "No firmes nada que no entiendas."
+              },
+              {
+                "text": "Anota los detalles que puedas recordar: nombres, agencia, números de placa, hora y qué registraron."
+              }
             ]
           }
         ]
       },
       { "text": "Paso 4 - marcador de posici\u00f3n" },
       {
-        "text": "Paso 5 - marcador de posici\u00f3n",
-        "script": "I want to speak to a lawyer."
-      },
-      { "text": "Paso 6 - marcador de posici\u00f3n" }
+        "text": "Si eres arrestado o puesto bajo custodia, no te resistas. Pide un abogado y ejerce tu derecho a guardar silencio.",
+        "conditionals": [
+          {
+            "heading": "Si te arrestan",
+            "steps": [
+              {
+                "text": "Mantén las manos visibles y no te resistas."
+              },
+              {
+                "text": "Di que quieres hablar con un abogado.",
+                "script": "I want to speak to a lawyer."
+              },
+              {
+                "text": "Di que estás ejerciendo tu derecho a guardar silencio.",
+                "script": "I am exercising my right to remain silent."
+              },
+              {
+                "text": "No respondas preguntas ni firmes documentos sin la presencia de tu abogado."
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   "public": {
@@ -71,7 +130,10 @@
           {
             "heading": "Si piden registrarte",
             "steps": [
-              { "text": "Marcador de posici\u00f3n", "script": "I do not consent to a search." },
+              {
+                "text": "Marcador de posici\u00f3n",
+                "script": "I do not consent to a search."
+              },
               { "text": "Marcador de posici\u00f3n" },
               { "text": "Marcador de posici\u00f3n" }
             ]
@@ -137,7 +199,10 @@
           {
             "heading": "Si piden registrar tu veh\u00edculo",
             "steps": [
-              { "text": "Marcador de posici\u00f3n", "script": "I do not consent to a search." },
+              {
+                "text": "Marcador de posici\u00f3n",
+                "script": "I do not consent to a search."
+              },
               { "text": "Marcador de posici\u00f3n" },
               { "text": "Marcador de posici\u00f3n" }
             ]
@@ -166,7 +231,10 @@
           {
             "heading": "Si la polic\u00eda intenta interrogarte",
             "steps": [
-              { "text": "Marcador de posici\u00f3n", "script": "I am exercising my right to remain silent." },
+              {
+                "text": "Marcador de posici\u00f3n",
+                "script": "I am exercising my right to remain silent."
+              },
               { "text": "Marcador de posici\u00f3n" },
               { "text": "Marcador de posici\u00f3n" }
             ]
@@ -175,7 +243,10 @@
             "heading": "Si te dicen que debes hablar",
             "steps": [
               { "text": "Marcador de posici\u00f3n" },
-              { "text": "Marcador de posici\u00f3n", "script": "I do not answer questions without my lawyer present." },
+              {
+                "text": "Marcador de posici\u00f3n",
+                "script": "I do not answer questions without my lawyer present."
+              },
               { "text": "Marcador de posici\u00f3n" }
             ]
           }
