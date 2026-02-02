@@ -41,6 +41,9 @@ export const SCRIPT_REGISTRY = {
   "Am I free to leave?": {
     esMeaning: "¿Soy libre de irme?",
   },
+  "Am I free to go?": {
+    esMeaning: "¿Soy libre de irme?",
+  },
   "I want to see your warrant.": {
     esMeaning: "Quiero ver su orden judicial.",
   },
