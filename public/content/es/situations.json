@@ -3,77 +3,84 @@
     "title": "Alguien en la puerta",
     "context": "home",
     "checklist": [
-      "Paso 1 - marcador de posici\u00f3n",
-      "Paso 2 - marcador de posici\u00f3n",
-      "Paso 3 - marcador de posici\u00f3n",
-      "Paso 4 - marcador de posici\u00f3n",
-      "Paso 5 - marcador de posici\u00f3n",
-      "Paso 6 - marcador de posici\u00f3n"
-    ],
-    "conditionals": [
+      { "text": "Paso 1 - marcador de posici\u00f3n" },
       {
-        "heading": "Si dicen que tienen una orden judicial",
-        "steps": [
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n"
-        ]
+        "text": "Paso 2 - marcador de posici\u00f3n",
+        "script": "I do not consent to a search."
       },
       {
-        "heading": "Si piden permiso para entrar",
-        "steps": [
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n"
+        "text": "Paso 3 - marcador de posici\u00f3n",
+        "script": "I want to see your warrant.",
+        "conditionals": [
+          {
+            "heading": "Si dicen que tienen una orden judicial",
+            "steps": [
+              { "text": "Marcador de posici\u00f3n" },
+              { "text": "Marcador de posici\u00f3n" },
+              { "text": "Marcador de posici\u00f3n" },
+              { "text": "Marcador de posici\u00f3n" }
+            ]
+          },
+          {
+            "heading": "Si piden permiso para entrar",
+            "steps": [
+              { "text": "Marcador de posici\u00f3n", "script": "I do not consent to a search." },
+              { "text": "Marcador de posici\u00f3n" },
+              { "text": "Marcador de posici\u00f3n" }
+            ]
+          },
+          {
+            "heading": "Si te arrestan",
+            "steps": [
+              { "text": "Marcador de posici\u00f3n" },
+              { "text": "Marcador de posici\u00f3n", "script": "I want to speak to a lawyer." },
+              { "text": "Marcador de posici\u00f3n" }
+            ]
+          }
         ]
       },
+      { "text": "Paso 4 - marcador de posici\u00f3n" },
       {
-        "heading": "Si quieren registrarte a ti o tus pertenencias",
-        "steps": [
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n"
-        ]
+        "text": "Paso 5 - marcador de posici\u00f3n",
+        "script": "I want to speak to a lawyer."
       },
-      {
-        "heading": "Si te arrestan",
-        "steps": [
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n"
-        ]
-      }
+      { "text": "Paso 6 - marcador de posici\u00f3n" }
     ]
   },
   "public": {
     "title": "Detenido en p\u00fablico",
     "context": "public",
     "checklist": [
-      "Marcador de posici\u00f3n",
-      "Marcador de posici\u00f3n",
-      "Marcador de posici\u00f3n",
-      "Marcador de posici\u00f3n"
-    ],
-    "conditionals": [
+      { "text": "Marcador de posici\u00f3n" },
       {
-        "heading": "Si te piden identificaci\u00f3n",
-        "steps": [
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n"
+        "text": "Marcador de posici\u00f3n",
+        "script": "Am I free to leave?"
+      },
+      {
+        "text": "Marcador de posici\u00f3n",
+        "script": "I do not consent to a search.",
+        "conditionals": [
+          {
+            "heading": "Si te piden identificaci\u00f3n",
+            "steps": [
+              { "text": "Marcador de posici\u00f3n" },
+              { "text": "Marcador de posici\u00f3n" },
+              { "text": "Marcador de posici\u00f3n" }
+            ]
+          },
+          {
+            "heading": "Si piden registrarte",
+            "steps": [
+              { "text": "Marcador de posici\u00f3n", "script": "I do not consent to a search." },
+              { "text": "Marcador de posici\u00f3n" },
+              { "text": "Marcador de posici\u00f3n" }
+            ]
+          }
         ]
       },
       {
-        "heading": "Si piden registrarte",
-        "steps": [
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n"
-        ]
+        "text": "Marcador de posici\u00f3n",
+        "script": "I want to speak to a lawyer."
       }
     ]
   },
@@ -81,20 +88,28 @@
     "title": "En el trabajo",
     "context": "work",
     "checklist": [
-      "Marcador de posici\u00f3n",
-      "Marcador de posici\u00f3n",
-      "Marcador de posici\u00f3n",
-      "Marcador de posici\u00f3n"
-    ],
-    "conditionals": [
+      { "text": "Marcador de posici\u00f3n" },
       {
-        "heading": "Si enfrentas discriminaci\u00f3n",
-        "steps": [
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n"
+        "text": "Marcador de posici\u00f3n",
+        "script": "I am exercising my right to remain silent."
+      },
+      {
+        "text": "Marcador de posici\u00f3n",
+        "conditionals": [
+          {
+            "heading": "Si enfrentas discriminaci\u00f3n",
+            "steps": [
+              { "text": "Marcador de posici\u00f3n" },
+              { "text": "Marcador de posici\u00f3n" },
+              { "text": "Marcador de posici\u00f3n" },
+              { "text": "Marcador de posici\u00f3n" }
+            ]
+          }
         ]
+      },
+      {
+        "text": "Marcador de posici\u00f3n",
+        "script": "I want to speak to a lawyer."
       }
     ]
   },
@@ -102,27 +117,36 @@
     "title": "En un veh\u00edculo",
     "context": "vehicle",
     "checklist": [
-      "Marcador de posici\u00f3n",
-      "Marcador de posici\u00f3n",
-      "Marcador de posici\u00f3n",
-      "Marcador de posici\u00f3n"
-    ],
-    "conditionals": [
+      { "text": "Marcador de posici\u00f3n" },
       {
-        "heading": "Si te piden bajar del veh\u00edculo",
-        "steps": [
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n"
+        "text": "Marcador de posici\u00f3n",
+        "script": "I do not consent to a search."
+      },
+      {
+        "text": "Marcador de posici\u00f3n",
+        "script": "Am I free to leave?",
+        "conditionals": [
+          {
+            "heading": "Si te piden bajar del veh\u00edculo",
+            "steps": [
+              { "text": "Marcador de posici\u00f3n" },
+              { "text": "Marcador de posici\u00f3n" },
+              { "text": "Marcador de posici\u00f3n" }
+            ]
+          },
+          {
+            "heading": "Si piden registrar tu veh\u00edculo",
+            "steps": [
+              { "text": "Marcador de posici\u00f3n", "script": "I do not consent to a search." },
+              { "text": "Marcador de posici\u00f3n" },
+              { "text": "Marcador de posici\u00f3n" }
+            ]
+          }
         ]
       },
       {
-        "heading": "Si piden registrar tu veh\u00edculo",
-        "steps": [
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n"
-        ]
+        "text": "Marcador de posici\u00f3n",
+        "script": "I want to speak to a lawyer."
       }
     ]
   },
@@ -130,27 +154,36 @@
     "title": "Detenido o en custodia",
     "context": "custody",
     "checklist": [
-      "Marcador de posici\u00f3n",
-      "Marcador de posici\u00f3n",
-      "Marcador de posici\u00f3n",
-      "Marcador de posici\u00f3n"
-    ],
-    "conditionals": [
+      { "text": "Marcador de posici\u00f3n" },
       {
-        "heading": "Si la polic\u00eda intenta interrogarte",
-        "steps": [
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n"
+        "text": "Marcador de posici\u00f3n",
+        "script": "I am exercising my right to remain silent."
+      },
+      {
+        "text": "Marcador de posici\u00f3n",
+        "script": "I want to speak to a lawyer.",
+        "conditionals": [
+          {
+            "heading": "Si la polic\u00eda intenta interrogarte",
+            "steps": [
+              { "text": "Marcador de posici\u00f3n", "script": "I am exercising my right to remain silent." },
+              { "text": "Marcador de posici\u00f3n" },
+              { "text": "Marcador de posici\u00f3n" }
+            ]
+          },
+          {
+            "heading": "Si te dicen que debes hablar",
+            "steps": [
+              { "text": "Marcador de posici\u00f3n" },
+              { "text": "Marcador de posici\u00f3n", "script": "I do not answer questions without my lawyer present." },
+              { "text": "Marcador de posici\u00f3n" }
+            ]
+          }
         ]
       },
       {
-        "heading": "Si te dicen que debes hablar",
-        "steps": [
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n"
-        ]
+        "text": "Marcador de posici\u00f3n",
+        "script": "I do not answer questions without my lawyer present."
       }
     ]
   },
@@ -158,19 +191,28 @@
     "title": "Ayudando a alguien",
     "context": "witness",
     "checklist": [
-      "Marcador de posici\u00f3n",
-      "Marcador de posici\u00f3n",
-      "Marcador de posici\u00f3n",
-      "Marcador de posici\u00f3n"
-    ],
-    "conditionals": [
+      { "text": "Marcador de posici\u00f3n" },
       {
-        "heading": "Si la polic\u00eda pregunta qu\u00e9 viste",
-        "steps": [
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n",
-          "Marcador de posici\u00f3n"
+        "text": "Marcador de posici\u00f3n",
+        "script": "I am recording for everyone's safety."
+      },
+      {
+        "text": "Marcador de posici\u00f3n",
+        "script": "I do not consent to a search.",
+        "conditionals": [
+          {
+            "heading": "Si la polic\u00eda pregunta qu\u00e9 viste",
+            "steps": [
+              { "text": "Marcador de posici\u00f3n" },
+              { "text": "Marcador de posici\u00f3n" },
+              { "text": "Marcador de posici\u00f3n" }
+            ]
+          }
         ]
+      },
+      {
+        "text": "Marcador de posici\u00f3n",
+        "script": "I want to speak to a lawyer."
       }
     ]
   }

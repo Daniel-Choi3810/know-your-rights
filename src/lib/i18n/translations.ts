@@ -53,6 +53,10 @@ const en = {
   "detail.knowYourRights": "Know your rights",
   "detail.moreResources": "More Resources",
   "detail.immediateRights": "Immediate Rights",
+  "detail.showScript": "Show exact words",
+  "detail.hideScript": "Hide exact words",
+  "detail.say": "Say:",
+  "detail.then": "Then:",
 
   // Search
   "search.heading": "What\u2019s happening right now?",
@@ -216,6 +220,10 @@ const es: Record<keyof typeof en, string> = {
   "detail.knowYourRights": "Conoce tus derechos",
   "detail.moreResources": "M\u00e1s Recursos",
   "detail.immediateRights": "Resumen de derechos",
+  "detail.showScript": "Mostrar palabras exactas",
+  "detail.hideScript": "Ocultar palabras exactas",
+  "detail.say": "Di:",
+  "detail.then": "Entonces:",
 
   "search.heading": "\u00bfQu\u00e9 est\u00e1 pasando ahora?",
   "search.moreOptions": "M\u00e1s opciones a la derecha \u2192",
