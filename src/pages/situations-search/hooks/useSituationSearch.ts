@@ -1,8 +1,8 @@
 import type { SituationsContent } from "@/lib/content";
 import { useT } from "@/lib/i18n";
-import type { ChecklistStep } from "../../situation-detail/types";
 import { useMemo } from "preact/hooks";
 import type {
+  ChecklistStep,
   SituationContext,
   SituationData,
 } from "../../situation-detail/types";
@@ -56,25 +56,50 @@ function expandQuery(query: string): string[] {
 }
 
 /**
- * Check whether a checklist step (including its script and conditionals)
- * matches the given search query.
+ * Case-insensitive substring match helper.
  */
-function matchStep(step: ChecklistStep, query: string): boolean {
-  if (step.text.toLowerCase().includes(query)) return true;
-  if (step.script?.toLowerCase().includes(query)) return true;
+function includesQuery(value: string | undefined, query: string): boolean {
+  return !!value && value.toLowerCase().includes(query);
+}
+
+/**
+ * Recursively match a conditional (including nested children).
+ * New data model supports `children` for nested accordions.
+ */
+function matchConditional(
+  cond: ChecklistStep["conditionals"][number],
+  query: string,
+): boolean {
+  if (includesQuery(cond.heading, query)) return true;
+
   if (
-    step.conditionals?.some(
-      (cond) =>
-        cond.heading.toLowerCase().includes(query) ||
-        cond.steps.some(
-          (s) =>
-            s.text.toLowerCase().includes(query) ||
-            s.script?.toLowerCase().includes(query),
-        ),
+    cond.steps?.some(
+      (s) => includesQuery(s.text, query) || includesQuery(s.script, query),
     )
   ) {
     return true;
   }
+
+  // ✅ New: recurse into nested conditionals
+  if (cond.children?.some((child) => matchConditional(child, query))) {
+    return true;
+  }
+
+  return false;
+}
+
+/**
+ * Check whether a checklist step (including its script and conditionals)
+ * matches the given search query.
+ */
+function matchStep(step: ChecklistStep, query: string): boolean {
+  if (includesQuery(step.text, query)) return true;
+  if (includesQuery(step.script, query)) return true;
+
+  if (step.conditionals?.some((cond) => matchConditional(cond, query))) {
+    return true;
+  }
+
   return false;
 }
 
