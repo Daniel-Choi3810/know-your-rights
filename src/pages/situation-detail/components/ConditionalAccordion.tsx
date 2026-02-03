@@ -1,9 +1,11 @@
 import { AccordionItem } from "@/components/Accordion";
+import { useNavigate } from "@/lib/hooks/useNavigate";
 import { useT } from "@/lib/i18n";
+import { ROUTES } from "@/lib/routes";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
 import { Lightbulb } from "lucide-react";
-import { useState } from "preact/hooks";
+import { useCallback, useState } from "preact/hooks";
 import type { ConditionalItem } from "../types";
 import { InlineScript } from "./InlineScript";
 
@@ -30,6 +32,7 @@ export function ConditionalAccordion({
   onCopy,
 }: ConditionalAccordionProps) {
   const t = useT();
+  const { go } = useNavigate();
   const headingClass = getTextSizeClass("heading");
   const bodyClass = getTextSizeClass("body");
 
@@ -110,6 +113,16 @@ function ConditionalAccordionItem({
   // Single-open script state within this conditional's step list
   const [openScriptIdx, setOpenScriptIdx] = useState<number | null>(null);
   const t = useT();
+  const { go } = useNavigate();
+  const handleSituationSelect = useCallback(
+    (id: string) => {
+      go(ROUTES.situationDetail(id));
+    },
+    [go],
+  );
+  const isDetainedRoute =
+    conditional?.action?.type === "route" &&
+    conditional?.action?.to === "detained";
 
   return (
     <AccordionItem
@@ -125,60 +138,76 @@ function ConditionalAccordionItem({
       triggerOpenClassName="bg-primary/5 font-medium text-primary"
       contentClassName="px-3 pt-3 pb-4 border-t border-border/30 bg-muted/10"
     >
-      <p className="mb-2 text-muted-foreground font-medium tracking-wide">
-        {t("detail.then")}
-      </p>
-      {/* Steps — each step may have an optional per-step script toggle */}
-      <ul className="space-y-2">
-        {conditional.steps.map((step, stepIdx) => {
-          const hasScript = !!step.script && !!onCopy;
-
-          return (
-            <li key={stepIdx} className="space-y-1">
-              <div
-                className={cn(
-                  "flex gap-3 text-foreground leading-relaxed",
-                  bodyClass,
-                )}
-              >
-                <span className="text-primary font-bold shrink-0">&bull;</span>
-                <span>{step.text}</span>
-              </div>
-              {hasScript && (
-                <div className="mx-5">
-                  <InlineScript
-                    script={step.script!}
-                    copiedScript={copiedScript ?? null}
-                    onCopy={onCopy!}
-                    isOpen={openScriptIdx === stepIdx}
+      {isDetainedRoute ? (
+        <button //TODO: Style button later
+          type="button"
+          className="border-2 rounded-3xl px-4"
+          onClick={() => handleSituationSelect("detained")}
+        >
+          Go to “Detained or in custody” →
+        </button>
+      ) : (
+        <div>
+          <p className="mb-2 text-muted-foreground font-medium tracking-wide">
+            {t("detail.then")}
+          </p>
+          {/* Steps — each step may have an optional per-step script toggle */}
+          <ul>
+            {conditional.steps.map((step, stepIdx) => {
+              const hasScript = !!step.script && !!onCopy;
+              return (
+                <li key={stepIdx} className="space-y-1">
+                  <div
+                    className={cn(
+                      "flex items-center gap-3 text-foreground leading-relaxed",
+                      bodyClass,
+                    )}
+                  >
+                    <span className="text-primary font-bold shrink-0">
+                      &bull;
+                    </span>
+                    <span>{step.text}</span>
+                  </div>
+                  {hasScript && (
+                    <div className="mx-5">
+                      <InlineScript
+                        script={step.script!}
+                        copiedScript={copiedScript ?? null}
+                        onCopy={onCopy!}
+                        isOpen={openScriptIdx === stepIdx}
+                        onToggle={() =>
+                          setOpenScriptIdx((prev) =>
+                            prev === stepIdx ? null : stepIdx,
+                          )
+                        }
+                      />
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          {/* Nested conditionals — max depth = 1 (parent + child) */}
+          {depth < 1 &&
+            conditional.children &&
+            conditional.children.length > 0 && (
+              <div className="mt-3 space-y-1.5 rounded-md border border-border/40 bg-muted/20 p-2">
+                {conditional.children.map((child, cIdx) => (
+                  <ConditionalAccordionItem
+                    key={cIdx}
+                    conditional={child}
+                    isOpen={nestedOpen === cIdx}
                     onToggle={() =>
-                      setOpenScriptIdx((prev) =>
-                        prev === stepIdx ? null : stepIdx,
-                      )
+                      setNestedOpen(nestedOpen === cIdx ? null : cIdx)
                     }
+                    bodyClass={bodyClass}
+                    copiedScript={copiedScript}
+                    onCopy={onCopy}
+                    depth={depth + 1}
                   />
-                </div>
-              )}
-            </li>
-          );
-        })}
-      </ul>
-
-      {/* Nested conditionals — max depth = 1 (parent + child) */}
-      {depth < 1 && conditional.children && conditional.children.length > 0 && (
-        <div className="mt-3 space-y-1.5 rounded-md border border-border/40 bg-muted/20 p-2">
-          {conditional.children.map((child, cIdx) => (
-            <ConditionalAccordionItem
-              key={cIdx}
-              conditional={child}
-              isOpen={nestedOpen === cIdx}
-              onToggle={() => setNestedOpen(nestedOpen === cIdx ? null : cIdx)}
-              bodyClass={bodyClass}
-              copiedScript={copiedScript}
-              onCopy={onCopy}
-              depth={depth + 1}
-            />
-          ))}
+                ))}
+              </div>
+            )}
         </div>
       )}
       {/* TODO: if depth >= 1 and children exist, deeper nesting is silently ignored */}

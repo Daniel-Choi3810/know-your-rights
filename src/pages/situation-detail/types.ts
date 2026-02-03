@@ -10,8 +10,14 @@ export interface ChecklistStep extends StepItem {
   conditionals?: ConditionalItem[];
 }
 
+export interface ActionMeta {
+  type: string;
+  to: string;
+}
+
 export interface ConditionalItem {
   heading: string;
+  action?: ActionMeta;
   steps: StepItem[];
   children?: ConditionalItem[];
   // TODO: deeper nesting (>2 levels) is ignored by the renderer
