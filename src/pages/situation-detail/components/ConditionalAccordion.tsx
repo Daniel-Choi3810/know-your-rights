@@ -139,7 +139,7 @@ function ConditionalAccordionItem({
       contentClassName="px-3 pt-3 pb-4 border-t border-border/30 bg-muted/10"
     >
       {isDetainedRoute ? (
-        <button //TODO: Style button later
+        <button
           type="button"
           className="bg-secondary text-secondary-foreground border-2 rounded-3xl px-4"
           onClick={() => handleSituationSelect("detained")}

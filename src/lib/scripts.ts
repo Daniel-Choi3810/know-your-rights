@@ -66,24 +66,41 @@ export const SCRIPT_REGISTRY = {
   "Am I free to leave?": {
     esMeaning: "¿Soy libre de irme?",
   },
-  "Am I being arrested or detained?": {
+  "Am I being detained?": {
     esMeaning: "¿Estoy siendo arrestado o detenido?",
   },
   "Can you show me your badge or identification?": {
     esMeaning: "¿Puede mostrarme su placa o identificación?",
   },
+  "I will be reaching for my documents now. Please give me a moment.": {
+    esMeaning: "Ahora voy a buscar mis documentos. Por favor, deme un momento.",
+  },
+  "Am I free to drive away?": {
+    esMeaning: "¿Puedo retirarme conduciendo?",
+  },
 
   // ─────────────────────────────────────────
   // Vehicle-specific
   // ─────────────────────────────────────────
-  "I’m keeping my hands visible.": {
+  "I am keeping my hands visible.": {
     esMeaning: "Estoy manteniendo mis manos visibles.",
+  },
+
+  // ─────────────────────────────────────────
+  // Witness / Helper context
+  // ─────────────────────────────────────────
+  "Are they being detained?": {
+    esMeaning: "¿Están siendo detenidos?",
+  },
+  "Remember, you have the right to remain silent and ask for a lawyer.": {
+    esMeaning:
+      "Recuerde, tiene derecho a guardar silencio y pedir un abogado.",
   },
 
   // ─────────────────────────────────────────
   // Optional / situational add-ons
   // ─────────────────────────────────────────
-  "I am recording for everyone’s safety.": {
+  "I am recording for everyone's safety.": {
     esMeaning: "Estoy grabando por la seguridad de todos.",
   },
 } as const;

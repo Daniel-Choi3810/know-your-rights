@@ -93,13 +93,7 @@ export function Checklist({
               </div>
 
               {/* Right column: step content + optional inline children */}
-              <div
-                className={cn(
-                  "rounded-xl",
-                  hasInlineContent &&
-                    "border border-border/40 bg-card/60 shadow-sm",
-                )}
-              >
+              <div className="rounded-xl bg-card/60 shadow-sm">
                 {/* Step text — tappable for check-off */}
                 <button
                   type="button"
@@ -109,7 +103,7 @@ export function Checklist({
                   aria-checked={isChecked}
                   aria-label={`Step ${idx + 1}: ${step.text}`}
                   className={cn(
-                    "w-full text-left p-4 rounded-lg",
+                    "w-full text-left p-4 rounded-xl",
                     "flex gap-3 items-start min-h-11",
                     "transition-colors motion-reduce:transition-none",
                     "hover:bg-muted/50 active:bg-muted/70",
@@ -125,21 +119,28 @@ export function Checklist({
                       <span className="inline-flex h-5 w-5 rounded-full border border-border bg-background" />
                     )}
                   </span>
-                  <p
-                    className={cn(
-                      "leading-relaxed font-medium",
-                      isChecked ? "text-muted-foreground" : "text-foreground",
-                      bodyClass,
+                  <div className="flex flex-col gap-1">
+                    <p
+                      className={cn(
+                        "leading-relaxed font-medium",
+                        isChecked ? "text-muted-foreground" : "text-foreground",
+                        bodyClass,
+                      )}
+                    >
+                      {step.text}
+                    </p>
+                    {step.note && (
+                      <p className="text-sm text-muted-foreground leading-snug">
+                        {step.note}
+                      </p>
                     )}
-                  >
-                    {step.text}
-                  </p>
+                  </div>
                 </button>
 
-                {/* Inline children sit inside the same card container */}
+                {/* Inline children — deeper background to show depth */}
                 {hasInlineContent && (
-                  <div className="px-4 pb-4 space-y-3">
-                    <div className="border-t border-border/99"></div>
+                  <div className="mx-2 mb-2 px-3 pb-3 pt-2 space-y-3 rounded-lg">
+                    <hr className="border-border/60" />
                     {hasScript && (
                       <InlineScript
                         script={step.script!}

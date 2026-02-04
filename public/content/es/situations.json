@@ -2,6 +2,13 @@
   "door": {
     "title": "Alguien en la puerta",
     "context": "home",
+    "remember": {
+      "items": [
+        "No tiene que abrir la puerta a menos que muestren una orden judicial válida.",
+        "No mienta. Puede optar por guardar silencio.",
+        "Mantenga la calma y no se resista físicamente."
+      ]
+    },
     "checklist": [
       {
         "text": "No abra la puerta."
@@ -45,7 +52,8 @@
                 "text": "Mantenga la calma."
               },
               {
-                "text": "Reitere claramente que no da su consentimiento, pero no se resista."
+                "text": "Reitere claramente que no da su consentimiento, pero no se resista.",
+                "script": "I do not consent to your entry."
               },
               {
                 "text": "No responda preguntas.",
@@ -77,183 +85,335 @@
     ]
   },
   "public": {
-    "title": "Detenido en p\u00fablico",
+    "title": "Alguien me detuvo en público",
     "context": "public",
+    "remember": {
+      "items": [
+        "Tiene derecho a guardar silencio.",
+        "No tiene que dar su consentimiento para registros.",
+        "Mantenga la calma y no interfiera físicamente."
+      ]
+    },
     "checklist": [
-      { "text": "Marcador de posici\u00f3n" },
       {
-        "text": "Marcador de posici\u00f3n",
-        "script": "Am I free to leave?"
+        "text": "Mantenga la calma. No corra ni se resista."
       },
       {
-        "text": "Marcador de posici\u00f3n",
-        "script": "I do not consent to a search.",
+        "text": "Mantenga siempre las manos visibles.",
+        "script": "I am keeping my hands visible."
+      },
+      {
+        "text": "Pídales que muestren su placa o identificación.",
+        "script": "Can you show me your badge or identification?"
+      },
+      {
+        "text": "Pregunte si está detenido.",
+        "script": "Am I being detained?",
         "conditionals": [
           {
-            "heading": "Si te piden identificaci\u00f3n",
+            "heading": "Si le permiten irse",
             "steps": [
-              { "text": "Marcador de posici\u00f3n" },
-              { "text": "Marcador de posici\u00f3n" },
-              { "text": "Marcador de posici\u00f3n" }
+              {
+                "text": "Váyase con calma y diríjase a un lugar seguro."
+              },
+              {
+                "text": "Anote lo sucedido lo antes posible."
+              }
             ]
           },
           {
-            "heading": "Si piden registrarte",
+            "heading": "Si lo detienen",
+            "action": { "type": "route", "to": "detained" },
             "steps": [
               {
-                "text": "Marcador de posici\u00f3n",
-                "script": "I do not consent to a search."
-              },
-              { "text": "Marcador de posici\u00f3n" },
-              { "text": "Marcador de posici\u00f3n" }
+                "text": "Vaya a la sección “Alguien me detuvo”."
+              }
             ]
           }
         ]
       },
       {
-        "text": "Marcador de posici\u00f3n",
-        "script": "I want to speak to a lawyer."
+        "text": "No dé su consentimiento para un registro.",
+        "script": "I do not consent to a search.",
+        "conditionals": [
+          {
+            "heading": "Si lo registran de todos modos",
+            "steps": [
+              {
+                "text": "Reitere claramente que no da su consentimiento.",
+                "script": "I do not consent to a search."
+              },
+              {
+                "text": "No interfiera físicamente."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "text": "Permanezca en silencio si continúan haciendo preguntas o exigiendo cosas.",
+        "script": "I am exercising my right to remain silent.",
+        "conditionals": [
+          {
+            "heading": "Si es seguro hacerlo después",
+            "steps": [
+              {
+                "text": "Pregunte a los testigos qué vieron."
+              },
+              {
+                "text": "Pida su información de contacto."
+              }
+            ]
+          }
+        ]
       }
     ]
   },
   "work": {
-    "title": "En el trabajo",
+    "title": "Alguien me detuvo en el trabajo",
     "context": "work",
+    "remember": {
+      "items": [
+        "Puede pedir hablar con su supervisor o empleador.",
+        "No tiene que responder preguntas.",
+        "Mantenga la calma y evite que la situación escale."
+      ]
+    },
     "checklist": [
-      { "text": "Marcador de posici\u00f3n" },
       {
-        "text": "Marcador de posici\u00f3n",
-        "script": "I am exercising my right to remain silent."
+        "text": "Mantenga la calma. No corra ni se resista."
       },
       {
-        "text": "Marcador de posici\u00f3n",
+        "text": "Si es posible y como parte de su trabajo habitual, muévase a un área de trabajo no pública (como una cocina o área trasera)."
+      },
+      {
+        "text": "Pregunte si está detenido.",
+        "script": "Am I being detained?",
         "conditionals": [
           {
-            "heading": "Si enfrentas discriminaci\u00f3n",
+            "heading": "Si le permiten retirarse",
             "steps": [
-              { "text": "Marcador de posici\u00f3n" },
-              { "text": "Marcador de posici\u00f3n" },
-              { "text": "Marcador de posici\u00f3n" },
-              { "text": "Marcador de posici\u00f3n" }
+              {
+                "text": "Busque a su supervisor o gerente y comparta lo ocurrido."
+              },
+              {
+                "text": "Anote lo sucedido lo antes posible."
+              }
+            ]
+          },
+          {
+            "heading": "Si lo detienen",
+            "action": { "type": "route", "to": "detained" },
+            "steps": [
+              {
+                "text": "Vaya a la sección “Alguien me detuvo”."
+              }
             ]
           }
         ]
       },
       {
-        "text": "Marcador de posici\u00f3n",
-        "script": "I want to speak to a lawyer."
+        "text": "Permanezca en silencio si continúan haciendo preguntas o exigiendo cosas.",
+        "script": "I am exercising my right to remain silent.",
+        "conditionals": [
+          {
+            "heading": "Si es seguro hacerlo después",
+            "steps": [
+              {
+                "text": "Pregunte a sus compañeros de trabajo qué vieron."
+              },
+              {
+                "text": "Pida su información de contacto."
+              }
+            ]
+          }
+        ]
       }
     ]
   },
   "vehicle": {
-    "title": "En un veh\u00edculo",
+    "title": "Alguien me detuvo en mi vehículo",
     "context": "vehicle",
+    "remember": {
+      "items": [
+        "Entregue los documentos requeridos cuando se los pidan, pero puede guardar silencio en lo demás.",
+        "No tiene que dar su consentimiento para que registren su vehículo.",
+        "No se resista ni interfiera físicamente."
+      ]
+    },
     "checklist": [
-      { "text": "Marcador de posici\u00f3n" },
       {
-        "text": "Marcador de posici\u00f3n",
-        "script": "I do not consent to a search."
+        "text": "Deténgase de manera segura. No conduzca ni se resista."
       },
       {
-        "text": "Marcador de posici\u00f3n",
-        "script": "Am I free to leave?",
+        "text": "Encienda las luces interiores y baje la ventana."
+      },
+      {
+        "text": "Mantenga siempre las manos visibles.",
+        "script": "I am keeping my hands visible."
+      },
+      {
+        "text": "Cuando se lo pidan, entregue su identificación.",
+        "script": "I will be reaching for my documents now. Please give me a moment."
+      },
+      {
+        "text": "Pida que muestren su placa o identificación.",
+        "script": "Can you show me your badge or identification?"
+      },
+      {
+        "text": "Pregunte si puede retirarse conduciendo.",
+        "script": "Am I free to drive away?",
         "conditionals": [
           {
-            "heading": "Si te piden bajar del veh\u00edculo",
+            "heading": "Si le permiten irse",
             "steps": [
-              { "text": "Marcador de posici\u00f3n" },
-              { "text": "Marcador de posici\u00f3n" },
-              { "text": "Marcador de posici\u00f3n" }
+              {
+                "text": "Espere hasta que sea seguro y luego retírese conduciendo con calma."
+              }
             ]
           },
           {
-            "heading": "Si piden registrar tu veh\u00edculo",
+            "heading": "Si lo detienen",
+            "action": { "type": "route", "to": "detained" },
             "steps": [
               {
-                "text": "Marcador de posici\u00f3n",
-                "script": "I do not consent to a search."
-              },
-              { "text": "Marcador de posici\u00f3n" },
-              { "text": "Marcador de posici\u00f3n" }
+                "text": "Vaya a la sección “Alguien me detuvo”."
+              }
             ]
           }
         ]
       },
       {
-        "text": "Marcador de posici\u00f3n",
-        "script": "I want to speak to a lawyer."
+        "text": "No dé su consentimiento para registrar el vehículo.",
+        "script": "I do not consent to a search.",
+        "conditionals": [
+          {
+            "heading": "Si registran el vehículo de todos modos",
+            "steps": [
+              {
+                "text": "Reitere claramente que no da su consentimiento.",
+                "script": "I do not consent to a search."
+              },
+              {
+                "text": "No interfiera físicamente."
+              }
+            ]
+          },
+          {
+            "heading": "Si le piden que salga del vehículo",
+            "steps": [
+              {
+                "text": "Mantenga la calma y no se resista."
+              },
+              {
+                "text": "No responda preguntas.",
+                "script": "I am exercising my right to remain silent."
+              },
+              {
+                "text": "No firme ningún documento.",
+                "script": "I do not consent to signing any documents."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "text": "Permanezca en silencio si continúan haciendo preguntas o exigiendo cosas.",
+        "script": "I am exercising my right to remain silent.",
+        "conditionals": [
+          {
+            "heading": "Si es seguro hacerlo después",
+            "steps": [
+              {
+                "text": "Asegúrese de que el tráfico sea seguro antes de hablar con testigos."
+              },
+              {
+                "text": "Pregunte a los testigos qué vieron."
+              },
+              {
+                "text": "Pida su información de contacto."
+              }
+            ]
+          }
+        ]
       }
     ]
   },
   "detained": {
-    "title": "Detenido o en custodia",
+    "title": "Alguien me detuvo",
     "context": "custody",
+    "remember": {
+      "items": [
+        "Tiene derecho a guardar silencio.",
+        "No firme ningún documento sin un abogado.",
+        "Mantenga la calma y no se resista físicamente."
+      ]
+    },
     "checklist": [
-      { "text": "Marcador de posici\u00f3n" },
       {
-        "text": "Marcador de posici\u00f3n",
-        "script": "I am exercising my right to remain silent."
+        "text": "Mantenga la calma. No corra ni se resista."
       },
       {
-        "text": "Marcador de posici\u00f3n",
+        "text": "Mantenga siempre las manos visibles."
+      },
+      {
+        "text": "No firme ningún documento.",
+        "script": "I do not consent to signing any documents."
+      },
+      {
+        "text": "Pida un abogado.",
         "script": "I want to speak to a lawyer.",
-        "conditionals": [
-          {
-            "heading": "Si la polic\u00eda intenta interrogarte",
-            "steps": [
-              {
-                "text": "Marcador de posici\u00f3n",
-                "script": "I am exercising my right to remain silent."
-              },
-              { "text": "Marcador de posici\u00f3n" },
-              { "text": "Marcador de posici\u00f3n" }
-            ]
-          },
-          {
-            "heading": "Si te dicen que debes hablar",
-            "steps": [
-              { "text": "Marcador de posici\u00f3n" },
-              {
-                "text": "Marcador de posici\u00f3n",
-                "script": "I do not answer questions without my lawyer present."
-              },
-              { "text": "Marcador de posici\u00f3n" }
-            ]
-          }
-        ]
+        "note": "Tiene derecho a un abogado, pero el gobierno puede no proporcionarle uno de forma gratuita. Puede pedir una lista de servicios legales gratuitos o de bajo costo. Las personas no ciudadanas pueden pedir que se contacte a su consulado."
       },
       {
-        "text": "Marcador de posici\u00f3n",
-        "script": "I do not answer questions without my lawyer present."
+        "text": "Permanezca en silencio si continúan haciendo preguntas o exigiendo cosas.",
+        "script": "I am exercising my right to remain silent."
       }
     ]
   },
   "help": {
-    "title": "Ayudando a alguien",
+    "title": "Estoy tratando de ayudar a otra persona",
     "context": "witness",
+    "remember": {
+      "items": [
+        "Tiene derecho a grabar acciones de las autoridades en lugares públicos.",
+        "No interfiera físicamente.",
+        "Mantenga la calma y escuche para evitar una escalada."
+      ]
+    },
     "checklist": [
-      { "text": "Marcador de posici\u00f3n" },
       {
-        "text": "Marcador de posici\u00f3n",
-        "script": "I am recording for everyone's safety."
+        "text": "Mantenga la calma y mantenga su distancia."
       },
       {
-        "text": "Marcador de posici\u00f3n",
-        "script": "I do not consent to a search.",
+        "text": "No discuta ni aumente la tensión."
+      },
+      {
+        "text": "Grabe video si es seguro hacerlo."
+      },
+      {
+        "text": "Evite hacer exigencias. Haga preguntas sin confrontación.",
+        "script": "Are they being detained?"
+      },
+      {
+        "text": "No proporcione información ni dé su consentimiento en nombre de la otra persona."
+      },
+      {
+        "text": "Dé recordatorios neutrales si es apropiado.",
+        "script": "Remember, you have the right to remain silent and ask for a lawyer."
+      },
+      {
+        "text": "Anote lo que observó después si es seguro hacerlo.",
         "conditionals": [
           {
-            "heading": "Si la polic\u00eda pregunta qu\u00e9 viste",
+            "heading": "Si grabó video",
             "steps": [
-              { "text": "Marcador de posici\u00f3n" },
-              { "text": "Marcador de posici\u00f3n" },
-              { "text": "Marcador de posici\u00f3n" }
+              {
+                "text": "Guarde la grabación."
+              }
             ]
           }
         ]
-      },
-      {
-        "text": "Marcador de posici\u00f3n",
-        "script": "I want to speak to a lawyer."
       }
     ]
   }

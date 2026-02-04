@@ -13,5 +13,6 @@ export function buildInlineFlow(checklist: ChecklistStep[]): InlineFlowStep[] {
     text: step.text,
     script: step.script,
     conditionals: step.conditionals ?? [],
+    note: step.note,
   }));
 }

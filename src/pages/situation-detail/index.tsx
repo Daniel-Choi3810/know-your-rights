@@ -5,7 +5,7 @@ import { PageLayout } from "@/components/Layout/PageLayout";
 import { SecondaryPageHeader } from "@/components/SecondaryPageHeader";
 import { useLanguage } from "@/context/LanguageContext";
 import { useBackNavigate } from "@/lib/hooks/useBackNavigate";
-import { useRights, useSituations } from "@/lib/hooks/useContent";
+import { useSituations } from "@/lib/hooks/useContent";
 import { useNavigate } from "@/lib/hooks/useNavigate";
 import { useT } from "@/lib/i18n";
 import { ROUTES } from "@/lib/routes";
@@ -23,7 +23,6 @@ export function SituationDetailPage() {
   const t = useT();
   const handleBack = useBackNavigate();
   const situations = useSituations();
-  const { reminders } = useRights(); // TODO: Update this for specific situation detail reminders
 
   const situationId = params.id ?? "";
 
@@ -94,7 +93,7 @@ export function SituationDetailPage() {
             copiedScript={copiedScript}
             onCopy={handleCopyScript}
           />
-          <RememberCard reminders={reminders} />
+          <RememberCard reminders={situation.remember.items} />
           <ActionButtons
             onMoreDetails={handleMoreDetails}
             onEmergencyChecklist={handleEmergencyChecklist}

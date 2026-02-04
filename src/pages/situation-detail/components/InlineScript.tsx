@@ -67,7 +67,7 @@ export function InlineScript({
             className={cn(
               "w-full text-left min-h-11",
               "p-3 overflow-hidden rounded-md",
-              "border border-border/50 bg-muted/30",
+              "border border-border/80 bg-muted/30",
               "transition-colors motion-reduce:transition-none",
               "hover:bg-muted/50 active:bg-muted/70",
               "focus-visible:outline-none focus-visible:ring-2",
