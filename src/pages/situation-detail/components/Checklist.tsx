@@ -139,7 +139,7 @@ export function Checklist({
                 {/* Inline children sit inside the same card container */}
                 {hasInlineContent && (
                   <div className="px-4 pb-4 space-y-3">
-                    <div className="mt-3 pt-3 border-t border-border/99"></div>
+                    <div className="border-t border-border/99"></div>
                     {hasScript && (
                       <InlineScript
                         script={step.script!}

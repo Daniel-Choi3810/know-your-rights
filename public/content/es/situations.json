@@ -8,18 +8,18 @@
       },
       {
         "text": "Pregunte quiénes son y por qué están allí.",
-        "script": "¿Quién es usted y por qué está aquí?"
+        "script": "Who are you, and why are you here?"
       },
       {
         "text": "Pida ver una orden firmada por un juez.",
-        "script": "Por favor, muéstreme una orden firmada por un juez.",
+        "script": "Please show me a warrant signed by a judge.",
         "conditionals": [
           {
             "heading": "Si dicen que tienen una orden",
             "steps": [
               {
                 "text": "Pídales que le muestren la orden.",
-                "script": "Por favor, muestre la orden por la ventana o deslícela por debajo de la puerta para que pueda leerla."
+                "script": "Please show the warrant through the window, or slide it under the door so I can read it."
               },
               {
                 "text": "Verifique que la orden esté firmada por un juez."
@@ -36,6 +36,7 @@
       },
       {
         "text": "No dé su consentimiento para que entren si no pueden mostrar una orden válida.",
+        "script": "I do not consent to your entry.",
         "conditionals": [
           {
             "heading": "Si entran de todos modos",
@@ -47,7 +48,12 @@
                 "text": "Reitere claramente que no da su consentimiento, pero no se resista."
               },
               {
-                "text": "No responda preguntas ni firme ningún documento."
+                "text": "No responda preguntas.",
+                "script": "I am exercising my right to remain silent."
+              },
+              {
+                "text": "No firme ningún documento.",
+                "script": "I do not consent to signing any documents."
               }
             ]
           }
@@ -55,14 +61,14 @@
       },
       {
         "text": "Permanezca en silencio si continúan haciendo preguntas o exigiendo cosas.",
-        "script": "Estoy ejerciendo mi derecho a permanecer en silencio.",
+        "script": "I am exercising my right to remain silent.",
         "conditionals": [
           {
             "heading": "Si lo detienen",
             "action": { "type": "route", "to": "detained" },
             "steps": [
               {
-                "text": "Vaya a la sección “Alguien me detuvo”."
+                "text": "Vaya a la sección \"Alguien me detuvo\"."
               }
             ]
           }

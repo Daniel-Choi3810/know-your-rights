@@ -1,7 +1,7 @@
 import { useLanguage } from "@/context/LanguageContext";
-import { cn } from "@/lib/utils";
 import type { SupportedLang } from "@/lib/content";
 import { useT } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 const OPTIONS: { lang: SupportedLang; label: string }[] = [
   { lang: "en", label: "EN" },
@@ -16,7 +16,7 @@ export function LanguageSwitcher() {
     <div
       role="radiogroup"
       aria-label={t("lang.label")}
-      className="inline-flex rounded-full border border-2 overflow-hidden"
+      className="inline-flex rounded-full border-2 overflow-hidden"
     >
       {OPTIONS.map(({ lang: optionLang, label }) => (
         <button

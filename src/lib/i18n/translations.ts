@@ -57,6 +57,7 @@ const en = {
   "detail.hideScript": "Hide exact words",
   "detail.say": "Say:",
   "detail.then": "Then:",
+  "detail.navigateDetained": "Detained or in custody",
 
   // Search
   "search.heading": "What\u2019s happening right now?",
@@ -224,6 +225,7 @@ const es: Record<keyof typeof en, string> = {
   "detail.hideScript": "Ocultar palabras exactas",
   "detail.say": "Di:",
   "detail.then": "Entonces:",
+  "detail.navigateDetained": "Detenido o bajo custodia",
 
   "search.heading": "\u00bfQu\u00e9 est\u00e1 pasando ahora?",
   "search.moreOptions": "M\u00e1s opciones a la derecha \u2192",

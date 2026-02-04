@@ -1,5 +1,5 @@
 import { useRoute } from "preact-iso";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "preact/hooks";
 
 import { PageLayout } from "@/components/Layout/PageLayout";
 import { SecondaryPageHeader } from "@/components/SecondaryPageHeader";

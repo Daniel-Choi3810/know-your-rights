@@ -50,7 +50,10 @@ export const SITUATION_DATA: Record<string, SituationData> = {
                 text: "Clearly restate your non-consent, but do not resist.",
               },
               {
-                text: "Do not answer questions or sign any documents.",
+                text: "Do not answer questions.",
+              },
+              {
+                text: "Do not sign any documents.",
               },
             ],
           },

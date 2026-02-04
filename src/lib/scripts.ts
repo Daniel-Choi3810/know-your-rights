@@ -56,6 +56,9 @@ export const SCRIPT_REGISTRY = {
       esMeaning:
         "Por favor, muestre la orden por la ventana o deslícela por debajo de la puerta para que pueda leerla.",
     },
+  "I do not consent to signing any documents.": {
+    esMeaning: "No doy mi consentimiento para firmar ningún documento.",
+  },
 
   // ─────────────────────────────────────────
   // Public / Vehicle context
