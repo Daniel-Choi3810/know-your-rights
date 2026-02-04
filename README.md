@@ -6,7 +6,7 @@ An offline-first Progressive Web App providing immediate, actionable guidance fo
 
 In high-stress encounters, people need clear answers to "what do I do right now?" — not legal textbooks. This app delivers:
 
-- **Step-by-step checklists** for common situations (someone at the door, traffic stops, workplace, detention)
+- **Step-by-step checklists** for common situations (Someone is at my door, traffic stops, workplace, detention)
 - **Copyable scripts** — exact phrases to say
 - **Works offline** — all content cached for when you need it most
 - **No data collection** — your safety is the priority
@@ -139,17 +139,18 @@ Each checklist step follows this format:
 
 ```jsonc
 {
-  "text": "Step instruction text",           // required
-  "script": "Exact words to say.",           // optional (0 or 1)
-  "conditionals": [                          // optional (0 to many)
+  "text": "Step instruction text", // required
+  "script": "Exact words to say.", // optional (0 or 1)
+  "conditionals": [
+    // optional (0 to many)
     {
       "heading": "If something happens",
       "steps": [
         { "text": "Sub-step text" },
-        { "text": "Sub-step with script", "script": "Say this." }
-      ]
-    }
-  ]
+        { "text": "Sub-step with script", "script": "Say this." },
+      ],
+    },
+  ],
 }
 ```
 

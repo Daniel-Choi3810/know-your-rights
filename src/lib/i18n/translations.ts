@@ -30,15 +30,15 @@ const en = {
   "home.viewAll": "See all situations \u2192",
 
   // Situation titles + hints
-  "situation.door.title": "Someone at the door",
+  "situation.door.title": "Someone at my door",
   "situation.door.hint": "Know your rights",
-  "situation.public.title": "Stopped in public",
+  "situation.public.title": "Someone stopped me in public",
   "situation.public.hint": "What to do",
-  "situation.work.title": "At work",
+  "situation.work.title": "Someone stopped me at work",
   "situation.work.hint": "Your workplace rights",
-  "situation.vehicle.title": "In a car",
+  "situation.vehicle.title": "Someone stopped me in my car ",
   "situation.vehicle.hint": "Traffic stops & more",
-  "situation.detained.title": "Arrested / detained",
+  "situation.detained.title": "Someone detained me",
   "situation.detained.hint": "Your rights matter",
   "situation.help.title": "Helping someone else",
   "situation.help.hint": "Be a good witness",
@@ -57,6 +57,7 @@ const en = {
   "detail.hideScript": "Hide exact words",
   "detail.say": "Say:",
   "detail.then": "Then:",
+  "detail.navigateDetained": "Detained or in custody",
 
   // Search
   "search.heading": "What\u2019s happening right now?",
@@ -118,7 +119,7 @@ const en = {
   "about.sourcesTitle": "Sources & updates",
   "about.lastReviewed": "Last reviewed",
   "about.reviewedDate": "January 2026",
-  "about.sourcedFrom": "Sourced from",
+  "about.sourcedFrom": "Informed by",
   "about.feedbackTitle": "Feedback",
   "about.feedbackBody":
     "Have suggestions or found an error? Send us feedback (links may not work offline).",
@@ -126,28 +127,29 @@ const en = {
   "about.emergencyNotice":
     "If you are in immediate danger, call emergency services (911 in the US) immediately.",
 
-  // About - info sections
   "about.info.whatThisIs.title": "What this app is",
   "about.info.whatThisIs.item1":
-    "Step-by-step guidance for interactions with law enforcement across different situations.",
+    "Plain-language Know Your Rights information for interactions with law enforcement across common situations.",
   "about.info.whatThisIs.item2":
-    "Copyable scripts and talking points to use in high-stress situations.",
+    "Clear, structured information and example phrases people may choose to use in high-stress moments.",
   "about.info.whatThisIs.item3":
-    "Works completely offline\u2014no data is collected or stored on our servers.",
+    "Works completely offline—no data is collected or stored on our servers.",
+
   "about.info.whatThisIsNot.title": "What this app is not",
   "about.info.whatThisIsNot.item1":
-    "Not a replacement for legal advice. Laws and procedures vary by jurisdiction.",
+    "Not legal advice, and not a substitute for an attorney.",
   "about.info.whatThisIsNot.item2":
-    "Always consult a licensed attorney for advice on your specific situation.",
+    "Laws and procedures vary by jurisdiction and individual circumstances.",
   "about.info.whatThisIsNot.item3":
-    "This information is educational in nature and may not apply to all locations.",
+    "This information is educational in nature and may not apply in every situation.",
+
   "about.info.privacy.title": "Privacy",
   "about.info.privacy.item1":
     "No tracking, analytics, or third-party services.",
   "about.info.privacy.item2":
     "No accounts, logins, or personal information collection.",
   "about.info.privacy.item3":
-    "Only accessibility settings (language) stored locally on your device.",
+    "Only accessibility settings (such as language) are stored locally on your device.",
 
   // Resource section titles & helpers
   "resources.section.helpNow.title": "Get Help Now",
@@ -169,6 +171,11 @@ const en = {
 
   // Language
   "lang.label": "Language",
+
+  // Footer
+  "footer.educational": "Educational information only.",
+  "footer.notLegalAdvice": "Not legal advice.",
+  "footer.lawsVary": "Laws vary by location.",
 } as const;
 
 const es: Record<keyof typeof en, string> = {
@@ -198,17 +205,17 @@ const es: Record<keyof typeof en, string> = {
   "home.subheading": "Elige una situaci\u00f3n abajo",
   "home.viewAll": "Ver todas las situaciones \u2192",
 
-  "situation.door.title": "Alguien en la puerta",
+  "situation.door.title": "Hay alguien en mi puerta",
   "situation.door.hint": "Conoce tus derechos",
-  "situation.public.title": "Detenido en p\u00fablico",
+  "situation.public.title": "Alguien me detuvo en la calle",
   "situation.public.hint": "Qu\u00e9 hacer",
-  "situation.work.title": "En el trabajo",
+  "situation.work.title": "Alguien me detuvo en el trabajo",
   "situation.work.hint": "Tus derechos laborales",
-  "situation.vehicle.title": "En un veh\u00edculo",
+  "situation.vehicle.title": "Alguien me detuvo en mi vehículo",
   "situation.vehicle.hint": "Paradas de tr\u00e1fico y m\u00e1s",
-  "situation.detained.title": "Arrestado / detenido",
+  "situation.detained.title": "Alguien me detuvo",
   "situation.detained.hint": "Tus derechos importan",
-  "situation.help.title": "Ayudando a alguien",
+  "situation.help.title": "Estoy intentando ayudar a otra persona",
   "situation.help.hint": "S\u00e9 un buen testigo",
 
   "detail.header": "Qu\u00e9 hacer ahora",
@@ -224,6 +231,7 @@ const es: Record<keyof typeof en, string> = {
   "detail.hideScript": "Ocultar palabras exactas",
   "detail.say": "Di:",
   "detail.then": "Entonces:",
+  "detail.navigateDetained": "Detenido o bajo custodia",
 
   "search.heading": "\u00bfQu\u00e9 est\u00e1 pasando ahora?",
   "search.moreOptions": "M\u00e1s opciones a la derecha \u2192",
@@ -276,39 +284,40 @@ const es: Record<keyof typeof en, string> = {
     "No es consejo legal. Los recursos se proporcionan con fines informativos.",
 
   "about.title": "Acerca de",
-  "about.tagline": "Sin conexi\u00f3n, privado, educativo.",
+  "about.tagline": "Sin conexión, privada, educativa.",
   "about.sourcesTitle": "Fuentes y actualizaciones",
-  "about.lastReviewed": "\u00daltima revisi\u00f3n",
-  "about.reviewedDate": "Enero 2026",
-  "about.sourcedFrom": "Fuentes",
+  "about.lastReviewed": "Última revisión",
+  "about.reviewedDate": "Enero de 2026",
+  "about.sourcedFrom": "Basado en",
   "about.feedbackTitle": "Comentarios",
   "about.feedbackBody":
-    "\u00bfTienes sugerencias o encontraste un error? Env\u00edanos comentarios (los enlaces pueden no funcionar sin conexi\u00f3n).",
-  "about.emailUs": "Env\u00edanos un correo",
+    "¿Tiene sugerencias o encontró un error? Envíenos sus comentarios (los enlaces pueden no funcionar sin conexión).",
+  "about.emailUs": "Escríbanos",
   "about.emergencyNotice":
-    "Si est\u00e1s en peligro inmediato, llama a servicios de emergencia (911 en EE.UU.) inmediatamente.",
+    "Si se encuentra en peligro inmediato, llame a los servicios de emergencia (911 en Estados Unidos) de inmediato.",
 
-  "about.info.whatThisIs.title": "Qu\u00e9 es esta app",
+  "about.info.whatThisIs.title": "Qué es esta aplicación",
   "about.info.whatThisIs.item1":
-    "Gu\u00eda paso a paso para interacciones con las autoridades en diferentes situaciones.",
+    "Información sobre sus derechos, en lenguaje claro, para interacciones con las fuerzas del orden en situaciones comunes.",
   "about.info.whatThisIs.item2":
-    "Guiones copiables y puntos de conversaci\u00f3n para situaciones de alto estr\u00e9s.",
+    "Información estructurada y frases de ejemplo que las personas pueden elegir usar en momentos de mucho estrés.",
   "about.info.whatThisIs.item3":
-    "Funciona completamente sin conexi\u00f3n\u2014no se recopilan ni almacenan datos en nuestros servidores.",
-  "about.info.whatThisIsNot.title": "Qu\u00e9 no es esta app",
+    "Funciona completamente sin conexión—no se recopilan ni almacenan datos en nuestros servidores.",
+
+  "about.info.whatThisIsNot.title": "Qué no es esta aplicación",
   "about.info.whatThisIsNot.item1":
-    "No sustituye el consejo legal. Las leyes var\u00edan seg\u00fan la jurisdicci\u00f3n.",
+    "No es asesoramiento legal ni sustituye a un abogado.",
   "about.info.whatThisIsNot.item2":
-    "Siempre consulta a un abogado para asesor\u00eda sobre tu situaci\u00f3n espec\u00edfica.",
+    "Las leyes y los procedimientos varían según la jurisdicción y las circunstancias individuales.",
   "about.info.whatThisIsNot.item3":
-    "Esta informaci\u00f3n es educativa y puede no aplicar en todas las ubicaciones.",
+    "Esta información es de carácter educativo y puede no aplicarse a todas las situaciones.",
+
   "about.info.privacy.title": "Privacidad",
-  "about.info.privacy.item1":
-    "Sin rastreo, an\u00e1lisis ni servicios de terceros.",
+  "about.info.privacy.item1": "Sin rastreo, análisis ni servicios de terceros.",
   "about.info.privacy.item2":
-    "Sin cuentas, inicios de sesi\u00f3n ni recolecci\u00f3n de informaci\u00f3n personal.",
+    "Sin cuentas, inicios de sesión ni recopilación de información personal.",
   "about.info.privacy.item3":
-    "Solo configuraciones de accesibilidad almacenadas localmente en tu dispositivo.",
+    "Solo se guardan localmente en su dispositivo las configuraciones de accesibilidad (como el idioma).",
 
   "resources.section.helpNow.title": "Obt\u00e9n ayuda ahora",
   "resources.section.helpNow.helper":
@@ -326,6 +335,11 @@ const es: Record<keyof typeof en, string> = {
   "notFound.searchSituations": "Buscar situaciones",
 
   "lang.label": "Idioma",
+
+  // Footer
+  "footer.educational": "Solo información educativa.",
+  "footer.notLegalAdvice": "No es consejo legal.",
+  "footer.lawsVary": "Las leyes varían según la ubicación.",
 };
 
 export type TranslationKey = keyof typeof en;

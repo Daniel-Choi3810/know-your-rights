@@ -1,8 +1,8 @@
-import type { LucideIcon } from "lucide-react";
 import { useAccessibility } from "@/context/AccessibilityContext";
+import { useT, type TranslationKey } from "@/lib/i18n";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
-import { useT, type TranslationKey } from "@/lib/i18n";
+import type { LucideIcon } from "lucide-react";
 
 export interface Situation {
   id: string;
@@ -48,7 +48,7 @@ export function SituationButton({
           {t(situation.titleKey)}
         </p>
         <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
-          {t(situation.hintKey)}
+          {/* {t(situation.hintKey)} */}
         </p>
       </div>
     </button>

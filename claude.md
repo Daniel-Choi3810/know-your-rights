@@ -236,13 +236,13 @@ Each situation in `public/content/{lang}/situations.json` and `src/pages/situati
 ```jsonc
 {
   "door": {
-    "title": "Someone at the door",
+    "title": "Someone is at my door",
     "context": "home",
     "checklist": [
       { "text": "Plain step with no extras" },
       {
         "text": "Step with exact words to say",
-        "script": "I do not consent to a search."
+        "script": "I do not consent to a search.",
       },
       {
         "text": "Step with script and conditionals",
@@ -252,13 +252,16 @@ Each situation in `public/content/{lang}/situations.json` and `src/pages/situati
             "heading": "If they say they have a warrant",
             "steps": [
               { "text": "Plain bullet" },
-              { "text": "Bullet with script", "script": "I want to speak to a lawyer." }
-            ]
-          }
-        ]
-      }
-    ]
-  }
+              {
+                "text": "Bullet with script",
+                "script": "I want to speak to a lawyer.",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
 }
 ```
 
@@ -297,35 +300,35 @@ JSON / constants.ts (ChecklistStep[])
 
 ## Key Components
 
-| Component              | Purpose                                   | Status  |
-| ---------------------- | ----------------------------------------- | ------- |
-| `PageLayout`           | Consistent page structure with nav        | ✅ Done |
-| `BottomNavBar`         | Fixed bottom navigation                   | ✅ Done |
-| `Header`               | Shared sticky header with title           | ✅ Done |
-| `SituationButton`      | Situation card in home grid               | ✅ Done |
-| `SituationGrid`        | Grid of situation buttons                 | ✅ Done |
-| `QuickRightsCard`      | Primary CTA card                          | ✅ Done |
-| `SituationCard`        | Card for situation list (searchable)      | ✅ Done |
-| `SituationGroup`       | Groups situations by context with icon    | ✅ Done |
-| `SearchBar`            | Sticky search with clear button           | ✅ Done |
-| `EmptyState`           | No results with suggestions               | ✅ Done |
-| `Checklist`            | Inline flow: numbered steps + scripts + conditionals | ✅ Done |
-| `InlineScriptReveal`   | Collapsible "Show exact words" per step   | ✅ Done |
+| Component              | Purpose                                                     | Status  |
+| ---------------------- | ----------------------------------------------------------- | ------- |
+| `PageLayout`           | Consistent page structure with nav                          | ✅ Done |
+| `BottomNavBar`         | Fixed bottom navigation                                     | ✅ Done |
+| `Header`               | Shared sticky header with title                             | ✅ Done |
+| `SituationButton`      | Situation card in home grid                                 | ✅ Done |
+| `SituationGrid`        | Grid of situation buttons                                   | ✅ Done |
+| `QuickRightsCard`      | Primary CTA card                                            | ✅ Done |
+| `SituationCard`        | Card for situation list (searchable)                        | ✅ Done |
+| `SituationGroup`       | Groups situations by context with icon                      | ✅ Done |
+| `SearchBar`            | Sticky search with clear button                             | ✅ Done |
+| `EmptyState`           | No results with suggestions                                 | ✅ Done |
+| `Checklist`            | Inline flow: numbered steps + scripts + conditionals        | ✅ Done |
+| `InlineScriptReveal`   | Collapsible "Show exact words" per step                     | ✅ Done |
 | `ConditionalAccordion` | Expandable conditional branches with per-step script toggle | ✅ Done |
-| `ActionButtons`        | Emergency hotline + share buttons         | ✅ Done |
-| `RightsList`           | Core rights list with dividers            | ✅ Done |
-| `WarrantGrid`          | 2-column search/warrant cards             | ✅ Done |
-| `RememberCard`         | Highlighted reminder callout              | ✅ Done |
-| `ResourceCard`         | Resource with call/website actions        | ✅ Done |
-| `ResourceSection`      | Grouped resources with header             | ✅ Done |
-| `OfflineNotice`        | Offline warning banner                    | ✅ Done |
-| `InfoSection`          | Reusable card with icon list (about page) | ✅ Done |
-| `SourcesSection`       | Last reviewed + sources list              | ✅ Done |
-| `FeedbackSection`      | Contact card with email action            | ✅ Done |
-| `EmergencyNotice`      | Emergency services callout                | ✅ Done |
-| `LanguageSwitcher`     | Toggle English/Spanish                    | ✅ Done |
-| `UpdateBanner`         | "New content available" notification      | 🔲 Todo |
-| `SafetyNoticeModal`    | First-launch disclaimer                   | 🔲 Todo |
+| `ActionButtons`        | Emergency hotline + share buttons                           | ✅ Done |
+| `RightsList`           | Core rights list with dividers                              | ✅ Done |
+| `WarrantGrid`          | 2-column search/warrant cards                               | ✅ Done |
+| `RememberCard`         | Highlighted reminder callout                                | ✅ Done |
+| `ResourceCard`         | Resource with call/website actions                          | ✅ Done |
+| `ResourceSection`      | Grouped resources with header                               | ✅ Done |
+| `OfflineNotice`        | Offline warning banner                                      | ✅ Done |
+| `InfoSection`          | Reusable card with icon list (about page)                   | ✅ Done |
+| `SourcesSection`       | Last reviewed + sources list                                | ✅ Done |
+| `FeedbackSection`      | Contact card with email action                              | ✅ Done |
+| `EmergencyNotice`      | Emergency services callout                                  | ✅ Done |
+| `LanguageSwitcher`     | Toggle English/Spanish                                      | ✅ Done |
+| `UpdateBanner`         | "New content available" notification                        | 🔲 Todo |
+| `SafetyNoticeModal`    | First-launch disclaimer                                     | 🔲 Todo |
 
 ## Pages Specification
 
@@ -333,7 +336,7 @@ JSON / constants.ts (ChecklistStep[])
 
 - "What's happening?" situation picker with large buttons:
   - Someone is at the door
-  - Stopped in public
+  - Someone stopped me in public
   - At work
   - In a vehicle
   - Detention/custody

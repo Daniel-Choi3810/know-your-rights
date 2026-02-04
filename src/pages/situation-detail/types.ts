@@ -8,10 +8,26 @@ export interface StepItem {
 /** A checklist step that may carry an inline script and/or conditional branches. */
 export interface ChecklistStep extends StepItem {
   conditionals?: ConditionalItem[];
+  note?: string;
+}
+
+export interface ActionMeta {
+  type: string;
+  to: string;
+}
+
+export interface RememberItem {
+  items: string[];
+}
+
+export interface ActionMeta {
+  type: string;
+  to: string;
 }
 
 export interface ConditionalItem {
   heading: string;
+  action?: ActionMeta;
   steps: StepItem[];
   children?: ConditionalItem[];
   // TODO: deeper nesting (>2 levels) is ignored by the renderer
@@ -21,6 +37,7 @@ export interface SituationData {
   title: string;
   checklist: ChecklistStep[];
   context: SituationContext;
+  remember: RememberItem;
 }
 
 /** Normalised view-model consumed by the Checklist renderer. */
@@ -28,6 +45,7 @@ export interface InlineFlowStep {
   text: string;
   script?: string;
   conditionals: ConditionalItem[];
+  note?: string;
 }
 
 import type { TranslationKey } from "@/lib/i18n";

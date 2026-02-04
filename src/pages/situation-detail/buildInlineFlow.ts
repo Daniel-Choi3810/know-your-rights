@@ -8,12 +8,11 @@ import type { ChecklistStep, InlineFlowStep } from "./types";
  * conditionals, so this is a straight mapping that defaults missing
  * optional fields.
  */
-export function buildInlineFlow(
-  checklist: ChecklistStep[],
-): InlineFlowStep[] {
+export function buildInlineFlow(checklist: ChecklistStep[]): InlineFlowStep[] {
   return checklist.map((step) => ({
     text: step.text,
     script: step.script,
     conditionals: step.conditionals ?? [],
+    note: step.note,
   }));
 }
