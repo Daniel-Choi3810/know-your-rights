@@ -85,8 +85,8 @@ export function InlineScript({
                   &ldquo;{script}&rdquo;
                 </p>
                 {meaning && (
-                  <p className="mt-1 text-sm text-muted-foreground italic">
-                    {meaning}
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    <span className="italic">{meaning}</span>
                   </p>
                 )}
               </div>

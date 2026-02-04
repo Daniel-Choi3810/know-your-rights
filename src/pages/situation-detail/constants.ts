@@ -50,7 +50,10 @@ export const SITUATION_DATA: Record<string, SituationData> = {
                 text: "Clearly restate your non-consent, but do not resist.",
               },
               {
-                text: "Do not answer questions or sign any documents.",
+                text: "Do not answer questions.",
+              },
+              {
+                text: "Do not sign any documents.",
               },
             ],
           },
@@ -62,6 +65,7 @@ export const SITUATION_DATA: Record<string, SituationData> = {
         conditionals: [
           {
             heading: "If they detain you",
+            action: { type: "route", to: "detained" },
             steps: [
               {
                 text: "Navigate to the ‘Someone detained me’ section.",

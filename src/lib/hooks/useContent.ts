@@ -29,11 +29,21 @@ export function useSituations(): SituationsContent {
   const [data, setData] = useState<SituationsContent>(SITUATION_DATA);
 
   useEffect(() => {
-    loadSituations()
-      .then(setData)
+    let cancelled = false;
+
+    loadSituations(lang)
+      .then((result) => {
+        if (!cancelled) {
+          setData(result);
+        }
+      })
       .catch(() => {
         // Inline fallback already set as initial state
       });
+
+    return () => {
+      cancelled = true;
+    };
   }, [lang]);
 
   return data;
@@ -53,18 +63,28 @@ export function useRights(): RightsContent {
   });
 
   useEffect(() => {
-    loadRights()
-      .then(setData)
+    let cancelled = false;
+
+    loadRights(lang)
+      .then((result) => {
+        if (!cancelled) {
+          setData(result);
+        }
+      })
       .catch(() => {
         // Inline fallback already set as initial state
       });
+
+    return () => {
+      cancelled = true;
+    };
   }, [lang]);
 
   return data;
 }
 
 /**
- * Load situations content from JSON with inline fallback.
+ * Load resources content from JSON with inline fallback.
  * Returns data immediately from inline constants, then updates
  * from JSON if available. Re-fetches when language changes.
  */
@@ -73,11 +93,21 @@ export function useResources(): ResourcesContent {
   const [data, setData] = useState<ResourcesContent>(RESOURCE_SECTIONS);
 
   useEffect(() => {
-    loadResources()
-      .then(setData)
+    let cancelled = false;
+
+    loadResources(lang)
+      .then((result) => {
+        if (!cancelled) {
+          setData(result);
+        }
+      })
       .catch(() => {
         // Inline fallback already set as initial state
       });
+
+    return () => {
+      cancelled = true;
+    };
   }, [lang]);
 
   return data;
@@ -93,11 +123,21 @@ export function useAbout(): AboutContent {
   const [data, setData] = useState<AboutContent>({ sources: SOURCES });
 
   useEffect(() => {
-    loadAbout()
-      .then(setData)
+    let cancelled = false;
+
+    loadAbout(lang)
+      .then((result) => {
+        if (!cancelled) {
+          setData(result);
+        }
+      })
       .catch(() => {
         // Inline fallback already set as initial state
       });
+
+    return () => {
+      cancelled = true;
+    };
   }, [lang]);
 
   return data;

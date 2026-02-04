@@ -36,6 +36,7 @@
       },
       {
         "text": "Do not consent to entry if they cannot produce a valid warrant.",
+        "script": "I do not consent to your entry.",
         "conditionals": [
           {
             "heading": "If they enter anyway",
@@ -47,7 +48,12 @@
                 "text": "Clearly restate your non-consent, but do not resist."
               },
               {
-                "text": "Do not answer questions or sign any documents."
+                "text": "Do not answer questions.",
+                "script": "I am exercising my right to remain silent."
+              },
+              {
+                "text": "Do not sign any documents.",
+                "script": "I do not consent to signing any documents."
               }
             ]
           }

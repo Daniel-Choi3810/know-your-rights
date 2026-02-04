@@ -141,10 +141,10 @@ function ConditionalAccordionItem({
       {isDetainedRoute ? (
         <button //TODO: Style button later
           type="button"
-          className="border-2 rounded-3xl px-4"
+          className="bg-secondary text-secondary-foreground border-2 rounded-3xl px-4"
           onClick={() => handleSituationSelect("detained")}
         >
-          Go to “Detained or in custody” →
+          {t("detail.navigateDetained")} →
         </button>
       ) : (
         <div>
@@ -152,14 +152,14 @@ function ConditionalAccordionItem({
             {t("detail.then")}
           </p>
           {/* Steps — each step may have an optional per-step script toggle */}
-          <ul>
+          <ul className="flex flex-col gap-y-1">
             {conditional.steps.map((step, stepIdx) => {
               const hasScript = !!step.script && !!onCopy;
               return (
-                <li key={stepIdx} className="space-y-1">
+                <li key={stepIdx}>
                   <div
                     className={cn(
-                      "flex items-center gap-3 text-foreground leading-relaxed",
+                      "flex gap-3 text-foreground leading-relaxed",
                       bodyClass,
                     )}
                   >
