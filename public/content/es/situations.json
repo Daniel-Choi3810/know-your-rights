@@ -4,101 +4,71 @@
     "context": "home",
     "checklist": [
       {
-        "text": "Mantén la calma. Mantén la puerta cerrada y habla a través de la puerta si es posible."
+        "text": "No abra la puerta."
       },
       {
-        "text": "Pregunta quiénes son y por qué están ahí. Pídeles que muestren su identificación a través de una ventana o cámara."
+        "text": "Pregunte quiénes son y por qué están allí.",
+        "script": "Who are you, and why are you here?"
       },
       {
-        "text": "No abras la puerta solo porque te lo pidan. Si dicen que tienen una orden judicial, pide verla.",
-        "script": "I want to see your warrant.",
+        "text": "Pida ver una orden firmada por un juez.",
+        "script": "Please show me a warrant signed by a judge.",
         "conditionals": [
           {
-            "heading": "Si dicen que tienen una orden judicial",
+            "heading": "Si dicen que tienen una orden",
             "steps": [
               {
-                "text": "Pídeles que deslicen la orden por debajo de la puerta o que la muestren a través de una ventana o cámara para que puedas leerla."
+                "text": "Pídales que le muestren la orden.",
+                "script": "Please show the warrant through the window, or slide it under the door so I can read it."
               },
               {
-                "text": "Verifica el nombre y la dirección, qué áreas pueden registrar y si está firmada por un juez."
+                "text": "Verifique que la orden esté firmada por un juez."
               },
               {
-                "text": "Si no coincide contigo o con tu dirección, o no está firmada por un juez, di que no das tu consentimiento para que entren."
+                "text": "Verifique que tenga su nombre correcto y la dirección de su domicilio."
               },
               {
-                "text": "Si entran de todos modos, no te resistas. Di que no das tu consentimiento y mantén las manos visibles."
+                "text": "No abra la puerta a menos que la orden sea válida."
               }
             ]
           }
         ]
       },
       {
-        "text": "Si te piden permiso para entrar, puedes decir que no. No tienes que dejarlos entrar sin una orden judicial válida.",
+        "text": "No dé su consentimiento para que entren si no pueden mostrar una orden válida.",
+        "script": "I do not consent to your entry.",
         "conditionals": [
           {
-            "heading": "Si te piden permiso para entrar",
+            "heading": "Si entran de todos modos",
             "steps": [
               {
-                "text": "Di claramente que no das permiso para que entren."
+                "text": "Mantenga la calma."
               },
               {
-                "text": "Repite tu negativa si es necesario y mantén la puerta cerrada."
+                "text": "Reitere claramente que no da su consentimiento, pero no se resista."
               },
               {
-                "text": "Evita responder preguntas más allá de identificarte si así lo exige la ley en tu área."
-              },
-              {
-                "text": "Si te sientes seguro, considera grabar por tu seguridad y la de ellos.",
-                "script": "I am recording for everyone’s safety."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "text": "Si quieren registrarte a ti, tu casa o tus pertenencias, puedes negarte. Dilo claramente.",
-        "script": "I do not consent to a search.",
-        "conditionals": [
-          {
-            "heading": "Si quieren registrarte a ti o a tus pertenencias",
-            "steps": [
-              {
-                "text": "Di que no das tu consentimiento para ningún registro.",
-                "script": "I do not consent to a search."
-              },
-              {
-                "text": "No los bloquees físicamente. Si registran de todos modos, sigue repitiendo que no das tu consentimiento."
-              },
-              {
-                "text": "No firmes nada que no entiendas."
-              },
-              {
-                "text": "Anota los detalles que puedas recordar: nombres, agencia, números de placa, hora y qué registraron."
-              }
-            ]
-          }
-        ]
-      },
-      { "text": "Paso 4 - marcador de posici\u00f3n" },
-      {
-        "text": "Si eres arrestado o puesto bajo custodia, no te resistas. Pide un abogado y ejerce tu derecho a guardar silencio.",
-        "conditionals": [
-          {
-            "heading": "Si te arrestan",
-            "steps": [
-              {
-                "text": "Mantén las manos visibles y no te resistas."
-              },
-              {
-                "text": "Di que quieres hablar con un abogado.",
-                "script": "I want to speak to a lawyer."
-              },
-              {
-                "text": "Di que estás ejerciendo tu derecho a guardar silencio.",
+                "text": "No responda preguntas.",
                 "script": "I am exercising my right to remain silent."
               },
               {
-                "text": "No respondas preguntas ni firmes documentos sin la presencia de tu abogado."
+                "text": "No firme ningún documento.",
+                "script": "I do not consent to signing any documents."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "text": "Permanezca en silencio si continúan haciendo preguntas o exigiendo cosas.",
+        "script": "I am exercising my right to remain silent.",
+        "conditionals": [
+          {
+            "heading": "Si lo detienen",
+            "action": { "type": "route", "to": "detained" },
+            "steps": [
+              {
+                "text": "Vaya a la sección \"Alguien me detuvo\"."
               }
             ]
           }

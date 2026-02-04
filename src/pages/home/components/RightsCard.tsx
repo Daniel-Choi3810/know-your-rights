@@ -21,7 +21,7 @@ export function RightsCard({ onNavigate }: RightsCardProps) {
         "w-full",
         "min-h-16 px-5 py-6",
         "flex items-center justify-between gap",
-        "rounded-2xl",
+        "rounded-3xl",
         // Make it feel like a real button (not a card/banner)
         "bg-primary text-primary-foreground",
         "shadow-sm",
