@@ -20,6 +20,11 @@ export interface RememberItem {
   items: string[];
 }
 
+export interface ActionMeta {
+  type: string;
+  to: string;
+}
+
 export interface ConditionalItem {
   heading: string;
   action?: ActionMeta;
