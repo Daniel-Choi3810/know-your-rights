@@ -12,12 +12,13 @@ import type { SituationData } from "@/pages/situation-detail/types";
 export interface RightItem {
   title: string;
   description: string;
+  amendments: readonly string[];
 }
 
 export interface RightsContent {
-  coreRights: RightItem[];
-  searchesAndWarrants: RightItem[];
-  reminders: string[];
+  coreRights: readonly RightItem[];
+  searchesAndWarrants: readonly RightItem[];
+  reminders: readonly string[];
 }
 
 export type SituationsContent = Record<string, SituationData>;
@@ -28,12 +29,11 @@ export interface AboutContent {
   sources: readonly SourceItem[];
 }
 
-// -- In-memory cache --
+// -- In-memory cache (per-language) --
 
-let cachedSituations: SituationsContent | null = null;
-let cachedRights: RightsContent | null = null;
-let cachedResources: ResourcesContent | null = null;
-let cachedAbout: AboutContent | null = null;
+const cachedSituations: Partial<Record<SupportedLang, SituationsContent>> = {};
+const cachedRights: Partial<Record<SupportedLang, RightsContent>> = {};
+const cachedResources: Partial<Record<SupportedLang, ResourcesContent>> = {};
 
 // -- Language --
 
@@ -79,62 +79,55 @@ async function fetchJSON<T>(path: string): Promise<T> {
 
 /**
  * Load situations content from JSON.
- * Returns cached data if available, otherwise fetches.
+ * Returns cached data if available for the specified language, otherwise fetches.
+ * @param lang - The language to load content for (passed explicitly to avoid race conditions)
  */
-export async function loadSituations(): Promise<SituationsContent> {
-  if (cachedSituations) return cachedSituations;
+export async function loadSituations(lang?: SupportedLang): Promise<SituationsContent> {
+  const targetLang = lang ?? getLang();
+  if (cachedSituations[targetLang]) return cachedSituations[targetLang]!;
 
-  const lang = getLang();
   const data = await fetchJSON<SituationsContent>(
-    `/content/${lang}/situations.json`,
+    `/content/${targetLang}/situations.json`,
   );
-  cachedSituations = data;
+  cachedSituations[targetLang] = data;
   return data;
 }
 
 /**
  * Load rights content from JSON.
- * Returns cached data if available, otherwise fetches.
+ * Returns cached data if available for the specified language, otherwise fetches.
+ * @param lang - The language to load content for (passed explicitly to avoid race conditions)
  */
-export async function loadRights(): Promise<RightsContent> {
-  if (cachedRights) return cachedRights;
+export async function loadRights(lang?: SupportedLang): Promise<RightsContent> {
+  const targetLang = lang ?? getLang();
+  if (cachedRights[targetLang]) return cachedRights[targetLang]!;
 
-  const lang = getLang();
-  const data = await fetchJSON<RightsContent>(`/content/${lang}/rights.json`);
-  cachedRights = data;
+  const data = await fetchJSON<RightsContent>(`/content/${targetLang}/rights.json`);
+  cachedRights[targetLang] = data;
   return data;
 }
 
 /**
  * Loads resources content from JSON.
- * Returns cached data if available, otherwise fetches.
+ * Returns cached data if available for the specified language, otherwise fetches.
+ * @param lang - The language to load content for (passed explicitly to avoid race conditions)
  */
-export async function loadResources(): Promise<ResourcesContent> {
-  if (cachedResources) return cachedResources;
+export async function loadResources(lang?: SupportedLang): Promise<ResourcesContent> {
+  const targetLang = lang ?? getLang();
+  if (cachedResources[targetLang]) return cachedResources[targetLang]!;
 
-  const lang = getLang();
   const data = await fetchJSON<ResourcesContent>(
-    `/content/${lang}/resources.json`,
+    `/content/${targetLang}/resources.json`,
   );
-  cachedResources = data;
+  cachedResources[targetLang] = data;
   return data;
 }
 
-/**
- * Loads about content from JSON.
- * Returns cached data if available, otherwise fetches.
- */
-export async function loadAbout(): Promise<AboutContent> {
-  if (cachedAbout) return cachedAbout;
-
-  const lang = getLang();
-  const data = await fetchJSON<AboutContent>(`/content/${lang}/about.json`);
-  cachedAbout = data;
-  return data;
-}
 export function clearContentCache(): void {
-  cachedSituations = null;
-  cachedRights = null;
-  cachedResources = null;
-  cachedAbout = null;
+  // Clear all language caches
+  for (const lang of SUPPORTED_LANGS) {
+    delete cachedSituations[lang];
+    delete cachedRights[lang];
+    delete cachedResources[lang];
+  }
 }

@@ -81,11 +81,11 @@ export const SITUATION_ALIASES: Record<
     // ───────────────
     apartment: {
       mapsTo: "door",
-      title: "Someone at my apartment door",
+      title: "Someone is at my apartment door",
     },
     house: {
       mapsTo: "door",
-      title: "Someone at my house door",
+      title: "Someone is at my house door",
     },
 
     // ───────────────
@@ -176,11 +176,11 @@ export const SITUATION_ALIASES: Record<
     // ───────────────
     apartment: {
       mapsTo: "door",
-      title: "Alguien en la puerta de mi apartamento",
+      title: "Hay alguien en la puerta de mi apartamento",
     },
     house: {
       mapsTo: "door",
-      title: "Alguien en la puerta de mi casa",
+      title: "Hay alguien en la puerta de mi casa",
     },
 
     // ───────────────

@@ -79,7 +79,7 @@ export default function SituationsSearchPage() {
       {/* Sticky filter area — compact, reduced shadow */}
       <div
         className={cn(
-          "top-0 z-10",
+          "w-full top-0 z-10",
           "bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80",
           "border-b border-border/30",
           "shadow-sm",
@@ -98,7 +98,7 @@ export default function SituationsSearchPage() {
         </div>
       </div>
 
-      <main className="mx-auto max-w-md px-6 py-6 sm:max-w-2xl sm:px-6 pb-8">
+      <main className="w-full mx-auto max-w-md px-6 py-6 sm:max-w-2xl sm:px-6 pb-8">
         <SearchDisclosure value={searchQuery} onChange={handleSearchChange} />
 
         {/* Result count when actively filtering */}

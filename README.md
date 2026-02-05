@@ -6,16 +6,16 @@ An offline-first Progressive Web App providing immediate, actionable guidance fo
 
 In high-stress encounters, people need clear answers to "what do I do right now?" — not legal textbooks. This app delivers:
 
-- **Step-by-step checklists** for common situations (someone at the door, traffic stops, workplace, detention)
+- **Step-by-step checklists** for common situations (Someone is at my door, traffic stops, workplace, detention)
 - **Copyable scripts** — exact phrases to say
 - **Works offline** — all content cached for when you need it most
 - **No data collection** — your safety is the priority
 
 ## Features
 
-- **Situation Guides**: Actionable step-by-step checklists with numbered items
+- **Situation Guides**: Inline flow checklists with numbered steps, collapsible "exact words" scripts, and conditional branches
 - **Searchable Index**: Find situations quickly with real-time search
-- **Copyable Scripts**: Tap-to-copy phrases with visual feedback
+- **Copyable Scripts**: Tap-to-copy phrases with clipboard feedback and Spanish meaning display
 - **Quick Rights**: Condensed guide with core rights, warrants info, and reminders
 - **Resources**: External legal help, hotlines, and community support
 - **About**: App info, privacy policy, sources, and feedback contact
@@ -86,8 +86,10 @@ src/
 │   │   ├── hooks/       # useSituationSearch
 │   │   └── constants.ts # Pre-computed data
 │   ├── situation-detail/ # Individual situation view
-│   │   ├── components/  # Checklist, ScriptCards, RightsSection
-│   │   └── hooks/       # useCopyToClipboard
+│   │   ├── components/  # Checklist, InlineScriptReveal, ConditionalAccordion, ActionButtons
+│   │   ├── buildInlineFlow.ts # Normalises ChecklistStep[] → InlineFlowStep[]
+│   │   ├── types.ts     # StepItem, ChecklistStep, ConditionalItem, SituationData
+│   │   └── constants.ts # Inline fallback situation data
 │   ├── quick-rights/    # Condensed rights reference
 │   │   ├── components/  # RightsList, WarrantGrid, RememberCard
 │   │   └── constants.ts # Rights data
@@ -129,9 +131,30 @@ public/
 
 1. Add the situation entry to `public/content/en/situations.json`
 2. Add the inline fallback in `src/pages/situation-detail/constants.ts`
-3. Follow the `SituationData` type in `src/pages/situation-detail/types.ts`
-4. Add Spanish translation in `public/content/es/situations.json` (when available)
+3. Add Spanish translation in `public/content/es/situations.json` (`script` values stay in English as keys into `SCRIPT_REGISTRY`)
+4. Follow the `ChecklistStep` type in `src/pages/situation-detail/types.ts`
 5. Test offline functionality after `npm run build && npm run preview`
+
+Each checklist step follows this format:
+
+```jsonc
+{
+  "text": "Step instruction text", // required
+  "script": "Exact words to say.", // optional (0 or 1)
+  "conditionals": [
+    // optional (0 to many)
+    {
+      "heading": "If something happens",
+      "steps": [
+        { "text": "Sub-step text" },
+        { "text": "Sub-step with script", "script": "Say this." },
+      ],
+    },
+  ],
+}
+```
+
+All `script` values must be registered in `SCRIPT_REGISTRY` (`src/lib/scripts.ts`) with a corresponding `esMeaning` for Spanish display.
 
 ### Component Development
 

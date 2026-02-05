@@ -1,5 +1,5 @@
 import { useRoute } from "preact-iso";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "preact/hooks";
 
 import { PageLayout } from "@/components/Layout/PageLayout";
 import { SecondaryPageHeader } from "@/components/SecondaryPageHeader";
@@ -9,14 +9,10 @@ import { useSituations } from "@/lib/hooks/useContent";
 import { useNavigate } from "@/lib/hooks/useNavigate";
 import { useT } from "@/lib/i18n";
 import { ROUTES } from "@/lib/routes";
-import { SCRIPTS_BY_SITUATION_ID } from "@/lib/scripts";
+import { RememberCard } from "@/pages/rights/components/RememberCard";
 import { NotFoundPage } from "../_404";
-import {
-  ActionButtons,
-  Checklist,
-  ConditionalAccordion,
-  ScriptCards,
-} from "./components";
+import { buildInlineFlow } from "./buildInlineFlow";
+import { ActionButtons, Checklist } from "./components";
 import { resolveSituation } from "./resolveSituation";
 
 export function SituationDetailPage() {
@@ -54,21 +50,39 @@ export function SituationDetailPage() {
     return <NotFoundPage />;
   }
 
-  const { situation, title, note } = resolved;
+  const { situation, title } = resolved;
 
-  const scripts = SCRIPTS_BY_SITUATION_ID[resolved.canonicalId];
+  // Build the inline flow: steps + inline scripts + inline conditionals
+  const flowSteps = useMemo(
+    () => buildInlineFlow(situation.checklist),
+    [situation.checklist],
+  );
 
   const handleToggleChecklistItem = (key: string) => {
     setCheckedItems((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
-  const handleCopyScript = (script: string) => {
+  const handleCopyScript = async (script: string) => {
+    let copied = false;
     try {
-      navigator.clipboard?.writeText(script);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(script);
+        copied = true;
+      }
     } catch {
-      // Clipboard API not available
+      // Clipboard API unavailable or denied
     }
-    setCopiedScript(script);
+    if (!copied) {
+      const ta = document.createElement("textarea");
+      ta.value = script;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); copied = true; } catch { /* noop */ }
+      document.body.removeChild(ta);
+    }
+    if (copied) setCopiedScript(script);
   };
 
   const handleMoreDetails = () => {
@@ -85,18 +99,15 @@ export function SituationDetailPage() {
         <main className="mx-auto max-w-md px-6 sm:max-w-2xl sm:px-6 pb-12">
           <SecondaryPageHeader title={t("detail.header")} onBack={handleBack} />
           <Checklist
-            items={situation.checklist}
+            steps={flowSteps}
             checkedItems={checkedItems}
             onToggle={handleToggleChecklistItem}
             situationId={situationId}
             situationTitle={title}
-          />
-          <ScriptCards
-            scripts={scripts}
             copiedScript={copiedScript}
             onCopy={handleCopyScript}
           />
-          <ConditionalAccordion conditionals={situation.conditionals} />
+          <RememberCard reminders={situation.remember?.items ?? []} />
           <ActionButtons
             onMoreDetails={handleMoreDetails}
             onEmergencyChecklist={handleEmergencyChecklist}

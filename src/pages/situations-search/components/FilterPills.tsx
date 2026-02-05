@@ -52,7 +52,7 @@ export function FilterPills({ filters, onToggle, onReset }: FilterPillsProps) {
                 className={cn(
                   // layout
                   "inline-flex items-center justify-center gap-2",
-                  "h-4 max-w-28 rounded-full py-4",
+                  "h-4 rounded-full py-4",
                   "min-w-0! min-h-0!",
                   // type
                   "text-sm font-medium leading-none",

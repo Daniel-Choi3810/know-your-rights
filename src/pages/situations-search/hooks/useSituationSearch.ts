@@ -1,8 +1,8 @@
 import type { SituationsContent } from "@/lib/content";
 import { useT } from "@/lib/i18n";
-import { CONTEXT_TO_CANONICAL, SCRIPTS_BY_SITUATION_ID } from "@/lib/scripts";
 import { useMemo } from "preact/hooks";
 import type {
+  ChecklistStep,
   SituationContext,
   SituationData,
 } from "../../situation-detail/types";
@@ -53,6 +53,54 @@ function expandQuery(query: string): string[] {
     queries.push(...synonyms);
   }
   return queries;
+}
+
+/**
+ * Case-insensitive substring match helper.
+ */
+function includesQuery(value: string | undefined, query: string): boolean {
+  return !!value && value.toLowerCase().includes(query);
+}
+
+/**
+ * Recursively match a conditional (including nested children).
+ * New data model supports `children` for nested accordions.
+ */
+function matchConditional(
+  cond: ChecklistStep["conditionals"][number],
+  query: string,
+): boolean {
+  if (includesQuery(cond.heading, query)) return true;
+
+  if (
+    cond.steps?.some(
+      (s) => includesQuery(s.text, query) || includesQuery(s.script, query),
+    )
+  ) {
+    return true;
+  }
+
+  // ✅ New: recurse into nested conditionals
+  if (cond.children?.some((child) => matchConditional(child, query))) {
+    return true;
+  }
+
+  return false;
+}
+
+/**
+ * Check whether a checklist step (including its script and conditionals)
+ * matches the given search query.
+ */
+function matchStep(step: ChecklistStep, query: string): boolean {
+  if (includesQuery(step.text, query)) return true;
+  if (includesQuery(step.script, query)) return true;
+
+  if (step.conditionals?.some((cond) => matchConditional(cond, query))) {
+    return true;
+  }
+
+  return false;
 }
 
 /**
@@ -113,32 +161,8 @@ export function useSituationSearch(
           const contextLabel = contextKey ? t(contextKey) : undefined;
           if (contextLabel?.toLowerCase().includes(query)) return true;
 
-          // Check checklist items
-          if (
-            situation.checklist.some((item) =>
-              item.toLowerCase().includes(query),
-            )
-          ) {
-            return true;
-          }
-
-          // Check scripts
-          const canonicalId = CONTEXT_TO_CANONICAL[situation.context];
-          const scripts = canonicalId
-            ? SCRIPTS_BY_SITUATION_ID[canonicalId]
-            : [];
-          if (scripts.some((script) => script.toLowerCase().includes(query))) {
-            return true;
-          }
-
-          // Check conditionals headings and steps
-          if (
-            situation.conditionals.some(
-              (cond) =>
-                cond.heading.toLowerCase().includes(query) ||
-                cond.steps.some((step) => step.toLowerCase().includes(query)),
-            )
-          ) {
+          // Check checklist items (text, scripts, and conditionals are per-step)
+          if (situation.checklist.some((step) => matchStep(step, query))) {
             return true;
           }
 
