@@ -46,6 +46,7 @@ export const SITUATION_DATA: Record<string, SituationData> = {
       },
       {
         text: "Do not consent to entry if they cannot produce a valid warrant.",
+        script: "I do not consent to your entry.",
         conditionals: [
           {
             heading: "If they enter anyway",
@@ -55,12 +56,15 @@ export const SITUATION_DATA: Record<string, SituationData> = {
               },
               {
                 text: "Clearly restate your non-consent, but do not resist.",
+                script: "I do not consent to your entry.",
               },
               {
                 text: "Do not answer questions.",
+                script: "I am exercising my right to remain silent.",
               },
               {
                 text: "Do not sign any documents.",
+                script: "I do not consent to signing any documents.",
               },
             ],
           },

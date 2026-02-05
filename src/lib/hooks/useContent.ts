@@ -1,7 +1,6 @@
 import { useLanguage } from "@/context/LanguageContext";
 import {
   ResourcesContent,
-  loadAbout,
   loadResources,
   loadRights,
   loadSituations,
@@ -114,31 +113,8 @@ export function useResources(): ResourcesContent {
 }
 
 /**
- * Load about content from JSON with inline fallback.
- * Returns data immediately from inline constants, then updates
- * from JSON if available. Re-fetches when language changes.
+ * About content uses inline data only (no JSON file exists).
  */
 export function useAbout(): AboutContent {
-  const { lang } = useLanguage();
-  const [data, setData] = useState<AboutContent>({ sources: SOURCES });
-
-  useEffect(() => {
-    let cancelled = false;
-
-    loadAbout(lang)
-      .then((result) => {
-        if (!cancelled) {
-          setData(result);
-        }
-      })
-      .catch(() => {
-        // Inline fallback already set as initial state
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [lang]);
-
-  return data;
+  return { sources: SOURCES };
 }

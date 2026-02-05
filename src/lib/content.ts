@@ -34,7 +34,6 @@ export interface AboutContent {
 const cachedSituations: Partial<Record<SupportedLang, SituationsContent>> = {};
 const cachedRights: Partial<Record<SupportedLang, RightsContent>> = {};
 const cachedResources: Partial<Record<SupportedLang, ResourcesContent>> = {};
-const cachedAbout: Partial<Record<SupportedLang, AboutContent>> = {};
 
 // -- Language --
 
@@ -124,26 +123,11 @@ export async function loadResources(lang?: SupportedLang): Promise<ResourcesCont
   return data;
 }
 
-/**
- * Loads about content from JSON.
- * Returns cached data if available for the specified language, otherwise fetches.
- * @param lang - The language to load content for (passed explicitly to avoid race conditions)
- */
-export async function loadAbout(lang?: SupportedLang): Promise<AboutContent> {
-  const targetLang = lang ?? getLang();
-  if (cachedAbout[targetLang]) return cachedAbout[targetLang]!;
-
-  const data = await fetchJSON<AboutContent>(`/content/${targetLang}/about.json`);
-  cachedAbout[targetLang] = data;
-  return data;
-}
-
 export function clearContentCache(): void {
   // Clear all language caches
   for (const lang of SUPPORTED_LANGS) {
     delete cachedSituations[lang];
     delete cachedRights[lang];
     delete cachedResources[lang];
-    delete cachedAbout[lang];
   }
 }

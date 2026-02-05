@@ -62,13 +62,27 @@ export function SituationDetailPage() {
     setCheckedItems((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
-  const handleCopyScript = (script: string) => {
+  const handleCopyScript = async (script: string) => {
+    let copied = false;
     try {
-      navigator.clipboard?.writeText(script);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(script);
+        copied = true;
+      }
     } catch {
-      // Clipboard API not available
+      // Clipboard API unavailable or denied
     }
-    setCopiedScript(script);
+    if (!copied) {
+      const ta = document.createElement("textarea");
+      ta.value = script;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); copied = true; } catch { /* noop */ }
+      document.body.removeChild(ta);
+    }
+    if (copied) setCopiedScript(script);
   };
 
   const handleMoreDetails = () => {
@@ -93,7 +107,7 @@ export function SituationDetailPage() {
             copiedScript={copiedScript}
             onCopy={handleCopyScript}
           />
-          <RememberCard reminders={situation.remember.items} />
+          <RememberCard reminders={situation.remember?.items ?? []} />
           <ActionButtons
             onMoreDetails={handleMoreDetails}
             onEmergencyChecklist={handleEmergencyChecklist}

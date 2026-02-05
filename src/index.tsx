@@ -28,7 +28,7 @@ export function App() {
           <Route path={ROUTES.about} component={AboutPage} />
           <Route default component={NotFoundPage} />
           </Router>
-          <SWDebugGate />
+          {import.meta.env.DEV && <SWDebugGate />}
         </AccessibilityProvider>
       </LanguageProvider>
     </LocationProvider>

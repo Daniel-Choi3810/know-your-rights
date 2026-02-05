@@ -30,7 +30,7 @@ const en = {
   "home.viewAll": "See all situations \u2192",
 
   // Situation titles + hints
-  "situation.door.title": "Someone at my door",
+  "situation.door.title": "Someone is at my door",
   "situation.door.hint": "Know your rights",
   "situation.public.title": "Someone stopped me in public",
   "situation.public.hint": "What to do",

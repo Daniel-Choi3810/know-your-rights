@@ -9,6 +9,7 @@ import type { ChecklistStep, InlineFlowStep } from "./types";
  * optional fields.
  */
 export function buildInlineFlow(checklist: ChecklistStep[]): InlineFlowStep[] {
+  if (!Array.isArray(checklist)) return [];
   return checklist.map((step) => ({
     text: step.text,
     script: step.script,

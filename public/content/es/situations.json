@@ -354,7 +354,8 @@
         "text": "Mantenga la calma. No corra ni se resista."
       },
       {
-        "text": "Mantenga siempre las manos visibles."
+        "text": "Mantenga siempre las manos visibles.",
+        "script": "I am keeping my hands visible."
       },
       {
         "text": "No firme ningún documento.",
