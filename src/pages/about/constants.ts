@@ -74,4 +74,4 @@ export const SOURCES: readonly SourceItem[] = [
   },
 ] as const;
 
-export const CONTACT_EMAIL = "contact@knowyourrights.app";
+export const CONTACT_EMAIL = "contact.knowyourrights.app@gmail.com";
