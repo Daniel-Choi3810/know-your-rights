@@ -1,0 +1,421 @@
+{
+  "door": {
+    "title": "有人在敲我的门",
+    "context": "home",
+    "remember": {
+      "items": [
+        "除非他们出示有效的法院搜查令，否则你不必开门。",
+        "不要撒谎。你可以选择保持沉默。",
+        "保持冷静，不要进行身体抵抗。"
+      ]
+    },
+    "checklist": [
+      {
+        "text": "不要开门。"
+      },
+      {
+        "text": "询问他们是谁以及为什么来这里。",
+        "script": "Who are you, and why are you here?"
+      },
+      {
+        "text": "要求出示法官签署的搜查令。",
+        "script": "Please show me a warrant signed by a judge.",
+        "conditionals": [
+          {
+            "heading": "如果他们说有搜查令",
+            "steps": [
+              {
+                "text": "要求他们出示搜查令。",
+                "script": "Please show the warrant through the window, or slide it under the door so I can read it."
+              },
+              {
+                "text": "检查搜查令是否由法官签署。"
+              },
+              {
+                "text": "检查上面的姓名和地址是否正确。"
+              },
+              {
+                "text": "除非搜查令有效，否则不要开门。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "text": "如果他们无法出示有效搜查令，不要同意进入。",
+        "script": "I do not consent to your entry.",
+        "conditionals": [
+          {
+            "heading": "如果他们强行进入",
+            "steps": [
+              {
+                "text": "保持冷静。"
+              },
+              {
+                "text": "明确重申你不同意，但不要抵抗。",
+                "script": "I do not consent to your entry."
+              },
+              {
+                "text": "不要回答问题。",
+                "script": "I am exercising my right to remain silent."
+              },
+              {
+                "text": "不要签署任何文件。",
+                "script": "I do not consent to signing any documents."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "text": "如果他们继续提问或提出要求，保持沉默。",
+        "script": "I am exercising my right to remain silent.",
+        "conditionals": [
+          {
+            "heading": "如果他们拘留你",
+            "action": { "type": "route", "to": "detained" },
+            "steps": [
+              {
+                "text": "前往「有人拘留了我」部分。"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "public": {
+    "title": "有人在公共场合拦住了我",
+    "context": "public",
+    "remember": {
+      "items": [
+        "你有权保持沉默。",
+        "你不必同意搜查。",
+        "保持冷静，不要进行身体干涉。"
+      ]
+    },
+    "checklist": [
+      {
+        "text": "保持冷静。不要逃跑或抵抗。"
+      },
+      {
+        "text": "始终让双手保持可见。",
+        "script": "I am keeping my hands visible."
+      },
+      {
+        "text": "要求他们出示徽章或身份证明。",
+        "script": "Can you show me your badge or identification?"
+      },
+      {
+        "text": "询问你是否被拘留。",
+        "script": "Am I being detained?",
+        "conditionals": [
+          {
+            "heading": "如果他们允许你离开",
+            "steps": [
+              {
+                "text": "冷静地离开，去一个安全的地方。"
+              },
+              {
+                "text": "尽快写下发生的事情。"
+              }
+            ]
+          },
+          {
+            "heading": "如果他们拘留你",
+            "action": { "type": "route", "to": "detained" },
+            "steps": [
+              {
+                "text": "前往「有人拘留了我」部分。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "text": "不要同意搜查。",
+        "script": "I do not consent to a search.",
+        "conditionals": [
+          {
+            "heading": "如果他们强行搜查",
+            "steps": [
+              {
+                "text": "明确重申你不同意。",
+                "script": "I do not consent to a search."
+              },
+              {
+                "text": "不要进行身体干涉。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "text": "如果他们继续提问或提出要求，保持沉默。",
+        "script": "I am exercising my right to remain silent.",
+        "conditionals": [
+          {
+            "heading": "之后，如果你安全了",
+            "steps": [
+              {
+                "text": "询问目击者他们看到了什么。"
+              },
+              {
+                "text": "获取他们的联系方式。"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "work": {
+    "title": "有人在工作场所拦住了我",
+    "context": "work",
+    "remember": {
+      "items": [
+        "你可以要求与你的主管或雇主交谈。",
+        "你不必回答问题。",
+        "保持冷静，避免激化局势。"
+      ]
+    },
+    "checklist": [
+      {
+        "text": "保持冷静。不要逃跑或抵抗。"
+      },
+      {
+        "text": "如果可能的话，移到非公共工作区域（例如：厨房或后面的房间）。"
+      },
+      {
+        "text": "询问你是否被拘留。",
+        "script": "Am I being detained?",
+        "conditionals": [
+          {
+            "heading": "如果他们允许你离开",
+            "steps": [
+              {
+                "text": "找到你的主管或经理，告诉他们发生了什么。"
+              },
+              {
+                "text": "尽快写下发生的事情。"
+              }
+            ]
+          },
+          {
+            "heading": "如果他们拘留你",
+            "action": { "type": "route", "to": "detained" },
+            "steps": [
+              {
+                "text": "前往「有人拘留了我」部分。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "text": "如果他们继续提问或提出要求，保持沉默。",
+        "script": "I am exercising my right to remain silent.",
+        "conditionals": [
+          {
+            "heading": "之后，如果你安全了",
+            "steps": [
+              {
+                "text": "询问同事他们看到了什么。"
+              },
+              {
+                "text": "获取他们的联系方式。"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "vehicle": {
+    "title": "有人在车里拦住了我",
+    "context": "vehicle",
+    "remember": {
+      "items": [
+        "被要求时提供必需的证件，但其他情况下你可以保持沉默。",
+        "你不必同意搜查车辆。",
+        "不要进行身体抵抗或干涉。"
+      ]
+    },
+    "checklist": [
+      {
+        "text": "安全靠边停车。不要开走或抵抗。"
+      },
+      {
+        "text": "打开车内灯，降下车窗。"
+      },
+      {
+        "text": "始终让双手保持可见。",
+        "script": "I am keeping my hands visible."
+      },
+      {
+        "text": "被要求时，出示你的身份证件。",
+        "script": "I will be reaching for my documents now. Please give me a moment."
+      },
+      {
+        "text": "要求他们出示徽章或身份证明。",
+        "script": "Can you show me your badge or identification?"
+      },
+      {
+        "text": "询问你是否可以开车离开。",
+        "script": "Am I free to drive away?",
+        "conditionals": [
+          {
+            "heading": "如果他们允许你离开",
+            "steps": [
+              {
+                "text": "确认安全后，冷静地开走。"
+              }
+            ]
+          },
+          {
+            "heading": "如果他们拘留你",
+            "action": { "type": "route", "to": "detained" },
+            "steps": [
+              {
+                "text": "前往「有人拘留了我」部分。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "text": "不要同意搜查车辆。",
+        "script": "I do not consent to a search.",
+        "conditionals": [
+          {
+            "heading": "如果他们强行搜查",
+            "steps": [
+              {
+                "text": "明确重申你不同意。",
+                "script": "I do not consent to a search."
+              },
+              {
+                "text": "不要进行身体干涉。"
+              }
+            ]
+          },
+          {
+            "heading": "如果他们要求你下车",
+            "steps": [
+              {
+                "text": "保持冷静，不要抵抗。"
+              },
+              {
+                "text": "不要回答问题。",
+                "script": "I am exercising my right to remain silent."
+              },
+              {
+                "text": "不要签署任何文件。",
+                "script": "I do not consent to signing any documents."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "text": "如果他们继续提问或提出要求，保持沉默。",
+        "script": "I am exercising my right to remain silent.",
+        "conditionals": [
+          {
+            "heading": "之后，如果你安全了",
+            "steps": [
+              {
+                "text": "确保交通安全后再与目击者交谈。"
+              },
+              {
+                "text": "询问目击者他们看到了什么。"
+              },
+              {
+                "text": "获取他们的联系方式。"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "detained": {
+    "title": "有人拘留了我",
+    "context": "custody",
+    "remember": {
+      "items": [
+        "你有权保持沉默。",
+        "没有律师不要签署任何文件。",
+        "保持冷静，不要进行身体抵抗。"
+      ]
+    },
+    "checklist": [
+      {
+        "text": "保持冷静。不要逃跑或抵抗。"
+      },
+      {
+        "text": "始终让双手保持可见。",
+        "script": "I am keeping my hands visible."
+      },
+      {
+        "text": "不要签署任何文件。",
+        "script": "I do not consent to signing any documents."
+      },
+      {
+        "text": "要求律师。",
+        "script": "I want to speak to a lawyer.",
+        "note": "你有权获得律师，但政府可能不会免费提供。你可以要求一份免费或低价法律服务清单。非公民可以要求联系他们的领事馆。"
+      },
+      {
+        "text": "如果他们继续提问或提出要求，保持沉默。",
+        "script": "I am exercising my right to remain silent."
+      }
+    ]
+  },
+  "help": {
+    "title": "我正在帮助别人",
+    "context": "witness",
+    "remember": {
+      "items": [
+        "你有权在公共场所录制执法行为。",
+        "不要进行身体干涉。",
+        "保持冷静，倾听以避免局势升级。"
+      ]
+    },
+    "checklist": [
+      {
+        "text": "保持冷静，保持距离。"
+      },
+      {
+        "text": "不要争论或激化局势。"
+      },
+      {
+        "text": "如果安全的话，录制视频。"
+      },
+      {
+        "text": "避免提出要求。用非对抗性的方式提问。",
+        "script": "Are they being detained?"
+      },
+      {
+        "text": "不要代替他人提供信息或表示同意。"
+      },
+      {
+        "text": "如果合适的话，给予中立的提醒。",
+        "script": "Remember, you have the right to remain silent and ask for a lawyer."
+      },
+      {
+        "text": "如果安全的话，写下你观察到的情况。",
+        "conditionals": [
+          {
+            "heading": "如果你录制了视频",
+            "steps": [
+              {
+                "text": "保存录像。"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

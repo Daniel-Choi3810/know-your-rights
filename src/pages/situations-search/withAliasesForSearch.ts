@@ -1,13 +1,14 @@
 // withAliasesForSearch.ts
+import type { SupportedLang } from "@/lib/content";
 import type { SituationData } from "@/pages/situation-detail/types";
 import { SITUATION_ALIASES } from "../situation-detail/situationAliases";
 
 export function withAliasesForSearch(
   situations: Record<string, SituationData>,
-  language: "en" | "es",
+  language: SupportedLang,
 ): Record<string, SituationData> {
   const out: Record<string, SituationData> = { ...situations };
-  const aliases = SITUATION_ALIASES[language];
+  const aliases = SITUATION_ALIASES[language] ?? {};
 
   for (const [aliasId, alias] of Object.entries(aliases)) {
     const base = situations[alias.mapsTo];

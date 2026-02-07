@@ -1,6 +1,9 @@
 import { useLanguage } from "@/context/LanguageContext";
 import {
   ResourcesContent,
+  getCachedResources,
+  getCachedRights,
+  getCachedSituations,
   loadResources,
   loadRights,
   loadSituations,
@@ -20,15 +23,23 @@ import { useEffect, useState } from "preact/hooks";
 
 /**
  * Load situations content from JSON with inline fallback.
- * Returns data immediately from inline constants, then updates
- * from JSON if available. Re-fetches when language changes.
+ * Uses synchronous cache check to avoid wrong-language flash.
+ * English inline constants are used only when no cached data exists.
  */
 export function useSituations(): SituationsContent {
   const { lang } = useLanguage();
-  const [data, setData] = useState<SituationsContent>(SITUATION_DATA);
+  const [data, setData] = useState<SituationsContent>(
+    () => getCachedSituations(lang) ?? SITUATION_DATA,
+  );
 
   useEffect(() => {
     let cancelled = false;
+
+    // Synchronously use cached data if available (avoids stale-language flash)
+    const cached = getCachedSituations(lang);
+    if (cached) {
+      setData(cached);
+    }
 
     loadSituations(lang)
       .then((result) => {
@@ -50,19 +61,27 @@ export function useSituations(): SituationsContent {
 
 /**
  * Load rights content from JSON with inline fallback.
- * Returns data immediately from inline constants, then updates
- * from JSON if available. Re-fetches when language changes.
+ * Uses synchronous cache check to avoid wrong-language flash.
+ * English inline constants are used only when no cached data exists.
  */
 export function useRights(): RightsContent {
   const { lang } = useLanguage();
-  const [data, setData] = useState<RightsContent>({
+  const fallback: RightsContent = {
     coreRights: [...CORE_RIGHTS],
     searchesAndWarrants: [...SEARCHES_AND_WARRANTS],
     reminders: [...REMINDERS],
-  });
+  };
+  const [data, setData] = useState<RightsContent>(
+    () => getCachedRights(lang) ?? fallback,
+  );
 
   useEffect(() => {
     let cancelled = false;
+
+    const cached = getCachedRights(lang);
+    if (cached) {
+      setData(cached);
+    }
 
     loadRights(lang)
       .then((result) => {
@@ -84,15 +103,22 @@ export function useRights(): RightsContent {
 
 /**
  * Load resources content from JSON with inline fallback.
- * Returns data immediately from inline constants, then updates
- * from JSON if available. Re-fetches when language changes.
+ * Uses synchronous cache check to avoid wrong-language flash.
+ * English inline constants are used only when no cached data exists.
  */
 export function useResources(): ResourcesContent {
   const { lang } = useLanguage();
-  const [data, setData] = useState<ResourcesContent>(RESOURCE_SECTIONS);
+  const [data, setData] = useState<ResourcesContent>(
+    () => getCachedResources(lang) ?? RESOURCE_SECTIONS,
+  );
 
   useEffect(() => {
     let cancelled = false;
+
+    const cached = getCachedResources(lang);
+    if (cached) {
+      setData(cached);
+    }
 
     loadResources(lang)
       .then((result) => {

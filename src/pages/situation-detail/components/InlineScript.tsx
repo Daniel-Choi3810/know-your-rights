@@ -1,6 +1,6 @@
 import { useLanguage } from "@/context/LanguageContext";
 import { useT } from "@/lib/i18n";
-import { SCRIPT_REGISTRY } from "@/lib/scripts";
+import { getScriptMeaning } from "@/lib/scripts";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
 import {
@@ -40,12 +40,7 @@ export function InlineScript({
   const captionClass = getTextSizeClass("caption");
 
   const isCopied = copiedScript === script;
-  const meaning =
-    lang === "es"
-      ? (SCRIPT_REGISTRY as Record<string, { esMeaning?: string } | undefined>)[
-          script
-        ]?.esMeaning
-      : null;
+  const meaning = getScriptMeaning(script, lang);
 
   return (
     <div>

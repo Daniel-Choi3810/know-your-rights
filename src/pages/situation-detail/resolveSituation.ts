@@ -1,4 +1,5 @@
 // resolveSituation.ts
+import type { SupportedLang } from "@/lib/content";
 import { CONTEXT_TO_CANONICAL, type CanonicalSituationId } from "@/lib/scripts";
 import { SITUATION_ALIASES } from "./situationAliases";
 import type { SituationData } from "./types";
@@ -6,7 +7,7 @@ import type { SituationData } from "./types";
 export function resolveSituation(
   situations: Record<string, SituationData>,
   id: string,
-  lang: "en" | "es",
+  lang: SupportedLang,
 ): {
   situation: SituationData;
   title: string;

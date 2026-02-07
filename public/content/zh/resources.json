@@ -1,0 +1,83 @@
+[
+  {
+    "id": "help-now",
+    "items": [
+      {
+        "name": "Immigrant Legal Resource Center (ILRC)",
+        "description": "全国性移民组织，提供了解权利材料和社区资源。",
+        "note": "可能会将你引导至当地支持",
+        "website": "https://www.ilrc.org/community-resources"
+      },
+      {
+        "name": "National Immigrant Justice Center (NIJC)",
+        "description": "了解权利指南，包括在遇到ICE时应采取的实际步骤。",
+        "note": "教育资源；非法律建议",
+        "website": "https://immigrantjustice.org/for-immigrants/know-your-rights/ice-encounter/"
+      },
+      {
+        "name": "United We Dream",
+        "description": "全国移民青年领导的网络，提供了解权利指南和支持资源。",
+        "note": "如果你需要下一步行动，从这里开始",
+        "website": "https://unitedwedream.org/resources/know-your-rights/"
+      },
+      {
+        "name": "Immigration Advocates Network (IMMI)",
+        "description": "通俗易懂的移民信息，帮助你了解你的选择和可能发生的事情。",
+        "note": "教育资源；非法律建议",
+        "website": "https://www.immi.org/en/Info/learning-center/"
+      }
+    ]
+  },
+  {
+    "id": "legal-orgs",
+    "items": [
+      {
+        "name": "AILA Lawyer Search",
+        "description": "通过全国专业协会目录搜索移民律师。",
+        "note": "用于查找私人律师",
+        "website": "https://www.ailalawyer.com/"
+      },
+      {
+        "name": "National Immigration Legal Services Directory",
+        "description": "按地点搜索提供免费或低价移民法律服务的非营利组织。",
+        "note": "全国目录（非营利法律服务提供者）",
+        "website": "https://www.immigrationadvocates.org/nonprofit/legaldirectory/"
+      },
+      {
+        "name": "CLINIC (Find Legal Help)",
+        "description": "通过全国非营利项目网络查找移民法律服务。",
+        "note": "按地点搜索",
+        "website": "https://www.cliniclegal.org/find-legal-help/affiliates/directory"
+      }
+    ]
+  },
+  {
+    "id": "prep",
+    "items": [
+      {
+        "name": "National Immigration Law Center (NILC)",
+        "description": "面向移民和家庭的了解权利指南和可打印资源。",
+        "note": "适合准备和分享",
+        "website": "https://www.nilc.org/resources/"
+      },
+      {
+        "name": "Immigrant Defense Project",
+        "description": "关于ICE遭遇和驱逐辩护基础知识的了解权利材料。",
+        "note": "包括多语言资源",
+        "website": "https://www.immigrantdefenseproject.org/know-your-rights-with-ice/"
+      },
+      {
+        "name": "ACLU Immigrants' Rights",
+        "description": "面向移民的了解权利信息，包括在常见执法场景中应如何应对。",
+        "note": "教育资源",
+        "website": "https://www.aclu.org/know-your-rights/immigrants-rights"
+      },
+      {
+        "name": "ACLU We Have Rights",
+        "description": "全国性活动，提供与ICE互动的实际步骤（包括移动端友好材料）。",
+        "note": "教育资源",
+        "website": "https://www.aclu.org/we-have-rights"
+      }
+    ]
+  }
+]
