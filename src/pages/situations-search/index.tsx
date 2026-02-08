@@ -30,12 +30,8 @@ export default function SituationsSearchPage() {
   const { lang } = useLanguage();
   const situations = useSituations();
 
-  const normalizedLang = (lang ?? "en").toLowerCase().startsWith("es")
-    ? "es"
-    : "en";
-
   const situationsForSearch = useMemo(
-    () => withAliasesForSearch(situations, normalizedLang),
+    () => withAliasesForSearch(situations, lang),
     [situations, lang],
   );
 

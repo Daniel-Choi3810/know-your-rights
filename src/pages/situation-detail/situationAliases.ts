@@ -1,3 +1,5 @@
+import type { SupportedLang } from "@/lib/content";
+
 export type CanonicalSituationId =
   | "door"
   | "public"
@@ -6,18 +8,16 @@ export type CanonicalSituationId =
   | "detained"
   | "help";
 
-export type LanguageCode = "en" | "es";
-
 export interface SituationAlias {
   mapsTo: CanonicalSituationId;
   title: string;
   note?: string;
 }
 
-export const SITUATION_ALIASES: Record<
-  LanguageCode,
+export const SITUATION_ALIASES: Partial<Record<
+  SupportedLang,
   Record<string, SituationAlias>
-> = {
+>> = {
   en: {
     // ───────────────
     // PUBLIC

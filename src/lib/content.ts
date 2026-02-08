@@ -38,8 +38,14 @@ const cachedResources: Partial<Record<SupportedLang, ResourcesContent>> = {};
 // -- Language --
 
 export const DEFAULT_LANG = "en";
-export const SUPPORTED_LANGS = ["en", "es"] as const;
+export const SUPPORTED_LANGS = ["en", "es", "zh"] as const;
 export type SupportedLang = (typeof SUPPORTED_LANGS)[number];
+
+export const LANGUAGE_META: Record<SupportedLang, { label: string; nativeName: string; flag: string }> = {
+  en: { label: "EN", nativeName: "English", flag: "\uD83C\uDDFA\uD83C\uDDF8" },
+  es: { label: "ES", nativeName: "Español", flag: "\uD83C\uDDF2\uD83C\uDDFD" },
+  zh: { label: "ZH", nativeName: "中文", flag: "\uD83C\uDDE8\uD83C\uDDF3" },
+};
 
 const LANG_STORAGE_KEY = "kyr-lang";
 
@@ -56,8 +62,9 @@ export function getLang(): SupportedLang {
 }
 
 /**
- * Set the active language and clear cached content.
- * Content hooks will re-fetch on next render.
+ * Set the active language.
+ * Content hooks re-fetch automatically when `lang` changes.
+ * Previous language data stays cached for instant switch-back.
  */
 export function setLang(lang: SupportedLang): void {
   try {
@@ -65,7 +72,6 @@ export function setLang(lang: SupportedLang): void {
   } catch {
     // localStorage unavailable
   }
-  clearContentCache();
 }
 
 // -- Fetch helpers --
@@ -121,6 +127,20 @@ export async function loadResources(lang?: SupportedLang): Promise<ResourcesCont
   );
   cachedResources[targetLang] = data;
   return data;
+}
+
+// -- Synchronous cache accessors (for hooks to avoid wrong-language flash) --
+
+export function getCachedSituations(lang: SupportedLang): SituationsContent | undefined {
+  return cachedSituations[lang];
+}
+
+export function getCachedRights(lang: SupportedLang): RightsContent | undefined {
+  return cachedRights[lang];
+}
+
+export function getCachedResources(lang: SupportedLang): ResourcesContent | undefined {
+  return cachedResources[lang];
 }
 
 export function clearContentCache(): void {

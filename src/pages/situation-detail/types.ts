@@ -1,7 +1,7 @@
 /** A single bullet-point inside a conditional or checklist step. */
 export interface StepItem {
   text: string;
-  /** Optional "exact words" phrase — key into SCRIPT_REGISTRY for esMeaning. */
+  /** Optional "exact words" phrase — key into SCRIPT_REGISTRY for translated meanings. */
   script?: string;
 }
 

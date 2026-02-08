@@ -1,0 +1,61 @@
+{
+  "coreRights": [
+    {
+      "title": "沉默权",
+      "description": "你不必回答问题。你可以保持沉默或说你选择保持沉默。",
+      "amendments": ["5th", "14th"]
+    },
+    {
+      "title": "拒绝搜查的权利",
+      "description": "除非警方有合法授权，否则你可以拒绝搜查你的人身、住所、手机或车辆。",
+      "amendments": ["4th", "14th"]
+    },
+    {
+      "title": "获得律师的权利",
+      "description": "你可以随时要求律师。在律师到场之前不要回答问题。",
+      "amendments": ["5th", "6th", "14th"]
+    },
+    {
+      "title": "拒绝同意的权利",
+      "description": "你不必同意搜查或讯问。请清楚而冷静地表达。",
+      "amendments": ["4th", "5th"]
+    },
+    {
+      "title": "了解被拘留原因的权利",
+      "description": "你有权询问为什么被拦截、拘留或逮捕。",
+      "amendments": ["6th", "14th"]
+    },
+    {
+      "title": "未被拘留时离开的权利",
+      "description": "你可以问「我可以离开吗？」如果可以，你可以冷静地离开。",
+      "amendments": ["4th", "14th"]
+    }
+  ],
+  "searchesAndWarrants": [
+    {
+      "title": "有搜查令的情况",
+      "description": "如果警方有法官签署的有效搜查令，可以进行搜查。你可以要求查看。",
+      "amendments": ["4th"]
+    },
+    {
+      "title": "没有搜查令的情况",
+      "description": "警方通常需要你的同意或特定的法律情形，例如紧急情况。",
+      "amendments": ["4th", "14th"]
+    },
+    {
+      "title": "交通拦截期间",
+      "description": "警方可以在你同意、有合理理由或在特定法律例外情况下搜查车辆。",
+      "amendments": ["4th", "14th"]
+    },
+    {
+      "title": "你的家",
+      "description": "你的家受到最强的保护。警方通常需要搜查令或你的同意才能进入。",
+      "amendments": ["4th", "14th"]
+    }
+  ],
+  "reminders": [
+    "保持冷静，说话清楚。不要进行身体抵抗。",
+    "保持双手可见，遵从合法指令。",
+    "不要撒谎。沉默是你的权利。"
+  ]
+}
