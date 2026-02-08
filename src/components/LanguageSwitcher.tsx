@@ -96,7 +96,8 @@ export function LanguageSwitcher() {
       <div
         role="listbox"
         aria-label={t("lang.label")}
-        aria-activedescendant={`lang-option-${lang}`}
+        aria-activedescendant={isOpen ? `lang-option-${lang}` : undefined}
+        aria-hidden={!isOpen}
         className={cn(
           "absolute right-0 top-full mt-1 z-50",
           "min-w-35 rounded-lg",
@@ -120,6 +121,7 @@ export function LanguageSwitcher() {
               type="button"
               role="option"
               aria-selected={isSelected}
+              tabIndex={isOpen ? 0 : -1}
               onClick={() => handleSelect(optionLang)}
               className={cn(
                 "w-full flex items-center gap-2.5 px-3 py-2",
