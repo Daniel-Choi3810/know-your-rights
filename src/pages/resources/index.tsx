@@ -31,13 +31,14 @@ export default function ResourcesPage() {
             Print or share a QR code that opens the app.
           </p>
 
-          <button
-            type="button"
-            onClick={() => go(ROUTES.qr)}
+          <a
+            href="/qr"
+            target="_blank"
+            rel="noopener noreferrer"
             className="mt-4 inline-flex h-11 items-center justify-center rounded-xl border border-border/60 bg-background px-4 text-sm font-medium shadow-sm transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 motion-reduce:transition-none"
           >
             Print / share QR code
-          </button>
+          </a>
         </section>
         <Disclaimer />
         <GhostBackButton onBack={handleBack} />
