@@ -1,6 +1,18 @@
 {
   "rewrites": [
     { "source": "/qr", "destination": "/qr.html" },
+
+    { "source": "/assets/(.*)", "destination": "/assets/$1" },
+    { "source": "/icons/(.*)", "destination": "/icons/$1" },
+    { "source": "/content/(.*)", "destination": "/content/$1" },
+    {
+      "source": "/manifest.webmanifest",
+      "destination": "/manifest.webmanifest"
+    },
+    { "source": "/sw.js", "destination": "/sw.js" },
+    { "source": "/registerSW.js", "destination": "/registerSW.js" },
+    { "source": "/workbox-(.*)", "destination": "/workbox-$1" },
+
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [

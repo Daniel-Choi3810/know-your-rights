@@ -113,6 +113,9 @@ const en = {
   "resources.website": "Website",
   "resources.disclaimer":
     "Not legal advice. Resources are provided for informational purposes.",
+  "resources.shareHeader": "Share this app",
+  "resources.shareDescription": "Print or share a QR code that opens the app.",
+  "resources.shareLinkText": "Print / share QR code",
 
   // About
   "about.title": "About",
@@ -284,6 +287,10 @@ const es: Record<keyof typeof en, string> = {
   "resources.website": "Sitio web",
   "resources.disclaimer":
     "No es consejo legal. Los recursos se proporcionan con fines informativos.",
+  "resources.shareHeader": "Compartir esta app",
+  "resources.shareDescription":
+    "Imprima o comparta un código QR que abre la app.",
+  "resources.shareLinkText": "Imprimir / compartir código QR",
 
   "about.title": "Acerca de",
   "about.tagline": "Sin conexión, privada, educativa.",
@@ -445,6 +452,9 @@ const zh: Record<keyof typeof en, string> = {
   "resources.callNow": "立即拨打",
   "resources.website": "网站",
   "resources.disclaimer": "非法律建议。资源仅供参考。",
+  "resources.shareHeader": "分享此应用",
+  "resources.shareDescription": "打印或分享可打开该应用的二维码。",
+  "resources.shareLinkText": "打印 / 分享二维码",
 
   "about.title": "关于",
   "about.tagline": "离线、私密、教育性。",
@@ -453,19 +463,25 @@ const zh: Record<keyof typeof en, string> = {
   "about.reviewedDate": "2026年1月",
   "about.sourcedFrom": "信息来源",
   "about.feedbackTitle": "反馈",
-  "about.feedbackBody": "有建议或发现错误？请发送反馈（离线时链接可能无法使用）。",
+  "about.feedbackBody":
+    "有建议或发现错误？请发送反馈（离线时链接可能无法使用）。",
   "about.emailUs": "给我们发邮件",
-  "about.emergencyNotice": "如果你处于紧急危险中，请立即拨打紧急服务电话（美国为911）。",
+  "about.emergencyNotice":
+    "如果你处于紧急危险中，请立即拨打紧急服务电话（美国为911）。",
 
   "about.info.whatThisIs.title": "这个应用是什么",
-  "about.info.whatThisIs.item1": "用通俗语言介绍在常见情况下与执法人员互动时的权利信息。",
-  "about.info.whatThisIs.item2": "清晰、结构化的信息和示例用语，供人们在高压时刻选择使用。",
-  "about.info.whatThisIs.item3": "完全离线运行——我们的服务器不收集或存储任何数据。",
+  "about.info.whatThisIs.item1":
+    "用通俗语言介绍在常见情况下与执法人员互动时的权利信息。",
+  "about.info.whatThisIs.item2":
+    "清晰、结构化的信息和示例用语，供人们在高压时刻选择使用。",
+  "about.info.whatThisIs.item3":
+    "完全离线运行——我们的服务器不收集或存储任何数据。",
 
   "about.info.whatThisIsNot.title": "这个应用不是什么",
   "about.info.whatThisIsNot.item1": "不是法律建议，也不能替代律师。",
   "about.info.whatThisIsNot.item2": "法律和程序因管辖区和个人情况而异。",
-  "about.info.whatThisIsNot.item3": "本信息具有教育性质，可能不适用于所有情况。",
+  "about.info.whatThisIsNot.item3":
+    "本信息具有教育性质，可能不适用于所有情况。",
 
   "about.info.privacy.title": "隐私",
   "about.info.privacy.item1": "无追踪、无分析、无第三方服务。",
@@ -475,7 +491,8 @@ const zh: Record<keyof typeof en, string> = {
   "resources.section.helpNow.title": "立即获取帮助",
   "resources.section.helpNow.helper": "可以为你提供帮助指引的全国性组织。",
   "resources.section.legalOrgs.title": "查找移民法律帮助（按地区）",
-  "resources.section.legalOrgs.helper": "可信赖的目录，帮助你找到所在地的合格法律援助。",
+  "resources.section.legalOrgs.helper":
+    "可信赖的目录，帮助你找到所在地的合格法律援助。",
   "resources.section.prep.title": "准备并了解你的权利",
   "resources.section.prep.helper": "帮助你了解和准备自身权利的教育资源。",
 
@@ -588,11 +605,17 @@ const ko: Record<keyof typeof en, string> = {
 
   "resources.title": "자료",
   "resources.intro.title": "도움과 신뢰할 수 있는 정보",
-  "resources.intro.body": "이 자료들은 이 앱 외부의 도움과 정보를 연결해 줍니다.",
-  "resources.offlineNotice": "오프라인 상태에서는 일부 링크가 열리지 않을 수 있습니다.",
+  "resources.intro.body":
+    "이 자료들은 이 앱 외부의 도움과 정보를 연결해 줍니다.",
+  "resources.offlineNotice":
+    "오프라인 상태에서는 일부 링크가 열리지 않을 수 있습니다.",
   "resources.callNow": "지금 전화하기",
   "resources.website": "웹사이트",
-  "resources.disclaimer": "법률 자문이 아닙니다. 자료는 정보 제공 목적으로 제공됩니다.",
+  "resources.disclaimer":
+    "법률 자문이 아닙니다. 자료는 정보 제공 목적으로 제공됩니다.",
+  "resources.shareHeader": "이 앱 공유하기",
+  "resources.shareDescription": "이 앱을 여는 QR 코드를 인쇄하거나 공유하세요.",
+  "resources.shareLinkText": "QR 코드 인쇄 / 공유",
 
   "about.title": "소개",
   "about.tagline": "오프라인, 비공개, 교육용.",
@@ -601,31 +624,42 @@ const ko: Record<keyof typeof en, string> = {
   "about.reviewedDate": "2026년 1월",
   "about.sourcedFrom": "참고 자료",
   "about.feedbackTitle": "피드백",
-  "about.feedbackBody": "제안이 있거나 오류를 발견하셨나요? 피드백을 보내 주세요 (오프라인에서는 링크가 작동하지 않을 수 있습니다).",
+  "about.feedbackBody":
+    "제안이 있거나 오류를 발견하셨나요? 피드백을 보내 주세요 (오프라인에서는 링크가 작동하지 않을 수 있습니다).",
   "about.emailUs": "이메일 보내기",
-  "about.emergencyNotice": "즉각적인 위험에 처해 있다면, 긴급 서비스(미국에서는 911)에 즉시 전화하세요.",
+  "about.emergencyNotice":
+    "즉각적인 위험에 처해 있다면, 긴급 서비스(미국에서는 911)에 즉시 전화하세요.",
 
   "about.info.whatThisIs.title": "이 앱이란",
-  "about.info.whatThisIs.item1": "일반적인 상황에서 법 집행 기관과의 상호 작용에 대한 쉬운 언어의 권리 정보입니다.",
-  "about.info.whatThisIs.item2": "높은 스트레스 상황에서 사용할 수 있는 명확하고 구조화된 정보와 예시 문구입니다.",
-  "about.info.whatThisIs.item3": "완전히 오프라인으로 작동합니다—서버에서 데이터를 수집하거나 저장하지 않습니다.",
+  "about.info.whatThisIs.item1":
+    "일반적인 상황에서 법 집행 기관과의 상호 작용에 대한 쉬운 언어의 권리 정보입니다.",
+  "about.info.whatThisIs.item2":
+    "높은 스트레스 상황에서 사용할 수 있는 명확하고 구조화된 정보와 예시 문구입니다.",
+  "about.info.whatThisIs.item3":
+    "완전히 오프라인으로 작동합니다—서버에서 데이터를 수집하거나 저장하지 않습니다.",
 
   "about.info.whatThisIsNot.title": "이 앱이 아닌 것",
-  "about.info.whatThisIsNot.item1": "법률 자문이 아니며 변호사를 대신하지 않습니다.",
-  "about.info.whatThisIsNot.item2": "법률과 절차는 관할권과 개인 상황에 따라 다릅니다.",
-  "about.info.whatThisIsNot.item3": "이 정보는 교육 목적이며 모든 상황에 적용되지 않을 수 있습니다.",
+  "about.info.whatThisIsNot.item1":
+    "법률 자문이 아니며 변호사를 대신하지 않습니다.",
+  "about.info.whatThisIsNot.item2":
+    "법률과 절차는 관할권과 개인 상황에 따라 다릅니다.",
+  "about.info.whatThisIsNot.item3":
+    "이 정보는 교육 목적이며 모든 상황에 적용되지 않을 수 있습니다.",
 
   "about.info.privacy.title": "개인정보 보호",
   "about.info.privacy.item1": "추적, 분석 또는 제3자 서비스가 없습니다.",
   "about.info.privacy.item2": "계정, 로그인 또는 개인 정보 수집이 없습니다.",
-  "about.info.privacy.item3": "접근성 설정(예: 언어)만 기기에 로컬로 저장됩니다.",
+  "about.info.privacy.item3":
+    "접근성 설정(예: 언어)만 기기에 로컬로 저장됩니다.",
 
   "resources.section.helpNow.title": "지금 도움 받기",
   "resources.section.helpNow.helper": "도움을 안내할 수 있는 전국 기관입니다.",
   "resources.section.legalOrgs.title": "이민 법률 도움 찾기 (지역별)",
-  "resources.section.legalOrgs.helper": "거주 지역에서 자격을 갖춘 법률 도움을 찾을 수 있는 신뢰할 수 있는 디렉토리입니다.",
+  "resources.section.legalOrgs.helper":
+    "거주 지역에서 자격을 갖춘 법률 도움을 찾을 수 있는 신뢰할 수 있는 디렉토리입니다.",
   "resources.section.prep.title": "준비하고 권리를 알아보세요",
-  "resources.section.prep.helper": "권리를 이해하고 준비하기 위한 교육 자료입니다.",
+  "resources.section.prep.helper":
+    "권리를 이해하고 준비하기 위한 교육 자료입니다.",
 
   "notFound.title": "해당 페이지를 찾을 수 없습니다",
   "notFound.description": "링크가 오래되었거나 불완전할 수 있습니다.",
@@ -726,7 +760,8 @@ const vi: Record<keyof typeof en, string> = {
   "filter.witness": "Giúp đỡ",
 
   "rights.title": "Quyền cơ bản",
-  "rights.subtitle": "Những quyền này áp dụng trong nhiều tình huống tại Hoa Kỳ.",
+  "rights.subtitle":
+    "Những quyền này áp dụng trong nhiều tình huống tại Hoa Kỳ.",
   "rights.searchesWarrants": "Khám xét & Lệnh",
   "rights.rememberThis": "Hãy nhớ điều này",
   "rights.moreHelp": "Thêm trợ giúp",
@@ -735,11 +770,17 @@ const vi: Record<keyof typeof en, string> = {
 
   "resources.title": "Tài nguyên",
   "resources.intro.title": "Trợ giúp & thông tin đáng tin cậy",
-  "resources.intro.body": "Những tài nguyên này kết nối bạn với sự trợ giúp và thông tin bên ngoài ứng dụng này.",
-  "resources.offlineNotice": "Một số liên kết có thể không mở được khi ngoại tuyến.",
+  "resources.intro.body":
+    "Những tài nguyên này kết nối bạn với sự trợ giúp và thông tin bên ngoài ứng dụng này.",
+  "resources.offlineNotice":
+    "Một số liên kết có thể không mở được khi ngoại tuyến.",
   "resources.callNow": "Gọi ngay",
   "resources.website": "Trang web",
-  "resources.disclaimer": "Không phải tư vấn pháp lý. Tài nguyên được cung cấp cho mục đích thông tin.",
+  "resources.disclaimer":
+    "Không phải tư vấn pháp lý. Tài nguyên được cung cấp cho mục đích thông tin.",
+  "resources.shareHeader": "Chia sẻ ứng dụng này",
+  "resources.shareDescription": "In hoặc chia sẻ mã QR để mở ứng dụng.",
+  "resources.shareLinkText": "In / chia sẻ mã QR",
 
   "about.title": "Giới thiệu",
   "about.tagline": "Ngoại tuyến, riêng tư, giáo dục.",
@@ -748,31 +789,46 @@ const vi: Record<keyof typeof en, string> = {
   "about.reviewedDate": "Tháng 1, 2026",
   "about.sourcedFrom": "Dựa trên",
   "about.feedbackTitle": "Phản hồi",
-  "about.feedbackBody": "Có đề xuất hoặc phát hiện lỗi? Gửi phản hồi cho chúng tôi (liên kết có thể không hoạt động khi ngoại tuyến).",
+  "about.feedbackBody":
+    "Có đề xuất hoặc phát hiện lỗi? Gửi phản hồi cho chúng tôi (liên kết có thể không hoạt động khi ngoại tuyến).",
   "about.emailUs": "Gửi email",
-  "about.emergencyNotice": "Nếu bạn đang gặp nguy hiểm, hãy gọi dịch vụ khẩn cấp (911 tại Hoa Kỳ) ngay lập tức.",
+  "about.emergencyNotice":
+    "Nếu bạn đang gặp nguy hiểm, hãy gọi dịch vụ khẩn cấp (911 tại Hoa Kỳ) ngay lập tức.",
 
   "about.info.whatThisIs.title": "Ứng dụng này là gì",
-  "about.info.whatThisIs.item1": "Thông tin về quyền bằng ngôn ngữ dễ hiểu cho các tình huống gặp cơ quan thực thi pháp luật.",
-  "about.info.whatThisIs.item2": "Thông tin rõ ràng, có cấu trúc và các cụm từ mẫu mà mọi người có thể sử dụng trong những lúc căng thẳng.",
-  "about.info.whatThisIs.item3": "Hoạt động hoàn toàn ngoại tuyến—không thu thập hoặc lưu trữ dữ liệu trên máy chủ.",
+  "about.info.whatThisIs.item1":
+    "Thông tin về quyền bằng ngôn ngữ dễ hiểu cho các tình huống gặp cơ quan thực thi pháp luật.",
+  "about.info.whatThisIs.item2":
+    "Thông tin rõ ràng, có cấu trúc và các cụm từ mẫu mà mọi người có thể sử dụng trong những lúc căng thẳng.",
+  "about.info.whatThisIs.item3":
+    "Hoạt động hoàn toàn ngoại tuyến—không thu thập hoặc lưu trữ dữ liệu trên máy chủ.",
 
   "about.info.whatThisIsNot.title": "Ứng dụng này không phải là gì",
-  "about.info.whatThisIsNot.item1": "Không phải tư vấn pháp lý và không thay thế luật sư.",
-  "about.info.whatThisIsNot.item2": "Luật pháp và thủ tục khác nhau tùy theo khu vực và hoàn cảnh cá nhân.",
-  "about.info.whatThisIsNot.item3": "Thông tin này mang tính giáo dục và có thể không áp dụng cho mọi tình huống.",
+  "about.info.whatThisIsNot.item1":
+    "Không phải tư vấn pháp lý và không thay thế luật sư.",
+  "about.info.whatThisIsNot.item2":
+    "Luật pháp và thủ tục khác nhau tùy theo khu vực và hoàn cảnh cá nhân.",
+  "about.info.whatThisIsNot.item3":
+    "Thông tin này mang tính giáo dục và có thể không áp dụng cho mọi tình huống.",
 
   "about.info.privacy.title": "Quyền riêng tư",
-  "about.info.privacy.item1": "Không theo dõi, phân tích hoặc dịch vụ bên thứ ba.",
-  "about.info.privacy.item2": "Không tài khoản, đăng nhập hoặc thu thập thông tin cá nhân.",
-  "about.info.privacy.item3": "Chỉ lưu cài đặt trợ năng (như ngôn ngữ) trên thiết bị của bạn.",
+  "about.info.privacy.item1":
+    "Không theo dõi, phân tích hoặc dịch vụ bên thứ ba.",
+  "about.info.privacy.item2":
+    "Không tài khoản, đăng nhập hoặc thu thập thông tin cá nhân.",
+  "about.info.privacy.item3":
+    "Chỉ lưu cài đặt trợ năng (như ngôn ngữ) trên thiết bị của bạn.",
 
   "resources.section.helpNow.title": "Nhận trợ giúp ngay",
-  "resources.section.helpNow.helper": "Các tổ chức toàn quốc có thể hướng dẫn bạn đến sự trợ giúp.",
-  "resources.section.legalOrgs.title": "Tìm trợ giúp pháp lý di trú (theo địa điểm)",
-  "resources.section.legalOrgs.helper": "Danh bạ đáng tin cậy để tìm trợ giúp pháp lý có trình độ tại nơi bạn sống.",
+  "resources.section.helpNow.helper":
+    "Các tổ chức toàn quốc có thể hướng dẫn bạn đến sự trợ giúp.",
+  "resources.section.legalOrgs.title":
+    "Tìm trợ giúp pháp lý di trú (theo địa điểm)",
+  "resources.section.legalOrgs.helper":
+    "Danh bạ đáng tin cậy để tìm trợ giúp pháp lý có trình độ tại nơi bạn sống.",
   "resources.section.prep.title": "Chuẩn bị & tìm hiểu quyền của bạn",
-  "resources.section.prep.helper": "Tài liệu giáo dục để hiểu và chuẩn bị cho quyền của bạn.",
+  "resources.section.prep.helper":
+    "Tài liệu giáo dục để hiểu và chuẩn bị cho quyền của bạn.",
 
   "notFound.title": "Không tìm thấy trang đó",
   "notFound.description": "Liên kết có thể đã cũ hoặc không đầy đủ.",

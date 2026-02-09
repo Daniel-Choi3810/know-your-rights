@@ -23,7 +23,12 @@ export default defineConfig({
         ],
         // SPA navigation fallback
         navigateFallback: "/index.html",
-        navigateFallbackDenylist: [/^\/api/, /\.[^/]+$/],
+        navigateFallbackDenylist: [
+          /^\/api/,
+          /\.[^/]+$/,
+          /^\/qr\/?$/, // /qr or /qr/
+          /^\/qr\.html$/,
+        ], // optional, but harmless],
         clientsClaim: true,
         skipWaiting: true,
         runtimeCaching: [
