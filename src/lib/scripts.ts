@@ -48,7 +48,7 @@ export const SCRIPT_REGISTRY: Record<
   "I want to speak to a lawyer.": {
     meanings: {
       es: "Quiero hablar con un abogado.",
-      zh: "我想和律师谈话。",
+      zh: "我想和律师说话。",
       ko: "변호사와 이야기하고 싶습니다.",
       vi: "Tôi muốn nói chuyện với luật sư.",
     },
@@ -56,7 +56,7 @@ export const SCRIPT_REGISTRY: Record<
   "I am exercising my right to remain silent.": {
     meanings: {
       es: "Estoy ejerciendo mi derecho a guardar silencio.",
-      zh: "我正在行使我的沉默权。",
+      zh: "我在行使保持沉默的权利。",
       ko: "저는 묵비권을 행사하겠습니다.",
       vi: "Tôi đang thực hiện quyền giữ im lặng của mình.",
     },
@@ -66,7 +66,7 @@ export const SCRIPT_REGISTRY: Record<
   "I do not answer questions without my lawyer present.": {
     meanings: {
       es: "No respondo preguntas sin mi abogado presente.",
-      zh: "没有律师在场我不回答问题。",
+      zh: "没有律师在场，我不回答问题。",
       ko: "변호사 없이 질문에 답하지 않겠습니다.",
       vi: "Tôi không trả lời câu hỏi khi không có luật sư của tôi.",
     },
@@ -78,7 +78,7 @@ export const SCRIPT_REGISTRY: Record<
   "Who are you, and why are you here?": {
     meanings: {
       es: "¿Quién es usted y por qué está aquí?",
-      zh: "你是谁？你为什么在这里？",
+      zh: "你们是谁？为什么来这里？",
       ko: "누구시고, 왜 오셨습니까?",
       vi: "Quý vị là ai, và tại sao quý vị ở đây?",
     },
@@ -95,7 +95,7 @@ export const SCRIPT_REGISTRY: Record<
     {
       meanings: {
         es: "Por favor, muestre la orden por la ventana o deslícela por debajo de la puerta para que pueda leerla.",
-        zh: "请通过窗户出示搜查令，或从门缝下塞进来让我查看。",
+        zh: "请把搜查令从窗户给我看，或从门下塞进来让我阅读。",
         ko: "창문으로 영장을 보여 주시거나, 문 밑으로 넣어 제가 읽을 수 있게 해 주세요.",
         vi: "Vui lòng đưa lệnh qua cửa sổ, hoặc đẩy dưới cửa để tôi đọc.",
       },
@@ -123,7 +123,7 @@ export const SCRIPT_REGISTRY: Record<
   "Am I being detained?": {
     meanings: {
       es: "¿Estoy siendo arrestado o detenido?",
-      zh: "我被拘留了吗？",
+      zh: "我现在被拘留了吗？",
       ko: "저는 지금 구금된 건가요?",
       vi: "Tôi có đang bị tạm giữ không?",
     },
@@ -131,7 +131,7 @@ export const SCRIPT_REGISTRY: Record<
   "Can you show me your badge or identification?": {
     meanings: {
       es: "¿Puede mostrarme su placa o identificación?",
-      zh: "你能出示你的徽章或身份证明吗？",
+      zh: "你能出示警徽或身份证明吗？",
       ko: "배지나 신분증을 보여 주실 수 있습니까?",
       vi: "Quý vị có thể cho tôi xem huy hiệu hoặc giấy tờ tùy thân không?",
     },
@@ -139,7 +139,7 @@ export const SCRIPT_REGISTRY: Record<
   "I will be reaching for my documents now. Please give me a moment.": {
     meanings: {
       es: "Ahora voy a buscar mis documentos. Por favor, deme un momento.",
-      zh: "我现在要去拿我的证件。请稍等。",
+      zh: "我现在去拿证件，请稍等一下。",
       ko: "지금 서류를 꺼내겠습니다. 잠시만 기다려 주세요.",
       vi: "Tôi sẽ lấy giấy tờ bây giờ. Xin cho tôi một chút thời gian.",
     },
@@ -159,7 +159,7 @@ export const SCRIPT_REGISTRY: Record<
   "I am keeping my hands visible.": {
     meanings: {
       es: "Estoy manteniendo mis manos visibles.",
-      zh: "我会让双手保持在可见的位置。",
+      zh: "我会把双手放在你能看到的地方。",
       ko: "손을 보이는 곳에 두고 있겠습니다.",
       vi: "Tôi đang giữ tay ở nơi có thể nhìn thấy.",
     },
@@ -179,7 +179,7 @@ export const SCRIPT_REGISTRY: Record<
   "Remember, you have the right to remain silent and ask for a lawyer.": {
     meanings: {
       es: "Recuerde, tiene derecho a guardar silencio y pedir un abogado.",
-      zh: "请记住，您有权保持沉默并要求律师。",
+      zh: "请记住：你有保持沉默的权利，也可以要求律师。",
       ko: "기억하세요. 묵비권을 행사하고 변호사를 요청할 권리가 있습니다.",
       vi: "Hãy nhớ, bạn có quyền giữ im lặng và yêu cầu luật sư.",
     },
@@ -191,7 +191,7 @@ export const SCRIPT_REGISTRY: Record<
   "I am recording for everyone's safety.": {
     meanings: {
       es: "Estoy grabando por la seguridad de todos.",
-      zh: "为了大家的安全，我正在录像。",
+      zh: "为了大家的安全，我在录像。",
       ko: "모두의 안전을 위해 녹화하고 있습니다.",
       vi: "Tôi đang ghi hình vì sự an toàn của mọi người.",
     },
