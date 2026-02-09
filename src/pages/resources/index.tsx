@@ -26,9 +26,11 @@ export default function ResourcesPage() {
           <ResourceSection key={section.id} section={section} />
         ))}
         <section className="mt-10 rounded-2xl border border-border/50 bg-card p-4">
-          <h2 className="text-base font-semibold">Share this app</h2>
+          <h2 className="text-base font-semibold">
+            {t("resources.shareHeader")}
+          </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Print or share a QR code that opens the app.
+            {t("resources.shareDescription")}
           </p>
 
           <a
@@ -37,7 +39,7 @@ export default function ResourcesPage() {
             rel="noopener noreferrer"
             className="mt-4 inline-flex h-11 items-center justify-center rounded-xl border border-border/60 bg-background px-4 text-sm font-medium shadow-sm transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 motion-reduce:transition-none"
           >
-            Print / share QR code
+            {t("resources.shareLinkText")}
           </a>
         </section>
         <Disclaimer />
