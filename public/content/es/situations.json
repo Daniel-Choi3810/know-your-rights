@@ -237,7 +237,7 @@
     "remember": {
       "items": [
         "Entregue los documentos requeridos cuando se los pidan, pero puede guardar silencio en lo demás.",
-        "No tiene que dar su consentimiento para que registren su vehículo.",
+        "No tiene que dar su consentimiento para que me registren su vehículo.",
         "No se resista ni interfiera físicamente."
       ]
     },
@@ -364,10 +364,10 @@
       {
         "text": "Pida un abogado.",
         "script": "I want to speak to a lawyer.",
-        "note": "Tiene derecho a un abogado, pero el gobierno puede no proporcionarle uno de forma gratuita. Puede pedir una lista de servicios legales gratuitos o de bajo costo. Las personas no ciudadanas pueden pedir que se contacte a su consulado."
+        "note": "Tiene derecho a un abogado, pero el gobierno puede no proporcionarle uno de forma gratuita. Puede pedir una lista de servicios legales gratuitos o de bajo costo. Las personas que no sean ciudadanas pueden pedir que se contacte a su consulado."
       },
       {
-        "text": "Permanezca en silencio si continúan haciendo preguntas o exigiendo cosas.",
+        "text": "Permanezca en silencio si continúan haciendo preguntas o exigiendo demandas.",
         "script": "I am exercising my right to remain silent."
       }
     ]
@@ -397,7 +397,7 @@
         "script": "Are they being detained?"
       },
       {
-        "text": "No proporcione información ni dé su consentimiento en nombre de la otra persona."
+        "text": "No proporcione información o consentimiento en nombre de la otra persona."
       },
       {
         "text": "Si es apropiado dé recordatorios neutrales.",
