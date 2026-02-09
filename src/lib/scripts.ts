@@ -1,4 +1,5 @@
 // src/lib/scripts.ts
+// Goals: calm, respectful, easy to read fast (older users), not legalese.
 
 import type { SupportedLang } from "@/lib/content";
 
@@ -42,7 +43,7 @@ export const SCRIPT_REGISTRY: Record<
       es: "No doy mi consentimiento para que entren.",
       zh: "我不同意你们进入。",
       ko: "집 안으로 들어오는 것에 동의하지 않습니다.",
-      vi: "Tôi không đồng ý cho quý vị vào.",
+      vi: "Tôi không đồng ý cho quý vị vào nhà.",
     },
   },
   "I want to speak to a lawyer.": {
@@ -58,7 +59,7 @@ export const SCRIPT_REGISTRY: Record<
       es: "Estoy ejerciendo mi derecho a guardar silencio.",
       zh: "我在行使保持沉默的权利。",
       ko: "저는 묵비권을 행사하겠습니다.",
-      vi: "Tôi đang thực hiện quyền giữ im lặng của mình.",
+      vi: "Tôi đang thực hiện quyền giữ im lặng của tôi.",
     },
   },
 
@@ -97,7 +98,7 @@ export const SCRIPT_REGISTRY: Record<
         es: "Por favor, muestre la orden por la ventana o deslícela por debajo de la puerta para que pueda leerla.",
         zh: "请把搜查令从窗户给我看，或从门下塞进来让我阅读。",
         ko: "창문으로 영장을 보여 주시거나, 문 밑으로 넣어 제가 읽을 수 있게 해 주세요.",
-        vi: "Vui lòng đưa lệnh qua cửa sổ, hoặc đẩy dưới cửa để tôi đọc.",
+        vi: "Vui lòng đưa lệnh qua cửa sổ, hoặc luồn dưới cửa để tôi đọc.",
       },
     },
   "I do not consent to signing any documents.": {
@@ -105,7 +106,7 @@ export const SCRIPT_REGISTRY: Record<
       es: "No doy mi consentimiento para firmar ningún documento.",
       zh: "我不同意签署任何文件。",
       ko: "저는 어떤 서류에도 서명하지 않겠습니다.",
-      vi: "Tôi không đồng ý ký bất kỳ tài liệu nào.",
+      vi: "Tôi không đồng ý ký bất kỳ giấy tờ nào.",
     },
   },
 
@@ -117,7 +118,7 @@ export const SCRIPT_REGISTRY: Record<
       es: "¿Soy libre de irme?",
       zh: "我可以离开吗？",
       ko: "저는 떠나도 됩니까?",
-      vi: "Tôi có được tự do rời đi không?",
+      vi: "Tôi có được rời đi không?",
     },
   },
   "Am I being detained?": {
@@ -133,7 +134,7 @@ export const SCRIPT_REGISTRY: Record<
       es: "¿Puede mostrarme su placa o identificación?",
       zh: "你能出示警徽或身份证明吗？",
       ko: "배지나 신분증을 보여 주실 수 있습니까?",
-      vi: "Quý vị có thể cho tôi xem huy hiệu hoặc giấy tờ tùy thân không?",
+      vi: "Quý vị có thể cho tôi xem huy hiệu hoặc giấy tờ không?",
     },
   },
   "I will be reaching for my documents now. Please give me a moment.": {
@@ -161,7 +162,7 @@ export const SCRIPT_REGISTRY: Record<
       es: "Estoy manteniendo mis manos visibles.",
       zh: "我会把双手放在你能看到的地方。",
       ko: "손을 보이는 곳에 두고 있겠습니다.",
-      vi: "Tôi đang giữ tay ở nơi có thể nhìn thấy.",
+      vi: "Tôi đang để tay ở nơi có thể nhìn thấy.",
     },
   },
 
@@ -181,7 +182,7 @@ export const SCRIPT_REGISTRY: Record<
       es: "Recuerde, tiene derecho a guardar silencio y pedir un abogado.",
       zh: "请记住：你有保持沉默的权利，也可以要求律师。",
       ko: "기억하세요. 묵비권을 행사하고 변호사를 요청할 권리가 있습니다.",
-      vi: "Hãy nhớ, bạn có quyền giữ im lặng và yêu cầu luật sư.",
+      vi: "Hãy nhớ: bạn có quyền giữ im lặng và yêu cầu luật sư.",
     },
   },
 
@@ -197,3 +198,17 @@ export const SCRIPT_REGISTRY: Record<
     },
   },
 };
+
+export type ScriptPhrase = keyof typeof SCRIPT_REGISTRY;
+
+/**
+ * Look up the translated meaning for a script phrase.
+ * Returns null for English (scripts are already in English) or if no translation exists.
+ */
+export function getScriptMeaning(
+  script: string,
+  lang: SupportedLang,
+): string | null {
+  if (lang === "en") return null;
+  return SCRIPT_REGISTRY[script]?.meanings[lang] ?? null;
+}

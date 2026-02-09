@@ -1,12 +1,12 @@
 {
   "door": {
-    "title": "Có ai đó ở trước cửa nhà tôi",
+    "title": "Có người ở trước cửa nhà tôi",
     "context": "home",
     "remember": {
       "items": [
-        "Bạn không phải mở cửa trừ khi họ xuất trình lệnh tòa án hợp lệ.",
-        "Đừng nói dối. Bạn có thể chọn giữ im lặng.",
-        "Giữ bình tĩnh và không chống cự về thể chất."
+        "Bạn không cần mở cửa trừ khi họ xuất trình lệnh hợp lệ có chữ ký của thẩm phán.",
+        "Đừng nói dối. Bạn có quyền giữ im lặng.",
+        "Giữ bình tĩnh và không chống đối bằng hành động."
       ]
     },
     "checklist": [
@@ -14,11 +14,11 @@
         "text": "Không mở cửa."
       },
       {
-        "text": "Hỏi họ là ai và tại sao họ ở đây.",
+        "text": "Hỏi họ là ai và vì sao họ đến.",
         "script": "Who are you, and why are you here?"
       },
       {
-        "text": "Yêu cầu lệnh có chữ ký của thẩm phán.",
+        "text": "Yêu cầu xem lệnh có chữ ký của thẩm phán.",
         "script": "Please show me a warrant signed by a judge.",
         "conditionals": [
           {
@@ -29,20 +29,20 @@
                 "script": "Please show the warrant through the window, or slide it under the door so I can read it."
               },
               {
-                "text": "Kiểm tra xem lệnh có chữ ký của thẩm phán không."
+                "text": "Kiểm tra xem lệnh có chữ ký của thẩm phán hay không."
               },
               {
-                "text": "Kiểm tra xem tên và địa chỉ đúng của bạn có trên đó không."
+                "text": "Kiểm tra xem tên và địa chỉ trên lệnh có đúng với bạn không."
               },
               {
-                "text": "Không mở cửa trừ khi lệnh hợp lệ."
+                "text": "Không mở cửa nếu lệnh không hợp lệ."
               }
             ]
           }
         ]
       },
       {
-        "text": "Không đồng ý cho vào nếu họ không xuất trình được lệnh hợp lệ.",
+        "text": "Không đồng ý cho vào nhà nếu họ không có lệnh hợp lệ.",
         "script": "I do not consent to your entry.",
         "conditionals": [
           {
@@ -52,7 +52,7 @@
                 "text": "Giữ bình tĩnh."
               },
               {
-                "text": "Nói rõ lại rằng bạn không đồng ý, nhưng không chống cự.",
+                "text": "Nói rõ bạn không đồng ý, nhưng không chống đối.",
                 "script": "I do not consent to your entry."
               },
               {
@@ -60,7 +60,7 @@
                 "script": "I am exercising my right to remain silent."
               },
               {
-                "text": "Không ký bất kỳ tài liệu nào.",
+                "text": "Không ký bất kỳ giấy tờ nào.",
                 "script": "I do not consent to signing any documents."
               }
             ]
@@ -68,15 +68,15 @@
         ]
       },
       {
-        "text": "Giữ im lặng nếu họ tiếp tục hỏi hoặc yêu cầu.",
+        "text": "Nếu họ tiếp tục hỏi hoặc yêu cầu, hãy giữ im lặng.",
         "script": "I am exercising my right to remain silent.",
         "conditionals": [
           {
-            "heading": "Nếu họ tạm giữ bạn",
+            "heading": "Nếu bạn bị tạm giữ",
             "action": { "type": "route", "to": "detained" },
             "steps": [
               {
-                "text": "Chuyển đến phần 'Ai đó đã tạm giữ tôi'."
+                "text": "Chuyển đến phần “Tôi bị tạm giữ”."
               }
             ]
           }
@@ -84,49 +84,50 @@
       }
     ]
   },
+
   "public": {
-    "title": "Ai đó chặn tôi ở nơi công cộng",
+    "title": "Tôi bị chặn ở nơi công cộng",
     "context": "public",
     "remember": {
       "items": [
         "Bạn có quyền giữ im lặng.",
-        "Bạn không phải đồng ý cho khám xét.",
-        "Giữ bình tĩnh và không can thiệp về thể chất."
+        "Bạn không cần đồng ý cho khám xét.",
+        "Giữ bình tĩnh và không can thiệp bằng hành động."
       ]
     },
     "checklist": [
       {
-        "text": "Giữ bình tĩnh. Không bỏ chạy hoặc chống cự."
+        "text": "Giữ bình tĩnh. Không bỏ chạy hoặc chống đối."
       },
       {
-        "text": "Luôn giữ tay ở nơi nhìn thấy được.",
+        "text": "Luôn để tay ở nơi có thể nhìn thấy.",
         "script": "I am keeping my hands visible."
       },
       {
-        "text": "Yêu cầu họ cho xem huy hiệu hoặc giấy tờ tùy thân.",
+        "text": "Yêu cầu họ cho xem huy hiệu hoặc giấy tờ.",
         "script": "Can you show me your badge or identification?"
       },
       {
-        "text": "Hỏi xem bạn có đang bị tạm giữ không.",
+        "text": "Hỏi xem bạn có đang bị tạm giữ hay không.",
         "script": "Am I being detained?",
         "conditionals": [
           {
-            "heading": "Nếu họ cho phép bạn đi",
+            "heading": "Nếu họ cho bạn rời đi",
             "steps": [
               {
-                "text": "Bình tĩnh rời đi và đến nơi an toàn."
+                "text": "Rời đi một cách bình tĩnh và đến nơi an toàn."
               },
               {
-                "text": "Ghi lại những gì đã xảy ra càng sớm càng tốt."
+                "text": "Ghi lại sự việc càng sớm càng tốt."
               }
             ]
           },
           {
-            "heading": "Nếu họ tạm giữ bạn",
+            "heading": "Nếu bạn bị tạm giữ",
             "action": { "type": "route", "to": "detained" },
             "steps": [
               {
-                "text": "Chuyển đến phần 'Ai đó đã tạm giữ tôi'."
+                "text": "Chuyển đến phần “Tôi bị tạm giữ”."
               }
             ]
           }
@@ -140,18 +141,18 @@
             "heading": "Nếu họ vẫn khám xét",
             "steps": [
               {
-                "text": "Nói rõ lại rằng bạn không đồng ý.",
+                "text": "Nói rõ rằng bạn không đồng ý.",
                 "script": "I do not consent to a search."
               },
               {
-                "text": "Không can thiệp về thể chất."
+                "text": "Không can thiệp bằng hành động."
               }
             ]
           }
         ]
       },
       {
-        "text": "Giữ im lặng nếu họ tiếp tục hỏi hoặc yêu cầu.",
+        "text": "Nếu họ tiếp tục hỏi hoặc yêu cầu, hãy giữ im lặng.",
         "script": "I am exercising my right to remain silent.",
         "conditionals": [
           {
@@ -169,51 +170,52 @@
       }
     ]
   },
+
   "work": {
-    "title": "Ai đó chặn tôi ở nơi làm việc",
+    "title": "Tôi bị chặn tại nơi làm việc",
     "context": "work",
     "remember": {
       "items": [
-        "Bạn có thể yêu cầu nói chuyện với người quản lý hoặc chủ lao động.",
-        "Bạn không phải trả lời câu hỏi.",
-        "Giữ bình tĩnh và tránh làm leo thang tình hình."
+        "Bạn có thể yêu cầu nói chuyện với quản lý hoặc chủ lao động.",
+        "Bạn không có nghĩa vụ trả lời câu hỏi.",
+        "Giữ bình tĩnh để tránh làm tình huống căng thẳng hơn."
       ]
     },
     "checklist": [
       {
-        "text": "Giữ bình tĩnh. Không bỏ chạy hoặc chống cự."
+        "text": "Giữ bình tĩnh. Không bỏ chạy hoặc chống đối."
       },
       {
-        "text": "Nếu có thể, di chuyển đến khu vực không công cộng (ví dụ: nhà bếp hoặc phòng sau)."
+        "text": "Nếu có thể, hãy di chuyển đến khu vực làm việc không công khai (ví dụ: bếp hoặc phòng phía sau)."
       },
       {
-        "text": "Hỏi xem bạn có đang bị tạm giữ không.",
+        "text": "Hỏi xem bạn có đang bị tạm giữ hay không.",
         "script": "Am I being detained?",
         "conditionals": [
           {
-            "heading": "Nếu họ cho phép bạn đi",
+            "heading": "Nếu họ cho bạn rời đi",
             "steps": [
               {
-                "text": "Tìm người quản lý và cho họ biết chuyện đã xảy ra."
+                "text": "Tìm quản lý và thông báo sự việc."
               },
               {
-                "text": "Ghi lại những gì đã xảy ra càng sớm càng tốt."
+                "text": "Ghi lại sự việc càng sớm càng tốt."
               }
             ]
           },
           {
-            "heading": "Nếu họ tạm giữ bạn",
+            "heading": "Nếu bạn bị tạm giữ",
             "action": { "type": "route", "to": "detained" },
             "steps": [
               {
-                "text": "Chuyển đến phần 'Ai đó đã tạm giữ tôi'."
+                "text": "Chuyển đến phần “Tôi bị tạm giữ”."
               }
             ]
           }
         ]
       },
       {
-        "text": "Giữ im lặng nếu họ tiếp tục hỏi hoặc yêu cầu.",
+        "text": "Nếu họ tiếp tục hỏi hoặc yêu cầu, hãy giữ im lặng.",
         "script": "I am exercising my right to remain silent.",
         "conditionals": [
           {
@@ -231,86 +233,87 @@
       }
     ]
   },
+
   "vehicle": {
-    "title": "Ai đó chặn xe tôi lại",
+    "title": "Tôi bị chặn khi đang lái xe",
     "context": "vehicle",
     "remember": {
       "items": [
-        "Khi được yêu cầu, hãy cung cấp giấy tờ cần thiết, nhưng ngoài ra bạn có thể giữ im lặng.",
-        "Bạn không phải đồng ý cho khám xét xe.",
-        "Không chống cự hoặc can thiệp về thể chất."
+        "Cung cấp giấy tờ khi được yêu cầu, các câu hỏi khác bạn có thể giữ im lặng.",
+        "Bạn không cần đồng ý cho khám xe.",
+        "Không chống đối hoặc can thiệp bằng hành động."
       ]
     },
     "checklist": [
       {
-        "text": "Tấp xe vào lề an toàn. Không lái đi hoặc chống cự."
+        "text": "Tấp xe vào lề an toàn. Không bỏ chạy hoặc chống đối."
       },
       {
-        "text": "Bật đèn trong xe và mở cửa kính."
+        "text": "Bật đèn trong xe và hạ cửa kính."
       },
       {
-        "text": "Luôn giữ tay ở nơi nhìn thấy được.",
+        "text": "Luôn để tay ở nơi có thể nhìn thấy.",
         "script": "I am keeping my hands visible."
       },
       {
-        "text": "Khi được yêu cầu, xuất trình giấy tờ tùy thân.",
+        "text": "Khi được yêu cầu, hãy lấy giấy tờ.",
         "script": "I will be reaching for my documents now. Please give me a moment."
       },
       {
-        "text": "Yêu cầu họ cho xem huy hiệu hoặc giấy tờ tùy thân.",
+        "text": "Yêu cầu họ cho xem huy hiệu hoặc giấy tờ.",
         "script": "Can you show me your badge or identification?"
       },
       {
-        "text": "Hỏi xem bạn có được phép lái xe đi không.",
+        "text": "Hỏi xem bạn có thể lái xe đi không.",
         "script": "Am I free to drive away?",
         "conditionals": [
           {
-            "heading": "Nếu họ cho phép bạn đi",
+            "heading": "Nếu họ cho bạn đi",
             "steps": [
               {
-                "text": "Đợi đến khi an toàn rồi bình tĩnh lái đi."
+                "text": "Chỉ lái xe đi khi an toàn, và giữ bình tĩnh."
               }
             ]
           },
           {
-            "heading": "Nếu họ tạm giữ bạn",
+            "heading": "Nếu bạn bị tạm giữ",
             "action": { "type": "route", "to": "detained" },
             "steps": [
               {
-                "text": "Chuyển đến phần 'Ai đó đã tạm giữ tôi'."
+                "text": "Chuyển đến phần “Tôi bị tạm giữ”."
               }
             ]
           }
         ]
       },
       {
-        "text": "Không đồng ý cho khám xét xe.",
+        "text": "Không đồng ý cho khám xe.",
         "script": "I do not consent to a search.",
         "conditionals": [
           {
-            "heading": "Nếu họ vẫn khám xét",
+            "heading": "Nếu họ vẫn khám xe",
             "steps": [
               {
-                "text": "Nói rõ lại rằng bạn không đồng ý.",
+                "text": "Nói lại rằng bạn không đồng ý.",
                 "script": "I do not consent to a search."
               },
               {
-                "text": "Không can thiệp về thể chất."
+                "text": "Không can thiệp bằng hành động."
               }
             ]
           },
           {
-            "heading": "Nếu họ yêu cầu bạn ra khỏi xe",
+            "heading": "Nếu họ yêu cầu bạn xuống xe",
             "steps": [
               {
-                "text": "Giữ bình tĩnh và không chống cự."
+                "text": "Giữ bình tĩnh và không chống đối."
               },
               {
                 "text": "Không trả lời câu hỏi.",
                 "script": "I am exercising my right to remain silent."
               },
               {
-                "text": "Không ký bất kỳ tài liệu nào.",
+                "text": "Không ký bất kỳ giấy tờ nào.",
                 "script": "I do not consent to signing any documents."
               }
             ]
@@ -318,14 +321,14 @@
         ]
       },
       {
-        "text": "Giữ im lặng nếu họ tiếp tục hỏi hoặc yêu cầu.",
+        "text": "Nếu họ tiếp tục hỏi hoặc yêu cầu, hãy giữ im lặng.",
         "script": "I am exercising my right to remain silent.",
         "conditionals": [
           {
             "heading": "Sau đó, nếu bạn an toàn",
             "steps": [
               {
-                "text": "Đảm bảo giao thông an toàn trước khi nói chuyện với nhân chứng."
+                "text": "Đảm bảo giao thông an toàn."
               },
               {
                 "text": "Hỏi nhân chứng họ đã thấy gì."
@@ -339,47 +342,49 @@
       }
     ]
   },
+
   "detained": {
-    "title": "Ai đó đã tạm giữ tôi",
+    "title": "Tôi bị tạm giữ",
     "context": "custody",
     "remember": {
       "items": [
         "Bạn có quyền giữ im lặng.",
-        "Không ký bất kỳ tài liệu nào khi chưa có luật sư.",
-        "Giữ bình tĩnh và không chống cự về thể chất."
+        "Không ký giấy tờ khi chưa có luật sư.",
+        "Giữ bình tĩnh và không chống đối."
       ]
     },
     "checklist": [
       {
-        "text": "Giữ bình tĩnh. Không bỏ chạy hoặc chống cự."
+        "text": "Giữ bình tĩnh. Không bỏ chạy hoặc chống đối."
       },
       {
-        "text": "Luôn giữ tay ở nơi nhìn thấy được.",
+        "text": "Luôn để tay ở nơi có thể nhìn thấy.",
         "script": "I am keeping my hands visible."
       },
       {
-        "text": "Không ký bất kỳ tài liệu nào.",
+        "text": "Không ký bất kỳ giấy tờ nào.",
         "script": "I do not consent to signing any documents."
       },
       {
         "text": "Yêu cầu luật sư.",
         "script": "I want to speak to a lawyer.",
-        "note": "Bạn có quyền có luật sư, nhưng chính phủ có thể không cung cấp miễn phí. Bạn có thể yêu cầu danh sách dịch vụ pháp lý miễn phí hoặc chi phí thấp. Người không phải công dân có thể yêu cầu liên lạc với lãnh sự quán của họ."
+        "note": "Bạn có quyền yêu cầu luật sư, nhưng có thể không được cung cấp miễn phí. Bạn có thể yêu cầu danh sách dịch vụ pháp lý miễn phí hoặc chi phí thấp. Người không phải công dân có thể yêu cầu liên hệ lãnh sự quán."
       },
       {
-        "text": "Giữ im lặng nếu họ tiếp tục hỏi hoặc yêu cầu.",
+        "text": "Nếu họ tiếp tục hỏi hoặc yêu cầu, hãy giữ im lặng.",
         "script": "I am exercising my right to remain silent."
       }
     ]
   },
+
   "help": {
-    "title": "Tôi đang giúp đỡ người khác",
+    "title": "Tôi đang giúp người khác",
     "context": "witness",
     "remember": {
       "items": [
-        "Bạn có quyền ghi hình hoạt động thực thi pháp luật ở nơi công cộng.",
-        "Không can thiệp về thể chất.",
-        "Giữ bình tĩnh và lắng nghe để tránh leo thang."
+        "Ở nơi công cộng, bạn có quyền ghi hình hoạt động của cơ quan thực thi pháp luật.",
+        "Không can thiệp bằng hành động.",
+        "Giữ bình tĩnh để tránh làm tình huống căng thẳng."
       ]
     },
     "checklist": [
@@ -387,30 +392,30 @@
         "text": "Giữ bình tĩnh và giữ khoảng cách."
       },
       {
-        "text": "Không tranh cãi hoặc làm leo thang tình hình."
+        "text": "Không tranh cãi hoặc làm tình huống leo thang."
       },
       {
-        "text": "Quay video nếu bạn an toàn."
+        "text": "Nếu an toàn, hãy quay video."
       },
       {
-        "text": "Tránh đòi hỏi. Hãy đặt câu hỏi không đối đầu.",
+        "text": "Không đưa ra yêu cầu. Hãy hỏi một cách nhẹ nhàng.",
         "script": "Are they being detained?"
       },
       {
         "text": "Không cung cấp thông tin hoặc đồng ý thay cho người khác."
       },
       {
-        "text": "Nếu phù hợp, đưa ra lời nhắc trung lập.",
+        "text": "Nếu phù hợp, hãy nhắc quyền một cách trung lập.",
         "script": "Remember, you have the right to remain silent and ask for a lawyer."
       },
       {
-        "text": "Ghi lại những gì bạn quan sát được nếu an toàn.",
+        "text": "Nếu an toàn, hãy ghi lại những gì bạn quan sát được.",
         "conditionals": [
           {
             "heading": "Nếu bạn đã quay video",
             "steps": [
               {
-                "text": "Lưu lại bản ghi hình."
+                "text": "Lưu lại đoạn video."
               }
             ]
           }

@@ -699,70 +699,76 @@ const ko: Record<keyof typeof en, string> = {
 };
 
 const vi: Record<keyof typeof en, string> = {
+  // Navigation
   "nav.home": "Trang chủ",
   "nav.search": "Tìm kiếm",
-  "nav.rights": "Quyền",
+  "nav.rights": "Quyền lợi",
   "nav.resources": "Tài nguyên",
   "nav.about": "Giới thiệu",
   "nav.situations": "Tình huống",
-  "nav.primary": "Thanh điều hướng chính",
+  "nav.primary": "Điều hướng chính",
   "nav.back": "Quay lại",
 
-  "header.title": "Biết quyền của bạn",
-  "header.tagline": "Riêng tư và ngoại tuyến",
+  // Header
+  "header.title": "Biết Quyền Của Bạn",
+  "header.tagline": "Riêng tư · Ngoại tuyến",
   "header.finishSetup": "↻ Hoàn tất cài đặt",
   "header.finishSetupAria": "Tải lại trang để hoàn tất cài đặt ngoại tuyến",
-  "header.offline.ready": "Sẵn sàng ngoại tuyến",
-  "header.offline.reload": "Tải lại để hoàn tất",
-  "header.offline.limited": "Ngoại tuyến (hạn chế)",
+  "header.offline.ready": "Sẵn sàng dùng ngoại tuyến",
+  "header.offline.reload": "Cần tải lại",
+  "header.offline.limited": "Ngoại tuyến (giới hạn)",
   "header.offline.loading": "Đang tải ngoại tuyến",
 
-  "home.rightsCard.title": "Biết quyền của bạn",
+  // Home
+  "home.rightsCard.title": "Quyền Của Bạn",
   "home.rightsCard.boldText": "Xem thêm thông tin",
-  "home.rightsCard.rest": "về quyền của bạn tại Hoa Kỳ.",
+  "home.rightsCard.rest": "về các quyền của bạn tại Hoa Kỳ.",
   "home.heading": "Chuyện gì đang xảy ra?",
   "home.subheading": "Chọn một tình huống bên dưới",
   "home.viewAll": "Xem tất cả tình huống →",
 
-  "situation.door.title": "Có ai đó ở trước cửa nhà tôi",
+  // Situation titles + hints
+  "situation.door.title": "Có người ở trước cửa nhà tôi",
   "situation.door.hint": "Biết quyền của bạn",
-  "situation.public.title": "Ai đó chặn tôi ở nơi công cộng",
-  "situation.public.hint": "Phải làm gì",
-  "situation.work.title": "Ai đó chặn tôi ở nơi làm việc",
+  "situation.public.title": "Tôi bị chặn ở nơi công cộng",
+  "situation.public.hint": "Cần làm gì",
+  "situation.work.title": "Tôi bị chặn tại nơi làm việc",
   "situation.work.hint": "Quyền tại nơi làm việc",
-  "situation.vehicle.title": "Ai đó chặn xe tôi lại",
-  "situation.vehicle.hint": "Dừng xe kiểm tra & hơn nữa",
-  "situation.detained.title": "Ai đó đã tạm giữ tôi",
+  "situation.vehicle.title": "Tôi bị chặn khi đang lái xe",
+  "situation.vehicle.hint": "Dừng xe & giao thông",
+  "situation.detained.title": "Tôi bị tạm giữ",
   "situation.detained.hint": "Quyền của bạn rất quan trọng",
-  "situation.help.title": "Tôi đang giúp đỡ người khác",
-  "situation.help.hint": "Làm nhân chứng tốt",
+  "situation.help.title": "Tôi đang giúp người khác",
+  "situation.help.hint": "Làm nhân chứng bình tĩnh",
 
-  "detail.header": "Cần làm gì bây giờ",
-  "detail.checklistHint": "Làm theo thứ tự. Nhấn để đánh dấu.",
-  "detail.scriptsHeading": "Câu nói chính xác",
-  "detail.copiedToClipboard": "Đã sao chép vào clipboard",
+  // Situation detail
+  "detail.header": "Việc cần làm ngay",
+  "detail.checklistHint": "Thực hiện theo thứ tự. Nhấn để đánh dấu.",
+  "detail.scriptsHeading": "Câu nói có thể dùng",
+  "detail.copiedToClipboard": "Đã sao chép",
   "detail.conditionalsHeading": "Nếu điều này xảy ra…",
-  "detail.rightsReference": "Tham khảo",
+  "detail.rightsReference": "Tham khảo quyền lợi",
   "detail.knowYourRights": "Biết quyền của bạn",
-  "detail.moreResources": "Thêm tài nguyên",
-  "detail.immediateRights": "Quyền cơ bản",
-  "detail.showScript": "Hiện câu nói chính xác",
-  "detail.hideScript": "Ẩn câu nói chính xác",
+  "detail.moreResources": "Tài nguyên thêm",
+  "detail.immediateRights": "Quyền áp dụng ngay",
+  "detail.showScript": "Hiện câu nói",
+  "detail.hideScript": "Ẩn câu nói",
   "detail.say": "Nói:",
-  "detail.scriptMeaning": "Nghĩa là:",
+  "detail.scriptMeaning": "Có nghĩa là:",
   "detail.then": "Sau đó:",
   "detail.navigateDetained": "Bị tạm giữ hoặc giam giữ",
 
+  // Search
   "search.heading": "Chuyện gì đang xảy ra?",
-  "search.moreOptions": "Thêm tùy chọn bên phải →",
+  "search.moreOptions": "Có thêm lựa chọn bên phải →",
   "search.showingResults": "Đang hiển thị",
   "search.result": "kết quả",
   "search.results": "kết quả",
-  "search.noMatches": "Không có kết quả",
-  "search.noMatchesHint": "Thử tình huống khác hoặc tìm theo từ khóa.",
-  "search.searchHere": "Tìm ở đây (không bắt buộc)",
-  "search.placeholder": "Nhập điều đang xảy ra",
-  "search.searchHereSimple": "Tìm ở đây...",
+  "search.noMatches": "Không tìm thấy kết quả",
+  "search.noMatchesHint": "Thử chọn tình huống khác hoặc đổi từ khóa.",
+  "search.searchHere": "Nhập tại đây (không bắt buộc)",
+  "search.placeholder": "Nhập tình huống đang xảy ra",
+  "search.searchHereSimple": "Tìm kiếm tại đây...",
   "search.reset": "Đặt lại",
   "search.clearSearch": "Xóa tìm kiếm",
   "search.clear": "Xóa",
@@ -770,101 +776,109 @@ const vi: Record<keyof typeof en, string> = {
   "search.resetFilters": "Đặt lại bộ lọc",
   "search.chooseText": "Hoặc chọn một tình huống bên dưới",
 
+  // Context labels
   "context.home": "Ở nhà",
   "context.public": "Nơi công cộng",
   "context.vehicle": "Trong xe",
-  "context.work": "Tại nơi làm việc",
-  "context.custody": "Bị tạm giữ/giam giữ",
-  "context.witness": "Giúp đỡ người khác",
+  "context.work": "Nơi làm việc",
+  "context.custody": "Tạm giữ / giam giữ",
+  "context.witness": "Giúp người khác",
 
+  // Filter pills
   "filter.home": "Nhà",
   "filter.public": "Công cộng",
   "filter.work": "Công việc",
   "filter.vehicle": "Xe",
-  "filter.custody": "Tạm giữ",
+  "filter.custody": "Bị giữ",
   "filter.witness": "Giúp đỡ",
 
-  "rights.title": "Quyền cơ bản",
-  "rights.subtitle":
-    "Những quyền này áp dụng trong nhiều tình huống tại Hoa Kỳ.",
-  "rights.searchesWarrants": "Khám xét & Lệnh",
-  "rights.rememberThis": "Hãy nhớ điều này",
+  // Rights page
+  "rights.title": "Quyền Áp Dụng Ngay",
+  "rights.subtitle": "Áp dụng trong nhiều tình huống tại Hoa Kỳ.",
+  "rights.searchesWarrants": "Khám xét & lệnh khám xét",
+  "rights.rememberThis": "Hãy nhớ",
   "rights.moreHelp": "Thêm trợ giúp",
   "rights.amendment": "Tu chính án",
   "rights.amendments": "Tu chính án",
 
+  // Resources
   "resources.title": "Tài nguyên",
-  "resources.intro.title": "Trợ giúp & thông tin đáng tin cậy",
+  "resources.intro.title": "Hỗ trợ & thông tin đáng tin cậy",
   "resources.intro.body":
-    "Những tài nguyên này kết nối bạn với sự trợ giúp và thông tin bên ngoài ứng dụng này.",
+    "Các tài nguyên này giúp bạn kết nối với sự hỗ trợ bên ngoài ứng dụng.",
   "resources.offlineNotice":
     "Một số liên kết có thể không mở được khi ngoại tuyến.",
   "resources.callNow": "Gọi ngay",
   "resources.website": "Trang web",
   "resources.disclaimer":
-    "Không phải tư vấn pháp lý. Tài nguyên được cung cấp cho mục đích thông tin.",
+    "Không phải tư vấn pháp lý. Chỉ dùng cho mục đích cung cấp thông tin.",
   "resources.shareHeader": "Chia sẻ ứng dụng này",
   "resources.shareDescription": "In hoặc chia sẻ mã QR để mở ứng dụng.",
   "resources.shareLinkText": "In / chia sẻ mã QR",
 
+  // About
   "about.title": "Giới thiệu",
-  "about.tagline": "Ngoại tuyến, riêng tư, giáo dục.",
+  "about.tagline": "Ngoại tuyến · Riêng tư · Giáo dục",
   "about.sourcesTitle": "Nguồn & cập nhật",
-  "about.lastReviewed": "Lần xem xét cuối",
-  "about.reviewedDate": "Tháng 1, 2026",
-  "about.sourcedFrom": "Dựa trên",
-  "about.feedbackTitle": "Phản hồi",
+  "about.lastReviewed": "Xem xét lần cuối",
+  "about.reviewedDate": "Tháng 1 năm 2026",
+  "about.sourcedFrom": "Tham khảo từ",
+  "about.feedbackTitle": "Góp ý",
   "about.feedbackBody":
-    "Có đề xuất hoặc phát hiện lỗi? Gửi phản hồi cho chúng tôi (liên kết có thể không hoạt động khi ngoại tuyến).",
+    "Có đề xuất hoặc phát hiện lỗi? Hãy gửi góp ý cho chúng tôi. (Liên kết có thể không hoạt động khi ngoại tuyến.)",
   "about.emailUs": "Gửi email",
   "about.emergencyNotice":
-    "Nếu bạn đang gặp nguy hiểm, hãy gọi dịch vụ khẩn cấp (911 tại Hoa Kỳ) ngay lập tức.",
+    "Nếu bạn đang gặp nguy hiểm ngay lập tức, hãy gọi dịch vụ khẩn cấp (911 tại Hoa Kỳ).",
 
   "about.info.whatThisIs.title": "Ứng dụng này là gì",
   "about.info.whatThisIs.item1":
-    "Thông tin về quyền bằng ngôn ngữ dễ hiểu cho các tình huống gặp cơ quan thực thi pháp luật.",
+    "Thông tin quyền lợi bằng ngôn ngữ đơn giản khi tiếp xúc với cơ quan thực thi pháp luật tại Hoa Kỳ.",
   "about.info.whatThisIs.item2":
-    "Thông tin rõ ràng, có cấu trúc và các cụm từ mẫu mà mọi người có thể sử dụng trong những lúc căng thẳng.",
+    "Hướng dẫn rõ ràng và câu nói mẫu để dùng trong tình huống căng thẳng.",
   "about.info.whatThisIs.item3":
-    "Hoạt động hoàn toàn ngoại tuyến—không thu thập hoặc lưu trữ dữ liệu trên máy chủ.",
+    "Hoạt động hoàn toàn ngoại tuyến — không thu thập hoặc lưu trữ dữ liệu.",
 
-  "about.info.whatThisIsNot.title": "Ứng dụng này không phải là gì",
+  "about.info.whatThisIsNot.title": "Ứng dụng này không phải là",
   "about.info.whatThisIsNot.item1":
     "Không phải tư vấn pháp lý và không thay thế luật sư.",
   "about.info.whatThisIsNot.item2":
-    "Luật pháp và thủ tục khác nhau tùy theo khu vực và hoàn cảnh cá nhân.",
+    "Luật pháp và thủ tục có thể khác nhau tùy địa phương và tình huống.",
   "about.info.whatThisIsNot.item3":
-    "Thông tin này mang tính giáo dục và có thể không áp dụng cho mọi tình huống.",
+    "Thông tin mang tính giáo dục và có thể không áp dụng cho mọi trường hợp.",
 
   "about.info.privacy.title": "Quyền riêng tư",
   "about.info.privacy.item1":
-    "Không theo dõi, phân tích hoặc dịch vụ bên thứ ba.",
+    "Không theo dõi, không phân tích, không dịch vụ bên thứ ba.",
   "about.info.privacy.item2":
-    "Không tài khoản, đăng nhập hoặc thu thập thông tin cá nhân.",
+    "Không tài khoản, không đăng nhập, không thu thập thông tin cá nhân.",
   "about.info.privacy.item3":
-    "Chỉ lưu cài đặt trợ năng (như ngôn ngữ) trên thiết bị của bạn.",
+    "Chỉ lưu cài đặt hỗ trợ truy cập (như ngôn ngữ) trên thiết bị của bạn.",
 
+  // Resource section titles & helpers
   "resources.section.helpNow.title": "Nhận trợ giúp ngay",
   "resources.section.helpNow.helper":
-    "Các tổ chức toàn quốc có thể hướng dẫn bạn đến sự trợ giúp.",
+    "Các tổ chức trên toàn quốc có thể hướng dẫn bạn tìm hỗ trợ.",
   "resources.section.legalOrgs.title":
-    "Tìm trợ giúp pháp lý di trú (theo địa điểm)",
+    "Tìm hỗ trợ pháp lý di trú (theo khu vực)",
   "resources.section.legalOrgs.helper":
-    "Danh bạ đáng tin cậy để tìm trợ giúp pháp lý có trình độ tại nơi bạn sống.",
-  "resources.section.prep.title": "Chuẩn bị & tìm hiểu quyền của bạn",
+    "Danh mục đáng tin cậy để tìm hỗ trợ pháp lý nơi bạn sống.",
+  "resources.section.prep.title": "Chuẩn bị & tìm hiểu quyền lợi",
   "resources.section.prep.helper":
-    "Tài liệu giáo dục để hiểu và chuẩn bị cho quyền của bạn.",
+    "Tài nguyên giáo dục giúp bạn hiểu và chuẩn bị về quyền lợi của mình.",
 
-  "notFound.title": "Không tìm thấy trang đó",
+  // 404
+  "notFound.title": "Không tìm thấy trang",
   "notFound.description": "Liên kết có thể đã cũ hoặc không đầy đủ.",
   "notFound.goHome": "Về trang chủ",
-  "notFound.searchSituations": "Tìm tình huống",
+  "notFound.searchSituations": "Tìm kiếm tình huống",
 
+  // Language
   "lang.label": "Ngôn ngữ",
 
-  "footer.educational": "Chỉ mang tính giáo dục.",
+  // Footer
+  "footer.educational": "Chỉ dùng cho mục đích giáo dục.",
   "footer.notLegalAdvice": "Không phải tư vấn pháp lý.",
-  "footer.lawsVary": "Luật pháp khác nhau tùy địa điểm.",
+  "footer.lawsVary": "Luật pháp khác nhau tùy địa phương.",
 };
 
 export type TranslationKey = keyof typeof en;
