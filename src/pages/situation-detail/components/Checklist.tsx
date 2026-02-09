@@ -55,7 +55,7 @@ export function Checklist({
           />
           {situationTitle}
         </h2>
-        <div className="flex items-center gap-x-1 text-xs text-muted-foreground ml-7 mt-0.5 mb-2">
+        <div className="flex items-center gap-x-1 text-xs text-muted-foreground ms-7 mt-0.5 mb-2">
           <p>{t("detail.checklistHint")}</p>
           <ArrowDownIcon width="15px" aria-hidden="true" />
         </div>
@@ -103,7 +103,7 @@ export function Checklist({
                   aria-checked={isChecked}
                   aria-label={`Step ${idx + 1}: ${step.text}`}
                   className={cn(
-                    "w-full text-left p-4 rounded-xl",
+                    "w-full text-start p-4 rounded-xl",
                     "flex gap-3 items-start min-h-11",
                     "transition-colors motion-reduce:transition-none",
                     "hover:bg-muted/50 active:bg-muted/70",

@@ -3,6 +3,7 @@ import { useContext, useState, useCallback, useEffect } from "preact/hooks";
 import type { ComponentChildren } from "preact";
 import {
   getLang,
+  getLangDir,
   setLang as persistLang,
   type SupportedLang,
 } from "@/lib/content";
@@ -24,6 +25,7 @@ export function LanguageProvider({ children }: { children: ComponentChildren }) 
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    document.documentElement.dir = getLangDir(lang);
   }, [lang]);
 
   return (

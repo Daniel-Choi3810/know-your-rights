@@ -5,6 +5,7 @@ import { ROUTES } from "@/lib/routes";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
 import { BookOpen, ChevronRight, Info, Shield } from "lucide-react";
+import { DirectionalIcon } from "@/components/DirectionalIcon";
 
 import { useRights } from "@/lib/hooks/useContent";
 import { RememberCard, RightsList, WarrantGrid } from "./components";
@@ -33,7 +34,7 @@ export default function RightsPage() {
             <div className="flex items-center">
               <div
                 className={cn(
-                  "min-h-11 px-3 -ml-3",
+                  "min-h-11 px-3 -ms-3",
                   "flex items-center gap-1",
                   "text-muted-foreground font-medium",
                 )}
@@ -83,10 +84,7 @@ export default function RightsPage() {
                 />
                 {t("nav.resources")}
               </span>
-              <ChevronRight
-                className="h-4 w-4 text-muted-foreground"
-                aria-hidden="true"
-              />
+              <DirectionalIcon icon={ChevronRight} className="h-4 w-4 text-muted-foreground" />
             </button>
             <button
               type="button"
@@ -109,10 +107,7 @@ export default function RightsPage() {
                 />
                 {t("nav.about")}
               </span>
-              <ChevronRight
-                className="h-4 w-4 text-muted-foreground"
-                aria-hidden="true"
-              />
+              <DirectionalIcon icon={ChevronRight} className="h-4 w-4 text-muted-foreground" />
             </button>
           </div>
         </section>

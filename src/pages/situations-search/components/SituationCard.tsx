@@ -2,6 +2,7 @@ import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
 import { ChevronRight } from "lucide-react";
+import { DirectionalIcon } from "@/components/DirectionalIcon";
 
 interface SituationCardProps {
   title: string;
@@ -17,7 +18,7 @@ export function SituationCard({ title, onClick }: SituationCardProps) {
       type="button"
       onClick={onClick}
       className={cn(
-        "w-full text-left p-6 rounded-lg shadow-gray-300 shadow-lg",
+        "w-full text-start p-6 rounded-lg shadow-gray-300 shadow-lg",
         "border border-gray-300 bg-card",
         "transition-all motion-reduce:transition-none",
         "hover:bg-muted hover:border-primary/50",
@@ -40,7 +41,7 @@ export function SituationCard({ title, onClick }: SituationCardProps) {
             {title}
           </p>
         </div>
-        <ChevronRight className="w-4 h-4 text-muted-foreground/60" />
+        <DirectionalIcon icon={ChevronRight} className="w-4 h-4 text-muted-foreground/60" />
       </div>
     </button>
   );

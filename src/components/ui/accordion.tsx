@@ -33,7 +33,7 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "flex w-full min-h-11 items-start justify-between gap-4 rounded-md py-4 text-left text-sm font-medium",
+          "flex w-full min-h-11 items-start justify-between gap-4 rounded-md py-4 text-start text-sm font-medium",
           "outline-none select-none touch-manipulation",
           "transition-colors motion-reduce:transition-none",
           "focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",

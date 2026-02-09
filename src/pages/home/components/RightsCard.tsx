@@ -3,6 +3,7 @@ import { useT } from "@/lib/i18n";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
 import { ArrowRightCircle } from "lucide-react";
+import { DirectionalIcon } from "@/components/DirectionalIcon";
 
 interface RightsCardProps {
   onNavigate: () => void;
@@ -40,7 +41,7 @@ export function RightsCard({ onNavigate }: RightsCardProps) {
       </span>
       {/* </div> */}
 
-      <ArrowRightCircle className="h-12 w-12 shrink-0" aria-hidden="true" />
+      <DirectionalIcon icon={ArrowRightCircle} className="h-12 w-12 shrink-0" />
     </button>
   );
 }
