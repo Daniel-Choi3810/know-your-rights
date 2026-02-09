@@ -1,0 +1,61 @@
+{
+  "coreRights": [
+    {
+      "title": "Quyền giữ im lặng",
+      "description": "Bạn không phải trả lời câu hỏi. Bạn có thể giữ im lặng hoặc nói rằng bạn chọn giữ im lặng.",
+      "amendments": ["5th", "14th"]
+    },
+    {
+      "title": "Quyền từ chối khám xét",
+      "description": "Bạn có thể từ chối khám xét người, nhà, điện thoại hoặc xe trừ khi cảnh sát có quyền hợp pháp.",
+      "amendments": ["4th", "14th"]
+    },
+    {
+      "title": "Quyền có luật sư",
+      "description": "Bạn có thể yêu cầu luật sư bất cứ lúc nào. Không trả lời câu hỏi cho đến khi luật sư có mặt.",
+      "amendments": ["5th", "6th", "14th"]
+    },
+    {
+      "title": "Quyền từ chối đồng ý",
+      "description": "Bạn không phải đồng ý cho khám xét hoặc thẩm vấn. Hãy nói rõ ràng và bình tĩnh.",
+      "amendments": ["4th", "5th"]
+    },
+    {
+      "title": "Quyền biết lý do bị tạm giữ",
+      "description": "Bạn có quyền hỏi tại sao bạn bị dừng lại, tạm giữ hoặc bắt giữ.",
+      "amendments": ["6th", "14th"]
+    },
+    {
+      "title": "Quyền rời đi khi không bị tạm giữ",
+      "description": "Bạn có thể hỏi \"Tôi có được tự do rời đi không?\" Nếu có, bạn có thể bình tĩnh rời đi.",
+      "amendments": ["4th", "14th"]
+    }
+  ],
+  "searchesAndWarrants": [
+    {
+      "title": "Có lệnh",
+      "description": "Cảnh sát có thể khám xét nếu có lệnh hợp lệ do thẩm phán ký. Bạn có thể yêu cầu được xem.",
+      "amendments": ["4th"]
+    },
+    {
+      "title": "Không có lệnh",
+      "description": "Cảnh sát thường cần sự đồng ý của bạn hoặc các tình huống pháp lý cụ thể, chẳng hạn như trường hợp khẩn cấp.",
+      "amendments": ["4th", "14th"]
+    },
+    {
+      "title": "Trong khi bị dừng xe",
+      "description": "Cảnh sát có thể khám xét xe với sự đồng ý, lý do xác đáng hoặc theo các ngoại lệ pháp lý cụ thể.",
+      "amendments": ["4th", "14th"]
+    },
+    {
+      "title": "Nhà của bạn",
+      "description": "Nhà bạn được bảo vệ mạnh nhất. Cảnh sát thường cần lệnh hoặc sự đồng ý của bạn để vào.",
+      "amendments": ["4th", "14th"]
+    }
+  ],
+  "reminders": [
+    "Giữ bình tĩnh và nói rõ ràng. Không chống cự về thể chất.",
+    "Giữ tay ở nơi nhìn thấy được và tuân theo chỉ dẫn hợp pháp.",
+    "Đừng nói dối. Im lặng là quyền của bạn."
+  ]
+}

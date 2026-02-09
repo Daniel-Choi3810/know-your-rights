@@ -1,0 +1,421 @@
+{
+  "door": {
+    "title": "누군가 내 집 문 앞에 있다",
+    "context": "home",
+    "remember": {
+      "items": [
+        "유효한 법원 영장을 보여주지 않는 한 문을 열 필요가 없습니다.",
+        "거짓말하지 마세요. 침묵할 권리를 선택할 수 있습니다.",
+        "침착함을 유지하고 물리적으로 저항하지 마세요."
+      ]
+    },
+    "checklist": [
+      {
+        "text": "문을 열지 마세요."
+      },
+      {
+        "text": "누구인지, 왜 왔는지 물어보세요.",
+        "script": "Who are you, and why are you here?"
+      },
+      {
+        "text": "판사가 서명한 영장을 요청하세요.",
+        "script": "Please show me a warrant signed by a judge.",
+        "conditionals": [
+          {
+            "heading": "영장이 있다고 하는 경우",
+            "steps": [
+              {
+                "text": "영장을 보여 달라고 요청하세요.",
+                "script": "Please show the warrant through the window, or slide it under the door so I can read it."
+              },
+              {
+                "text": "영장에 판사의 서명이 있는지 확인하세요."
+              },
+              {
+                "text": "본인의 정확한 이름과 주소가 기재되어 있는지 확인하세요."
+              },
+              {
+                "text": "영장이 유효하지 않으면 문을 열지 마세요."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "text": "유효한 영장을 제시하지 못하면 진입에 동의하지 마세요.",
+        "script": "I do not consent to your entry.",
+        "conditionals": [
+          {
+            "heading": "그래도 들어오는 경우",
+            "steps": [
+              {
+                "text": "침착함을 유지하세요."
+              },
+              {
+                "text": "동의하지 않는다고 분명히 다시 말하되 저항하지 마세요.",
+                "script": "I do not consent to your entry."
+              },
+              {
+                "text": "질문에 답하지 마세요.",
+                "script": "I am exercising my right to remain silent."
+              },
+              {
+                "text": "어떤 서류에도 서명하지 마세요.",
+                "script": "I do not consent to signing any documents."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "text": "계속 질문하거나 요구하면 침묵을 유지하세요.",
+        "script": "I am exercising my right to remain silent.",
+        "conditionals": [
+          {
+            "heading": "구금되는 경우",
+            "action": { "type": "route", "to": "detained" },
+            "steps": [
+              {
+                "text": "'누군가 나를 구금했다' 섹션으로 이동하세요."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "public": {
+    "title": "공공장소에서 누군가 나를 세웠다",
+    "context": "public",
+    "remember": {
+      "items": [
+        "묵비권이 있습니다.",
+        "수색에 동의할 필요가 없습니다.",
+        "침착함을 유지하고 물리적으로 간섭하지 마세요."
+      ]
+    },
+    "checklist": [
+      {
+        "text": "침착하세요. 도망치거나 저항하지 마세요."
+      },
+      {
+        "text": "항상 손을 보이는 곳에 두세요.",
+        "script": "I am keeping my hands visible."
+      },
+      {
+        "text": "배지나 신분증을 보여 달라고 요청하세요.",
+        "script": "Can you show me your badge or identification?"
+      },
+      {
+        "text": "구금되고 있는지 물어보세요.",
+        "script": "Am I being detained?",
+        "conditionals": [
+          {
+            "heading": "떠나도 된다고 하는 경우",
+            "steps": [
+              {
+                "text": "침착하게 떠나서 안전한 곳으로 가세요."
+              },
+              {
+                "text": "가능한 빨리 무슨 일이 있었는지 기록하세요."
+              }
+            ]
+          },
+          {
+            "heading": "구금되는 경우",
+            "action": { "type": "route", "to": "detained" },
+            "steps": [
+              {
+                "text": "'누군가 나를 구금했다' 섹션으로 이동하세요."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "text": "수색에 동의하지 마세요.",
+        "script": "I do not consent to a search.",
+        "conditionals": [
+          {
+            "heading": "그래도 수색하는 경우",
+            "steps": [
+              {
+                "text": "동의하지 않는다고 분명히 다시 말하세요.",
+                "script": "I do not consent to a search."
+              },
+              {
+                "text": "물리적으로 간섭하지 마세요."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "text": "계속 질문하거나 요구하면 침묵을 유지하세요.",
+        "script": "I am exercising my right to remain silent.",
+        "conditionals": [
+          {
+            "heading": "이후 안전한 경우",
+            "steps": [
+              {
+                "text": "목격자에게 무엇을 봤는지 물어보세요."
+              },
+              {
+                "text": "연락처를 받아 두세요."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "work": {
+    "title": "직장에서 누군가 나를 세웠다",
+    "context": "work",
+    "remember": {
+      "items": [
+        "상사나 고용주와 이야기하겠다고 요청할 수 있습니다.",
+        "질문에 답할 필요가 없습니다.",
+        "침착함을 유지하고 상황을 악화시키지 마세요."
+      ]
+    },
+    "checklist": [
+      {
+        "text": "침착하세요. 도망치거나 저항하지 마세요."
+      },
+      {
+        "text": "가능하면 비공개 업무 공간(예: 주방이나 뒷방)으로 이동하세요."
+      },
+      {
+        "text": "구금되고 있는지 물어보세요.",
+        "script": "Am I being detained?",
+        "conditionals": [
+          {
+            "heading": "떠나도 된다고 하는 경우",
+            "steps": [
+              {
+                "text": "상사나 관리자를 찾아서 무슨 일이 있었는지 알리세요."
+              },
+              {
+                "text": "가능한 빨리 무슨 일이 있었는지 기록하세요."
+              }
+            ]
+          },
+          {
+            "heading": "구금되는 경우",
+            "action": { "type": "route", "to": "detained" },
+            "steps": [
+              {
+                "text": "'누군가 나를 구금했다' 섹션으로 이동하세요."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "text": "계속 질문하거나 요구하면 침묵을 유지하세요.",
+        "script": "I am exercising my right to remain silent.",
+        "conditionals": [
+          {
+            "heading": "이후 안전한 경우",
+            "steps": [
+              {
+                "text": "동료에게 무엇을 봤는지 물어보세요."
+              },
+              {
+                "text": "연락처를 받아 두세요."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "vehicle": {
+    "title": "차량에서 누군가 나를 세웠다",
+    "context": "vehicle",
+    "remember": {
+      "items": [
+        "요청 시 필요한 서류를 제공하되, 그 외에는 침묵할 수 있습니다.",
+        "차량 수색에 동의할 필요가 없습니다.",
+        "물리적으로 저항하거나 간섭하지 마세요."
+      ]
+    },
+    "checklist": [
+      {
+        "text": "안전하게 차를 세우세요. 도주하거나 저항하지 마세요."
+      },
+      {
+        "text": "실내등을 켜고 창문을 내리세요."
+      },
+      {
+        "text": "항상 손을 보이는 곳에 두세요.",
+        "script": "I am keeping my hands visible."
+      },
+      {
+        "text": "요청 시 신분증을 제시하세요.",
+        "script": "I will be reaching for my documents now. Please give me a moment."
+      },
+      {
+        "text": "배지나 신분증을 보여 달라고 요청하세요.",
+        "script": "Can you show me your badge or identification?"
+      },
+      {
+        "text": "차를 몰고 떠나도 되는지 물어보세요.",
+        "script": "Am I free to drive away?",
+        "conditionals": [
+          {
+            "heading": "떠나도 된다고 하는 경우",
+            "steps": [
+              {
+                "text": "안전을 확인한 후 침착하게 출발하세요."
+              }
+            ]
+          },
+          {
+            "heading": "구금되는 경우",
+            "action": { "type": "route", "to": "detained" },
+            "steps": [
+              {
+                "text": "'누군가 나를 구금했다' 섹션으로 이동하세요."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "text": "차량 수색에 동의하지 마세요.",
+        "script": "I do not consent to a search.",
+        "conditionals": [
+          {
+            "heading": "그래도 수색하는 경우",
+            "steps": [
+              {
+                "text": "동의하지 않는다고 분명히 다시 말하세요.",
+                "script": "I do not consent to a search."
+              },
+              {
+                "text": "물리적으로 간섭하지 마세요."
+              }
+            ]
+          },
+          {
+            "heading": "차에서 내리라고 하는 경우",
+            "steps": [
+              {
+                "text": "침착하게 내리고 저항하지 마세요."
+              },
+              {
+                "text": "질문에 답하지 마세요.",
+                "script": "I am exercising my right to remain silent."
+              },
+              {
+                "text": "어떤 서류에도 서명하지 마세요.",
+                "script": "I do not consent to signing any documents."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "text": "계속 질문하거나 요구하면 침묵을 유지하세요.",
+        "script": "I am exercising my right to remain silent.",
+        "conditionals": [
+          {
+            "heading": "이후 안전한 경우",
+            "steps": [
+              {
+                "text": "교통 안전을 확인한 후 목격자와 대화하세요."
+              },
+              {
+                "text": "목격자에게 무엇을 봤는지 물어보세요."
+              },
+              {
+                "text": "연락처를 받아 두세요."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "detained": {
+    "title": "누군가 나를 구금했다",
+    "context": "custody",
+    "remember": {
+      "items": [
+        "묵비권이 있습니다.",
+        "변호사 없이 어떤 서류에도 서명하지 마세요.",
+        "침착함을 유지하고 물리적으로 저항하지 마세요."
+      ]
+    },
+    "checklist": [
+      {
+        "text": "침착하세요. 도망치거나 저항하지 마세요."
+      },
+      {
+        "text": "항상 손을 보이는 곳에 두세요.",
+        "script": "I am keeping my hands visible."
+      },
+      {
+        "text": "어떤 서류에도 서명하지 마세요.",
+        "script": "I do not consent to signing any documents."
+      },
+      {
+        "text": "변호사를 요청하세요.",
+        "script": "I want to speak to a lawyer.",
+        "note": "변호사를 선임할 권리가 있지만, 정부가 무료로 제공하지 않을 수 있습니다. 무료 또는 저비용 법률 서비스 목록을 요청할 수 있습니다. 비시민권자는 본국 영사관에 연락을 요청할 수 있습니다."
+      },
+      {
+        "text": "계속 질문하거나 요구하면 침묵을 유지하세요.",
+        "script": "I am exercising my right to remain silent."
+      }
+    ]
+  },
+  "help": {
+    "title": "다른 사람을 돕고 있다",
+    "context": "witness",
+    "remember": {
+      "items": [
+        "공공장소에서 법 집행 활동을 촬영할 권리가 있습니다.",
+        "물리적으로 간섭하지 마세요.",
+        "침착하게 듣고 상황이 악화되지 않도록 하세요."
+      ]
+    },
+    "checklist": [
+      {
+        "text": "침착함을 유지하고 거리를 두세요."
+      },
+      {
+        "text": "논쟁하거나 상황을 악화시키지 마세요."
+      },
+      {
+        "text": "안전하다면 영상을 촬영하세요."
+      },
+      {
+        "text": "요구하지 말고, 비대립적인 질문을 하세요.",
+        "script": "Are they being detained?"
+      },
+      {
+        "text": "다른 사람을 대신하여 정보를 제공하거나 동의하지 마세요."
+      },
+      {
+        "text": "적절하다면 중립적인 안내를 해 주세요.",
+        "script": "Remember, you have the right to remain silent and ask for a lawyer."
+      },
+      {
+        "text": "안전하다면 관찰한 내용을 기록하세요.",
+        "conditionals": [
+          {
+            "heading": "영상을 촬영한 경우",
+            "steps": [
+              {
+                "text": "녹화물을 저장하세요."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
