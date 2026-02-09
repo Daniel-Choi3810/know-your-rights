@@ -14,10 +14,9 @@ export interface SituationAlias {
   note?: string;
 }
 
-export const SITUATION_ALIASES: Partial<Record<
-  SupportedLang,
-  Record<string, SituationAlias>
->> = {
+export const SITUATION_ALIASES: Partial<
+  Record<SupportedLang, Record<string, SituationAlias>>
+> = {
   en: {
     // ───────────────
     // PUBLIC
@@ -148,7 +147,7 @@ export const SITUATION_ALIASES: Partial<Record<
     },
     warehouse: {
       mapsTo: "work",
-      title: "Detenido en un almacén",
+      title: "Detenido en una tienda",
     },
     factory: {
       mapsTo: "work",

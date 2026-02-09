@@ -17,7 +17,7 @@
     },
     {
       "title": "Derecho a no dar consentimiento",
-      "description": "No est\u00e1s obligado a dar consentimiento para registros o interrogatorios. Dilo con claridad y calma.",
+      "description": "No est\u00e1s obligado a dar consentimiento para registros o interrogatorios. Niegue consentimiento con claridad y calma.",
       "amendments": ["4th", "5th"]
     },
     {
@@ -34,12 +34,12 @@
   "searchesAndWarrants": [
     {
       "title": "Con una orden judicial",
-      "description": "La polic\u00eda puede registrar si tiene una orden v\u00e1lida firmada por un juez. Puedes pedir verla.",
+      "description": "La polic\u00eda puede realizar registros si tiene una orden v\u00e1lida firmada por un juez. Puedes pedir verla.",
       "amendments": ["4th"]
     },
     {
       "title": "Sin una orden judicial",
-      "description": "Por lo general, la polic\u00eda necesita tu consentimiento o circunstancias legales espec\u00edficas, como una emergencia.",
+      "description": "Por lo general, la polic\u00eda necesita tu consentimiento o circunstancias legales espec\u00edficas, como una emergencia para realizar un registro sin una orden judicial.",
       "amendments": ["4th", "14th"]
     },
     {
