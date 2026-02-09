@@ -2,6 +2,7 @@ import { useT } from "@/lib/i18n";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
 import { ChevronLeftIcon } from "lucide-react";
+import { DirectionalIcon } from "./DirectionalIcon";
 
 interface SecondaryPageHeaderProps {
   title: string;
@@ -35,7 +36,7 @@ export function SecondaryPageHeader({
           onClick={onBack}
           aria-label={t("nav.back")}
           className={cn(
-            "min-h-11 px-3 -ml-3 rounded-md",
+            "min-h-11 px-3 -ms-3 rounded-md",
             "flex items-center gap-1",
             "text-muted-foreground font-medium",
             "transition-colors motion-reduce:transition-none",
@@ -44,7 +45,7 @@ export function SecondaryPageHeader({
             "focus-visible:ring-primary focus-visible:ring-offset-2",
           )}
         >
-          <ChevronLeftIcon className="h-6 w-6" aria-hidden="true" />
+          <DirectionalIcon icon={ChevronLeftIcon} className="h-6 w-6" />
         </button>
         <h1 className={cn("font-semibold text-foreground", headingClass)}>
           {title}

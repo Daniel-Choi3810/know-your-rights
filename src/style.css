@@ -233,9 +233,9 @@ button {
 
 /* Safe area padding helper */
 .safe-area {
-  padding-left: max(16px, env(safe-area-inset-left));
-  padding-right: max(16px, env(safe-area-inset-right));
-  padding-bottom: max(16px, env(safe-area-inset-bottom));
+  padding-inline-start: max(16px, env(safe-area-inset-left));
+  padding-inline-end: max(16px, env(safe-area-inset-right));
+  padding-block-end: max(16px, env(safe-area-inset-bottom));
 }
 
 /* Reduced motion */

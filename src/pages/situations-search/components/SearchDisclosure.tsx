@@ -55,7 +55,7 @@ export function SearchDisclosure({ value, onChange }: SearchDisclosureProps) {
             onClick={() => onChange("")}
             aria-label={t("search.clearSearch")}
             className={cn(
-              "absolute right-10 top-1/2 -translate-y-1/2",
+              "absolute end-10 top-1/2 -translate-y-1/2",
               "min-h-11 min-w-11 rounded-md p-2",
               "text-muted-foreground",
               "transition-colors motion-reduce:transition-none",

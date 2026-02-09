@@ -99,12 +99,12 @@ export function LanguageSwitcher() {
         aria-activedescendant={isOpen ? `lang-option-${lang}` : undefined}
         aria-hidden={!isOpen}
         className={cn(
-          "absolute right-0 top-full mt-1 z-50",
+          "absolute end-0 top-full mt-1 z-50",
           "min-w-35 rounded-lg",
           "border border-border/60 bg-background shadow-lg",
           "py-1",
           "transition-all duration-150 motion-reduce:transition-none",
-          "origin-top-right",
+          "ltr:origin-top-right rtl:origin-top-left",
           isOpen
             ? "opacity-100 scale-100 pointer-events-auto"
             : "opacity-0 scale-95 pointer-events-none",
@@ -125,7 +125,7 @@ export function LanguageSwitcher() {
               onClick={() => handleSelect(optionLang)}
               className={cn(
                 "w-full flex items-center gap-2.5 px-3 py-2",
-                "text-sm text-left",
+                "text-sm text-start",
                 "transition-colors motion-reduce:transition-none",
                 "focus-visible:outline-none focus-visible:ring-2",
                 "focus-visible:ring-inset focus-visible:ring-primary",

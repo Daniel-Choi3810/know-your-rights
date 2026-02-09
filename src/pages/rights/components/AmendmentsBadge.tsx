@@ -79,7 +79,7 @@ export function AmendmentsBadge({
         </span>
       ))}
 
-      <span className="ml-1 text-[11px] leading-4 text-muted-foreground">
+      <span className="ms-1 text-[11px] leading-4 text-muted-foreground">
         {plural ? t("rights.amendments") : t("rights.amendment")}
       </span>
     </div>

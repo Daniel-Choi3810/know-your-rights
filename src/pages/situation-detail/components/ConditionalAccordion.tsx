@@ -144,7 +144,7 @@ function ConditionalAccordionItem({
           className="bg-secondary text-secondary-foreground border-2 rounded-3xl px-4"
           onClick={() => handleSituationSelect("detained")}
         >
-          {t("detail.navigateDetained")} →
+          {t("detail.navigateDetained")} <span className="rtl:-scale-x-100 inline-block">→</span>
         </button>
       ) : (
         <div>

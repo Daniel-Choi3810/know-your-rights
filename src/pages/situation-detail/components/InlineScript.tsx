@@ -60,7 +60,7 @@ export function InlineScript({
             onClick={() => onCopy(script)}
             aria-label={`Copy phrase: ${script}`}
             className={cn(
-              "w-full text-left min-h-11",
+              "w-full text-start min-h-11",
               "p-3 overflow-hidden rounded-md",
               "border border-border/80 bg-muted/30",
               "transition-colors motion-reduce:transition-none",

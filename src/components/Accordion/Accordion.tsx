@@ -61,7 +61,7 @@ export function AccordionItem({
         aria-expanded={isOpen}
         className={cn(
           "w-full min-h-11 flex items-center justify-between gap-3",
-          "text-left select-none touch-manipulation",
+          "text-start select-none touch-manipulation",
           "transition-colors motion-reduce:transition-none",
           "focus-visible:outline-none focus-visible:ring-2",
           "focus-visible:ring-primary focus-visible:ring-offset-2",

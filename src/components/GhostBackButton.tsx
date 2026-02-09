@@ -2,6 +2,7 @@ import { useT } from "@/lib/i18n";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
 import { ChevronLeftIcon } from "lucide-react";
+import { DirectionalIcon } from "./DirectionalIcon";
 
 interface GhostBackButtonProps {
   onBack: () => void;
@@ -31,7 +32,7 @@ export function GhostBackButton({ onBack }: GhostBackButtonProps) {
         captionClass,
       )}
     >
-      <ChevronLeftIcon className="h-4 w-4" aria-hidden="true" />
+      <DirectionalIcon icon={ChevronLeftIcon} className="h-4 w-4" />
       <span>{t("nav.back")}</span>
     </button>
   );

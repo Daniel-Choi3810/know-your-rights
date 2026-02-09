@@ -32,7 +32,7 @@ export function SituationButton({
       className={cn(
         "flex h-full w-full flex-col rounded-lg shadow-gray-300 shadow-lg",
         "border border-gray-300",
-        "bg-card p-4 text-left",
+        "bg-card p-4 text-start",
         // Targeted transitions with reduced motion support
         "transition-colors motion-reduce:transition-none",
         "hover:bg-muted hover:border-primary/50",
