@@ -38,13 +38,15 @@ const cachedResources: Partial<Record<SupportedLang, ResourcesContent>> = {};
 // -- Language --
 
 export const DEFAULT_LANG = "en";
-export const SUPPORTED_LANGS = ["en", "es", "zh"] as const;
+export const SUPPORTED_LANGS = ["en", "es", "zh", "ko", "vi"] as const;
 export type SupportedLang = (typeof SUPPORTED_LANGS)[number];
 
 export const LANGUAGE_META: Record<SupportedLang, { label: string; nativeName: string; flag: string }> = {
   en: { label: "EN", nativeName: "English", flag: "\uD83C\uDDFA\uD83C\uDDF8" },
   es: { label: "ES", nativeName: "Español", flag: "\uD83C\uDDF2\uD83C\uDDFD" },
   zh: { label: "ZH", nativeName: "中文", flag: "\uD83C\uDDE8\uD83C\uDDF3" },
+  ko: { label: "KO", nativeName: "한국어", flag: "🇰🇷" },
+  vi: { label: "VI", nativeName: "Tiếng Việt", flag: "🇻🇳" },
 };
 
 const LANG_STORAGE_KEY = "kyr-lang";

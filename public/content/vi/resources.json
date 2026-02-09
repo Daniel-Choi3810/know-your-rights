@@ -1,0 +1,83 @@
+[
+  {
+    "id": "help-now",
+    "items": [
+      {
+        "name": "Immigrant Legal Resource Center (ILRC)",
+        "description": "Tổ chức di trú quốc gia cung cấp tài liệu về quyền và nguồn lực cộng đồng.",
+        "note": "Có thể hướng dẫn bạn đến hỗ trợ tại địa phương",
+        "website": "https://www.ilrc.org/community-resources"
+      },
+      {
+        "name": "National Immigrant Justice Center (NIJC)",
+        "description": "Hướng dẫn về quyền với các bước thực tế khi gặp ICE.",
+        "note": "Tài liệu giáo dục; không phải tư vấn pháp lý",
+        "website": "https://immigrantjustice.org/for-immigrants/know-your-rights/ice-encounter/"
+      },
+      {
+        "name": "United We Dream",
+        "description": "Mạng lưới thanh niên di cư quốc gia cung cấp hướng dẫn về quyền và tài nguyên hỗ trợ.",
+        "note": "Bắt đầu từ đây nếu bạn cần bước tiếp theo",
+        "website": "https://unitedwedream.org/resources/know-your-rights/"
+      },
+      {
+        "name": "Immigration Advocates Network (IMMI)",
+        "description": "Thông tin di trú bằng ngôn ngữ dễ hiểu giúp bạn hiểu các lựa chọn và những gì có thể xảy ra.",
+        "note": "Tài liệu giáo dục; không phải tư vấn pháp lý",
+        "website": "https://www.immi.org/en/Info/learning-center/"
+      }
+    ]
+  },
+  {
+    "id": "legal-orgs",
+    "items": [
+      {
+        "name": "AILA Lawyer Search",
+        "description": "Tìm luật sư di trú qua danh bạ hiệp hội chuyên nghiệp quốc gia.",
+        "note": "Dùng để tìm luật sư tư nhân",
+        "website": "https://www.ailalawyer.com/"
+      },
+      {
+        "name": "National Immigration Legal Services Directory",
+        "description": "Tìm các tổ chức phi lợi nhuận cung cấp dịch vụ pháp lý di trú miễn phí hoặc chi phí thấp theo địa điểm.",
+        "note": "Danh bạ toàn quốc (nhà cung cấp pháp lý phi lợi nhuận)",
+        "website": "https://www.immigrationadvocates.org/nonprofit/legaldirectory/"
+      },
+      {
+        "name": "CLINIC (Find Legal Help)",
+        "description": "Tìm dịch vụ pháp lý di trú qua mạng lưới chương trình phi lợi nhuận toàn quốc.",
+        "note": "Tìm theo địa điểm",
+        "website": "https://www.cliniclegal.org/find-legal-help/affiliates/directory"
+      }
+    ]
+  },
+  {
+    "id": "prep",
+    "items": [
+      {
+        "name": "National Immigration Law Center (NILC)",
+        "description": "Hướng dẫn về quyền và tài liệu in được cho người di cư và gia đình.",
+        "note": "Phù hợp để chuẩn bị và chia sẻ",
+        "website": "https://www.nilc.org/resources/"
+      },
+      {
+        "name": "Immigrant Defense Project",
+        "description": "Tài liệu về quyền tập trung vào các cuộc gặp ICE và cơ bản về phòng chống trục xuất.",
+        "note": "Bao gồm tài liệu đa ngôn ngữ",
+        "website": "https://www.immigrantdefenseproject.org/know-your-rights-with-ice/"
+      },
+      {
+        "name": "ACLU Immigrants' Rights",
+        "description": "Thông tin về quyền cho người di cư, bao gồm cách ứng phó trong các tình huống thực thi pháp luật phổ biến.",
+        "note": "Tài liệu giáo dục",
+        "website": "https://www.aclu.org/know-your-rights/immigrants-rights"
+      },
+      {
+        "name": "ACLU We Have Rights",
+        "description": "Chiến dịch quốc gia với các bước thực tế khi tương tác với ICE (bao gồm tài liệu thân thiện với di động).",
+        "note": "Tài liệu giáo dục",
+        "website": "https://www.aclu.org/we-have-rights"
+      }
+    ]
+  }
+]
