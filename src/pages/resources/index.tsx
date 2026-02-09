@@ -5,14 +5,12 @@ import { useT } from "@/lib/i18n";
 
 import { useBackNavigate } from "@/lib/hooks/useBackNavigate";
 import { useEnrichedResources } from "@/lib/hooks/useEnrichedResources";
-import { useNavigate } from "@/lib/hooks/useNavigate";
 import { ROUTES } from "@/lib/routes";
 import { Disclaimer, OfflineNotice, ResourceSection } from "./components";
 
 export default function ResourcesPage() {
   const handleBack = useBackNavigate(ROUTES.rights);
   const t = useT();
-  const { go } = useNavigate();
   const resources = useEnrichedResources();
 
   return (
@@ -34,7 +32,8 @@ export default function ResourcesPage() {
           </p>
 
           <a
-            href="/qr"
+            href={ROUTES.qr}
+            aria-label={t("resources.shareLinkText")}
             className="mt-4 inline-flex h-11 items-center justify-center rounded-xl border border-border/60 bg-background px-4 text-sm font-medium shadow-sm transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 motion-reduce:transition-none"
           >
             {t("resources.shareLinkText")}
