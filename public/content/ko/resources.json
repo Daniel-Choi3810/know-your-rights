@@ -4,26 +4,26 @@
     "items": [
       {
         "name": "Immigrant Legal Resource Center (ILRC)",
-        "description": "전국 이민 단체로 권리 안내 자료와 커뮤니티 자원을 제공합니다.",
-        "note": "지역 지원으로 안내할 수 있습니다",
+        "description": "이민자를 위한 권리 안내 자료와 지역 사회 자원을 제공하는 전국 단위 기관입니다.",
+        "note": "지역 지원 기관으로 연결해 줄 수 있습니다",
         "website": "https://www.ilrc.org/community-resources"
       },
       {
         "name": "National Immigrant Justice Center (NIJC)",
-        "description": "ICE 조우 시 취해야 할 실질적인 조치를 포함한 권리 안내를 제공합니다.",
-        "note": "교육 자료; 법률 자문 아님",
+        "description": "ICE 단속 상황에서 무엇을 해야 하는지에 대한 실용적인 권리 안내를 제공합니다.",
+        "note": "교육 목적의 자료이며 법률 자문은 아닙니다",
         "website": "https://immigrantjustice.org/for-immigrants/know-your-rights/ice-encounter/"
       },
       {
         "name": "United We Dream",
-        "description": "전국 이민 청년 주도 네트워크로 권리 안내와 지원 자원을 제공합니다.",
-        "note": "다음 단계가 필요하면 여기서 시작하세요",
+        "description": "이민 청년이 주도하는 전국 네트워크로, 권리 안내와 지원 자료를 제공합니다.",
+        "note": "다음 단계를 찾는 데 도움이 됩니다",
         "website": "https://unitedwedream.org/resources/know-your-rights/"
       },
       {
         "name": "Immigration Advocates Network (IMMI)",
-        "description": "쉬운 언어로 된 이민 정보로 선택지와 앞으로 일어날 일을 이해하는 데 도움을 줍니다.",
-        "note": "교육 자료; 법률 자문 아님",
+        "description": "이민 관련 선택지와 이후 절차를 이해하는 데 도움이 되는 쉬운 정보를 제공합니다.",
+        "note": "교육 목적의 자료이며 법률 자문은 아닙니다",
         "website": "https://www.immi.org/en/Info/learning-center/"
       }
     ]
@@ -33,20 +33,20 @@
     "items": [
       {
         "name": "AILA Lawyer Search",
-        "description": "전국 전문 협회 디렉토리를 통해 이민 변호사를 검색합니다.",
-        "note": "개인 변호사 찾기에 사용",
+        "description": "전국 변호사 협회 디렉터리를 통해 이민 전문 변호사를 찾을 수 있습니다.",
+        "note": "개인 변호사 찾기",
         "website": "https://www.ailalawyer.com/"
       },
       {
         "name": "National Immigration Legal Services Directory",
-        "description": "지역별로 무료 또는 저비용 이민 법률 서비스를 제공하는 비영리 단체를 검색합니다.",
-        "note": "전국 디렉토리 (비영리 법률 서비스 제공자)",
+        "description": "지역별로 무료 또는 저비용 이민 법률 서비스를 제공하는 비영리 단체를 찾을 수 있습니다.",
+        "note": "전국 단위 비영리 법률 서비스",
         "website": "https://www.immigrationadvocates.org/nonprofit/legaldirectory/"
       },
       {
         "name": "CLINIC (Find Legal Help)",
-        "description": "전국 비영리 프로그램 네트워크를 통해 이민 법률 서비스를 찾습니다.",
-        "note": "지역별 검색",
+        "description": "전국 비영리 네트워크를 통해 이민 법률 서비스를 찾을 수 있습니다.",
+        "note": "지역별 검색 가능",
         "website": "https://www.cliniclegal.org/find-legal-help/affiliates/directory"
       }
     ]
@@ -56,26 +56,26 @@
     "items": [
       {
         "name": "National Immigration Law Center (NILC)",
-        "description": "이민자와 가족을 위한 권리 안내 가이드와 인쇄 가능한 자료를 제공합니다.",
-        "note": "준비와 공유에 적합",
+        "description": "이민자와 가족을 위한 권리 안내서와 인쇄 가능한 자료를 제공합니다.",
+        "note": "사전 준비 및 공유에 적합",
         "website": "https://www.nilc.org/resources/"
       },
       {
         "name": "Immigrant Defense Project",
-        "description": "ICE 조우와 추방 방어 기초에 초점을 맞춘 권리 안내 자료를 제공합니다.",
+        "description": "ICE 단속과 추방 방어의 기본을 중심으로 한 권리 안내 자료를 제공합니다.",
         "note": "다국어 자료 포함",
         "website": "https://www.immigrantdefenseproject.org/know-your-rights-with-ice/"
       },
       {
         "name": "ACLU Immigrants' Rights",
-        "description": "일반적인 법 집행 상황에서 어떻게 대응해야 하는지를 포함한 이민자 권리 정보를 제공합니다.",
-        "note": "교육 자료",
+        "description": "이민자를 위한 기본 권리와 단속 상황에서의 대응 방법을 설명합니다.",
+        "note": "교육 목적의 자료",
         "website": "https://www.aclu.org/know-your-rights/immigrants-rights"
       },
       {
         "name": "ACLU We Have Rights",
-        "description": "ICE와의 상호 작용에 대한 실질적인 단계를 제공하는 전국 캠페인입니다 (모바일 친화적 자료 포함).",
-        "note": "교육 자료",
+        "description": "ICE 대응을 위한 실질적인 행동 지침을 제공하는 전국 캠페인입니다.",
+        "note": "모바일 사용에 적합한 자료 포함",
         "website": "https://www.aclu.org/we-have-rights"
       }
     ]

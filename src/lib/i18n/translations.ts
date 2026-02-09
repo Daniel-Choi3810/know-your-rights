@@ -510,70 +510,76 @@ const zh: Record<keyof typeof en, string> = {
 };
 
 const ko: Record<keyof typeof en, string> = {
+  // Navigation
   "nav.home": "홈",
   "nav.search": "검색",
   "nav.rights": "권리",
   "nav.resources": "자료",
   "nav.about": "소개",
   "nav.situations": "상황",
-  "nav.primary": "기본 탐색",
+  "nav.primary": "주요 내비게이션",
   "nav.back": "뒤로",
 
-  "header.title": "당신의 권리를 알아보세요",
-  "header.tagline": "비공개 및 오프라인",
+  // Header
+  "header.title": "당신의 권리를 아세요",
+  "header.tagline": "비공개 · 오프라인",
   "header.finishSetup": "↻ 설정 완료",
-  "header.finishSetupAria": "페이지를 새로고침하여 오프라인 설정 완료",
-  "header.offline.ready": "오프라인 준비 완료",
-  "header.offline.reload": "새로고침하여 완료",
-  "header.offline.limited": "오프라인 (제한적)",
+  "header.finishSetupAria": "페이지를 새로 고쳐 오프라인 설정을 완료합니다",
+  "header.offline.ready": "오프라인 사용 가능",
+  "header.offline.reload": "새로 고침 필요",
+  "header.offline.limited": "오프라인 (제한됨)",
   "header.offline.loading": "오프라인 로딩 중",
 
-  "home.rightsCard.title": "당신의 권리를 알아보세요",
-  "home.rightsCard.boldText": "자세히 보기",
-  "home.rightsCard.rest": "미국에서의 권리에 대해.",
-  "home.heading": "지금 무슨 일이 일어나고 있나요?",
+  // Home
+  "home.rightsCard.title": "당신의 권리",
+  "home.rightsCard.boldText": "자세한 내용을 확인하세요",
+  "home.rightsCard.rest": "미국에서의 기본 권리입니다.",
+  "home.heading": "지금 어떤 상황인가요?",
   "home.subheading": "아래에서 상황을 선택하세요",
   "home.viewAll": "모든 상황 보기 →",
 
-  "situation.door.title": "누군가 내 집 문 앞에 있다",
-  "situation.door.hint": "권리를 알아보세요",
-  "situation.public.title": "공공장소에서 누군가 나를 세웠다",
-  "situation.public.hint": "어떻게 해야 하는지",
-  "situation.work.title": "직장에서 누군가 나를 세웠다",
-  "situation.work.hint": "직장에서의 권리",
-  "situation.vehicle.title": "차량에서 누군가 나를 세웠다",
-  "situation.vehicle.hint": "교통 정지 등",
-  "situation.detained.title": "누군가 나를 구금했다",
-  "situation.detained.hint": "당신의 권리가 중요합니다",
-  "situation.help.title": "다른 사람을 돕고 있다",
-  "situation.help.hint": "좋은 목격자 되기",
+  // Situation titles + hints
+  "situation.door.title": "누군가 문을 두드리고 있어요",
+  "situation.door.hint": "당신의 권리 확인",
+  "situation.public.title": "공공장소에서 멈춰 세웠어요",
+  "situation.public.hint": "어떻게 해야 하나요",
+  "situation.work.title": "직장에서 멈춰 세웠어요",
+  "situation.work.hint": "직장 내 권리",
+  "situation.vehicle.title": "차를 세웠어요",
+  "situation.vehicle.hint": "교통 정지 상황",
+  "situation.detained.title": "구금되었어요",
+  "situation.detained.hint": "당신의 권리는 중요합니다",
+  "situation.help.title": "다른 사람을 돕고 있어요",
+  "situation.help.hint": "침착한 목격자가 되세요",
 
+  // Situation detail
   "detail.header": "지금 해야 할 일",
-  "detail.checklistHint": "순서대로 하세요. 탭하여 체크하세요.",
-  "detail.scriptsHeading": "말해야 할 정확한 문구",
-  "detail.copiedToClipboard": "클립보드에 복사됨",
-  "detail.conditionalsHeading": "이런 일이 일어나면…",
-  "detail.rightsReference": "참고",
-  "detail.knowYourRights": "당신의 권리를 알아보세요",
-  "detail.moreResources": "더 많은 자료",
-  "detail.immediateRights": "기본 권리",
-  "detail.showScript": "정확한 문구 보기",
-  "detail.hideScript": "정확한 문구 숨기기",
-  "detail.say": "말하세요:",
-  "detail.scriptMeaning": "뜻:",
+  "detail.checklistHint": "순서대로 진행하세요. 누르면 체크됩니다.",
+  "detail.scriptsHeading": "그대로 말할 문장",
+  "detail.copiedToClipboard": "복사되었습니다",
+  "detail.conditionalsHeading": "이런 일이 생기면…",
+  "detail.rightsReference": "권리 참고",
+  "detail.knowYourRights": "당신의 권리를 아세요",
+  "detail.moreResources": "추가 자료",
+  "detail.immediateRights": "즉시 적용되는 권리",
+  "detail.showScript": "문장 보기",
+  "detail.hideScript": "문장 숨기기",
+  "detail.say": "말하기:",
+  "detail.scriptMeaning": "의미:",
   "detail.then": "그 다음:",
-  "detail.navigateDetained": "구금 또는 체포",
+  "detail.navigateDetained": "구금 또는 체포됨",
 
-  "search.heading": "지금 무슨 일이 일어나고 있나요?",
-  "search.moreOptions": "오른쪽에 더 많은 옵션 →",
+  // Search
+  "search.heading": "지금 어떤 상황인가요?",
+  "search.moreOptions": "오른쪽에 더 많은 선택 →",
   "search.showingResults": "표시 중",
-  "search.result": "개 결과",
-  "search.results": "개 결과",
-  "search.noMatches": "일치하는 결과 없음",
-  "search.noMatchesHint": "다른 상황을 시도하거나 단어로 검색하세요.",
-  "search.searchHere": "여기서 검색 (선택 사항)",
-  "search.placeholder": "무슨 일이 일어나고 있는지 입력하세요",
-  "search.searchHereSimple": "여기서 검색...",
+  "search.result": "결과",
+  "search.results": "결과",
+  "search.noMatches": "일치하는 결과가 없습니다",
+  "search.noMatchesHint": "다른 상황을 선택하거나 검색어를 바꿔보세요.",
+  "search.searchHere": "여기에 입력하세요 (선택)",
+  "search.placeholder": "현재 상황을 입력하세요",
+  "search.searchHereSimple": "여기에 검색...",
   "search.reset": "초기화",
   "search.clearSearch": "검색 지우기",
   "search.clear": "지우기",
@@ -581,96 +587,104 @@ const ko: Record<keyof typeof en, string> = {
   "search.resetFilters": "필터 초기화",
   "search.chooseText": "또는 아래에서 상황을 선택하세요",
 
-  "context.home": "집에서",
-  "context.public": "공공장소에서",
-  "context.vehicle": "차량 안에서",
-  "context.work": "직장에서",
+  // Context labels
+  "context.home": "집",
+  "context.public": "공공장소",
+  "context.vehicle": "차 안",
+  "context.work": "직장",
   "context.custody": "구금/체포",
   "context.witness": "다른 사람 돕기",
 
+  // Filter pills
   "filter.home": "집",
   "filter.public": "공공",
   "filter.work": "직장",
-  "filter.vehicle": "차량",
-  "filter.custody": "구금",
+  "filter.vehicle": "차",
+  "filter.custody": "체포",
   "filter.witness": "돕기",
 
-  "rights.title": "기본 권리",
-  "rights.subtitle": "이 권리들은 미국의 많은 상황에서 적용됩니다.",
+  // Rights page
+  "rights.title": "즉시 적용되는 권리",
+  "rights.subtitle": "미국의 많은 상황에서 적용됩니다.",
   "rights.searchesWarrants": "수색 및 영장",
   "rights.rememberThis": "기억하세요",
-  "rights.moreHelp": "더 많은 도움",
-  "rights.amendment": "수정 조항",
-  "rights.amendments": "수정 조항",
+  "rights.moreHelp": "추가 도움",
+  "rights.amendment": "수정헌법",
+  "rights.amendments": "수정헌법",
 
+  // Resources
   "resources.title": "자료",
-  "resources.intro.title": "도움과 신뢰할 수 있는 정보",
-  "resources.intro.body":
-    "이 자료들은 이 앱 외부의 도움과 정보를 연결해 줍니다.",
+  "resources.intro.title": "도움 및 신뢰할 수 있는 정보",
+  "resources.intro.body": "이 자료들은 앱 외부의 도움과 정보를 제공합니다.",
   "resources.offlineNotice":
     "오프라인 상태에서는 일부 링크가 열리지 않을 수 있습니다.",
   "resources.callNow": "지금 전화하기",
   "resources.website": "웹사이트",
-  "resources.disclaimer":
-    "법률 자문이 아닙니다. 자료는 정보 제공 목적으로 제공됩니다.",
+  "resources.disclaimer": "법률 자문이 아닙니다. 정보 제공 목적입니다.",
   "resources.shareHeader": "이 앱 공유하기",
-  "resources.shareDescription": "이 앱을 여는 QR 코드를 인쇄하거나 공유하세요.",
+  "resources.shareDescription":
+    "QR 코드를 인쇄하거나 공유하여 앱을 열 수 있습니다.",
   "resources.shareLinkText": "QR 코드 인쇄 / 공유",
 
+  // About
   "about.title": "소개",
-  "about.tagline": "오프라인, 비공개, 교육용.",
+  "about.tagline": "오프라인 · 비공개 · 교육용",
   "about.sourcesTitle": "출처 및 업데이트",
-  "about.lastReviewed": "최종 검토",
+  "about.lastReviewed": "마지막 검토",
   "about.reviewedDate": "2026년 1월",
   "about.sourcedFrom": "참고 자료",
-  "about.feedbackTitle": "피드백",
+  "about.feedbackTitle": "의견 보내기",
   "about.feedbackBody":
-    "제안이 있거나 오류를 발견하셨나요? 피드백을 보내 주세요 (오프라인에서는 링크가 작동하지 않을 수 있습니다).",
+    "제안이나 오류가 있으면 알려주세요. (오프라인에서는 링크가 작동하지 않을 수 있습니다.)",
   "about.emailUs": "이메일 보내기",
   "about.emergencyNotice":
-    "즉각적인 위험에 처해 있다면, 긴급 서비스(미국에서는 911)에 즉시 전화하세요.",
+    "즉각적인 위험 상황이라면 긴급 서비스(미국: 911)에 전화하세요.",
 
-  "about.info.whatThisIs.title": "이 앱이란",
+  "about.info.whatThisIs.title": "이 앱은 무엇인가요",
   "about.info.whatThisIs.item1":
-    "일반적인 상황에서 법 집행 기관과의 상호 작용에 대한 쉬운 언어의 권리 정보입니다.",
+    "미국에서 법 집행 기관과 마주칠 때 필요한 권리를 쉽게 설명합니다.",
   "about.info.whatThisIs.item2":
-    "높은 스트레스 상황에서 사용할 수 있는 명확하고 구조화된 정보와 예시 문구입니다.",
+    "긴급 상황에서 사용할 수 있는 명확한 단계와 예시 문장을 제공합니다.",
   "about.info.whatThisIs.item3":
-    "완전히 오프라인으로 작동합니다—서버에서 데이터를 수집하거나 저장하지 않습니다.",
+    "완전히 오프라인으로 작동하며 어떤 데이터도 수집하지 않습니다.",
 
-  "about.info.whatThisIsNot.title": "이 앱이 아닌 것",
+  "about.info.whatThisIsNot.title": "이 앱은 무엇이 아닌가요",
   "about.info.whatThisIsNot.item1":
     "법률 자문이 아니며 변호사를 대신하지 않습니다.",
   "about.info.whatThisIsNot.item2":
-    "법률과 절차는 관할권과 개인 상황에 따라 다릅니다.",
+    "법과 절차는 지역과 상황에 따라 다를 수 있습니다.",
   "about.info.whatThisIsNot.item3":
-    "이 정보는 교육 목적이며 모든 상황에 적용되지 않을 수 있습니다.",
+    "교육 목적의 정보이며 모든 상황에 적용되지는 않습니다.",
 
   "about.info.privacy.title": "개인정보 보호",
-  "about.info.privacy.item1": "추적, 분석 또는 제3자 서비스가 없습니다.",
-  "about.info.privacy.item2": "계정, 로그인 또는 개인 정보 수집이 없습니다.",
-  "about.info.privacy.item3":
-    "접근성 설정(예: 언어)만 기기에 로컬로 저장됩니다.",
+  "about.info.privacy.item1": "추적, 분석, 제3자 서비스가 없습니다.",
+  "about.info.privacy.item2": "계정, 로그인, 개인정보 수집이 없습니다.",
+  "about.info.privacy.item3": "언어와 같은 접근성 설정만 기기에 저장됩니다.",
 
+  // Resource section titles & helpers
   "resources.section.helpNow.title": "지금 도움 받기",
-  "resources.section.helpNow.helper": "도움을 안내할 수 있는 전국 기관입니다.",
+  "resources.section.helpNow.helper":
+    "전국 단위로 도움을 안내하는 기관들입니다.",
   "resources.section.legalOrgs.title": "이민 법률 도움 찾기 (지역별)",
   "resources.section.legalOrgs.helper":
-    "거주 지역에서 자격을 갖춘 법률 도움을 찾을 수 있는 신뢰할 수 있는 디렉토리입니다.",
-  "resources.section.prep.title": "준비하고 권리를 알아보세요",
+    "거주 지역에서 신뢰할 수 있는 법률 도움을 찾을 수 있습니다.",
+  "resources.section.prep.title": "권리 준비 및 학습",
   "resources.section.prep.helper":
-    "권리를 이해하고 준비하기 위한 교육 자료입니다.",
+    "권리를 이해하고 준비하는 데 도움이 되는 자료입니다.",
 
-  "notFound.title": "해당 페이지를 찾을 수 없습니다",
-  "notFound.description": "링크가 오래되었거나 불완전할 수 있습니다.",
-  "notFound.goHome": "홈으로 가기",
+  // 404
+  "notFound.title": "페이지를 찾을 수 없습니다",
+  "notFound.description": "링크가 오래되었거나 잘못되었을 수 있습니다.",
+  "notFound.goHome": "홈으로 이동",
   "notFound.searchSituations": "상황 검색",
 
+  // Language
   "lang.label": "언어",
 
-  "footer.educational": "교육 정보만 제공합니다.",
+  // Footer
+  "footer.educational": "교육 목적의 정보입니다.",
   "footer.notLegalAdvice": "법률 자문이 아닙니다.",
-  "footer.lawsVary": "법률은 지역마다 다릅니다.",
+  "footer.lawsVary": "법은 지역마다 다를 수 있습니다.",
 };
 
 const vi: Record<keyof typeof en, string> = {

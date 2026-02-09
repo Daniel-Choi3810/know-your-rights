@@ -41,7 +41,7 @@ export const SCRIPT_REGISTRY: Record<
     meanings: {
       es: "No doy mi consentimiento para que entren.",
       zh: "我不同意你们进入。",
-      ko: "귀하의 진입에 동의하지 않습니다.",
+      ko: "집 안으로 들어오는 것에 동의하지 않습니다.",
       vi: "Tôi không đồng ý cho quý vị vào.",
     },
   },
@@ -57,7 +57,7 @@ export const SCRIPT_REGISTRY: Record<
     meanings: {
       es: "Estoy ejerciendo mi derecho a guardar silencio.",
       zh: "我正在行使我的沉默权。",
-      ko: "저는 묵비권을 행사하고 있습니다.",
+      ko: "저는 묵비권을 행사하겠습니다.",
       vi: "Tôi đang thực hiện quyền giữ im lặng của mình.",
     },
   },
@@ -67,7 +67,7 @@ export const SCRIPT_REGISTRY: Record<
     meanings: {
       es: "No respondo preguntas sin mi abogado presente.",
       zh: "没有律师在场我不回答问题。",
-      ko: "변호사 없이는 질문에 답하지 않겠습니다.",
+      ko: "변호사 없이 질문에 답하지 않겠습니다.",
       vi: "Tôi không trả lời câu hỏi khi không có luật sư của tôi.",
     },
   },
@@ -79,7 +79,7 @@ export const SCRIPT_REGISTRY: Record<
     meanings: {
       es: "¿Quién es usted y por qué está aquí?",
       zh: "你是谁？你为什么在这里？",
-      ko: "누구시며, 왜 오셨습니까?",
+      ko: "누구시고, 왜 오셨습니까?",
       vi: "Quý vị là ai, và tại sao quý vị ở đây?",
     },
   },
@@ -96,7 +96,7 @@ export const SCRIPT_REGISTRY: Record<
       meanings: {
         es: "Por favor, muestre la orden por la ventana o deslícela por debajo de la puerta para que pueda leerla.",
         zh: "请通过窗户出示搜查令，或从门缝下塞进来让我查看。",
-        ko: "창문으로 영장을 보여 주시거나 문 밑으로 밀어 넣어 주세요.",
+        ko: "창문으로 영장을 보여 주시거나, 문 밑으로 넣어 제가 읽을 수 있게 해 주세요.",
         vi: "Vui lòng đưa lệnh qua cửa sổ, hoặc đẩy dưới cửa để tôi đọc.",
       },
     },
@@ -104,7 +104,7 @@ export const SCRIPT_REGISTRY: Record<
     meanings: {
       es: "No doy mi consentimiento para firmar ningún documento.",
       zh: "我不同意签署任何文件。",
-      ko: "어떤 서류에도 서명하는 것에 동의하지 않습니다.",
+      ko: "저는 어떤 서류에도 서명하지 않겠습니다.",
       vi: "Tôi không đồng ý ký bất kỳ tài liệu nào.",
     },
   },
@@ -124,7 +124,7 @@ export const SCRIPT_REGISTRY: Record<
     meanings: {
       es: "¿Estoy siendo arrestado o detenido?",
       zh: "我被拘留了吗？",
-      ko: "저는 구금되고 있는 겁니까?",
+      ko: "저는 지금 구금된 건가요?",
       vi: "Tôi có đang bị tạm giữ không?",
     },
   },
@@ -132,7 +132,7 @@ export const SCRIPT_REGISTRY: Record<
     meanings: {
       es: "¿Puede mostrarme su placa o identificación?",
       zh: "你能出示你的徽章或身份证明吗？",
-      ko: "신분증이나 배지를 보여 주실 수 있습니까?",
+      ko: "배지나 신분증을 보여 주실 수 있습니까?",
       vi: "Quý vị có thể cho tôi xem huy hiệu hoặc giấy tờ tùy thân không?",
     },
   },
@@ -148,7 +148,7 @@ export const SCRIPT_REGISTRY: Record<
     meanings: {
       es: "¿Puedo retirarme conduciendo?",
       zh: "我可以开车离开吗？",
-      ko: "차를 몰고 떠나도 됩니까?",
+      ko: "차를 몰고 가도 됩니까?",
       vi: "Tôi có được lái xe đi không?",
     },
   },
@@ -172,7 +172,7 @@ export const SCRIPT_REGISTRY: Record<
     meanings: {
       es: "¿Están siendo detenidos?",
       zh: "他们被拘留了吗？",
-      ko: "저 사람들이 구금되고 있는 겁니까?",
+      ko: "저분이 구금된 건가요?",
       vi: "Họ có đang bị tạm giữ không?",
     },
   },
@@ -180,7 +180,7 @@ export const SCRIPT_REGISTRY: Record<
     meanings: {
       es: "Recuerde, tiene derecho a guardar silencio y pedir un abogado.",
       zh: "请记住，您有权保持沉默并要求律师。",
-      ko: "기억하세요, 묵비권을 행사하고 변호사를 요청할 권리가 있습니다.",
+      ko: "기억하세요. 묵비권을 행사하고 변호사를 요청할 권리가 있습니다.",
       vi: "Hãy nhớ, bạn có quyền giữ im lặng và yêu cầu luật sư.",
     },
   },
@@ -192,22 +192,8 @@ export const SCRIPT_REGISTRY: Record<
     meanings: {
       es: "Estoy grabando por la seguridad de todos.",
       zh: "为了大家的安全，我正在录像。",
-      ko: "모든 사람의 안전을 위해 녹화하고 있습니다.",
+      ko: "모두의 안전을 위해 녹화하고 있습니다.",
       vi: "Tôi đang ghi hình vì sự an toàn của mọi người.",
     },
   },
 };
-
-export type ScriptPhrase = keyof typeof SCRIPT_REGISTRY;
-
-/**
- * Look up the translated meaning for a script phrase.
- * Returns null for English (scripts are already in English) or if no translation exists.
- */
-export function getScriptMeaning(
-  script: string,
-  lang: SupportedLang,
-): string | null {
-  if (lang === "en") return null;
-  return SCRIPT_REGISTRY[script]?.meanings[lang] ?? null;
-}
