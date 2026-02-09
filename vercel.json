@@ -1,7 +1,8 @@
 {
-  "rewrites": [
-    { "source": "/qr", "destination": "/qr.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+  "routes": [
+    { "src": "^/qr$", "dest": "/qr.html" },
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/index.html" }
   ],
   "headers": [
     {
