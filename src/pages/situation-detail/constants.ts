@@ -106,8 +106,8 @@ export const SITUATION_DATA: Record<string, SituationData> = {
         script: "I am keeping my hands visible.",
       },
       {
-        text: "Ask them to show their badge or identification.",
-        script: "Can you show me your badge or identification?",
+        text: "Ask them to show their badge or ID.",
+        script: "Can you show me your badge or ID?",
       },
       {
         text: "Ask if you are being detained.",
@@ -256,13 +256,13 @@ export const SITUATION_DATA: Record<string, SituationData> = {
         script: "I am keeping my hands visible.",
       },
       {
-        text: "Upon request, provide your identification.",
+        text: "Upon request, provide your ID.",
         script:
           "I will be reaching for my documents now. Please give me a moment.",
       },
       {
-        text: "Ask them to show their badge or identification.",
-        script: "Can you show me your badge or identification?",
+        text: "Ask them to show their badge or ID.",
+        script: "Can you show me your badge or ID?",
       },
       {
         text: "Ask if you are free to drive away.",

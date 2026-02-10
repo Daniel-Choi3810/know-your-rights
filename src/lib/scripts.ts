@@ -129,7 +129,7 @@ export const SCRIPT_REGISTRY: Record<
       vi: "Tôi có đang bị tạm giữ không?",
     },
   },
-  "Can you show me your badge or identification?": {
+  "Can you show me your badge or ID?": {
     meanings: {
       es: "¿Puede mostrarme su placa o identificación?",
       zh: "你能出示警徽或身份证明吗？",

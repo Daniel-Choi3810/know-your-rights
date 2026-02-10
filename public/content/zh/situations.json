@@ -105,7 +105,7 @@
       },
       {
         "text": "要求查看他们的警徽或身份证明。",
-        "script": "Can you show me your badge or identification?"
+        "script": "Can you show me your badge or ID?"
       },
       {
         "text": "询问你是否被拘留。",
@@ -261,7 +261,7 @@
       },
       {
         "text": "要求查看他们的警徽或身份证明。",
-        "script": "Can you show me your badge or identification?"
+        "script": "Can you show me your badge or ID?"
       },
       {
         "text": "询问你是否可以离开。",

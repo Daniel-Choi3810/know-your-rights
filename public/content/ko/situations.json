@@ -105,7 +105,7 @@
       },
       {
         "text": "배지나 신분증을 보여달라고 요청하세요.",
-        "script": "Can you show me your badge or identification?"
+        "script": "Can you show me your badge or ID?"
       },
       {
         "text": "구금 중인지 물어보세요.",
@@ -261,7 +261,7 @@
       },
       {
         "text": "배지나 신분증을 보여달라고 요청하세요.",
-        "script": "Can you show me your badge or identification?"
+        "script": "Can you show me your badge or ID?"
       },
       {
         "text": "떠나도 되는지 물어보세요.",

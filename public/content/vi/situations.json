@@ -5,7 +5,7 @@
     "remember": {
       "items": [
         "Bạn không cần mở cửa trừ khi họ xuất trình lệnh hợp lệ có chữ ký của thẩm phán.",
-        "Đừng nói dối. Bạn có quyền giữ im lặng.",
+        "Đừng trả lời. Bạn có quyền giữ im lặng.",
         "Giữ bình tĩnh và không chống đối bằng hành động."
       ]
     },
@@ -105,7 +105,7 @@
       },
       {
         "text": "Yêu cầu họ cho xem huy hiệu hoặc giấy tờ.",
-        "script": "Can you show me your badge or identification?"
+        "script": "Can you show me your badge or ID?"
       },
       {
         "text": "Hỏi xem bạn có đang bị tạm giữ hay không.",
@@ -261,7 +261,7 @@
       },
       {
         "text": "Yêu cầu họ cho xem huy hiệu hoặc giấy tờ.",
-        "script": "Can you show me your badge or identification?"
+        "script": "Can you show me your badge or ID?"
       },
       {
         "text": "Hỏi xem bạn có thể lái xe đi không.",
@@ -392,10 +392,10 @@
         "text": "Giữ bình tĩnh và giữ khoảng cách."
       },
       {
-        "text": "Không tranh cãi hoặc làm tình huống leo thang."
+        "text": "Không tranh cãi cho tình huống khỏi bắt lợi."
       },
       {
-        "text": "Nếu an toàn, hãy quay video."
+        "text": "Nếu an toàn cho mình, hay quay video."
       },
       {
         "text": "Không đưa ra yêu cầu. Hãy hỏi một cách nhẹ nhàng.",
@@ -405,7 +405,7 @@
         "text": "Không cung cấp thông tin hoặc đồng ý thay cho người khác."
       },
       {
-        "text": "Nếu phù hợp, hãy nhắc quyền một cách trung lập.",
+        "text": "Nếu phù hợp, hãy nhắc nhở quyền trung lập.",
         "script": "Remember, you have the right to remain silent and ask for a lawyer."
       },
       {
