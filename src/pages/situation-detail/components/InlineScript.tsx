@@ -12,16 +12,18 @@ import {
 
 interface InlineScriptProps {
   script: string;
+  /** Unique identifier for this script card instance. */
+  scriptId: string;
   copiedScript: string | null;
   onCopy: (script: string) => void;
   /** Controlled open state — if provided with onToggle, component is controlled. */
   isOpen?: boolean;
   /** Controlled toggle callback. */
   onToggle?: () => void;
-  /** The script currently being spoken, or null. */
-  speakingScript: string | null;
-  /** Start speaking a script. */
-  onSpeak: (script: string) => void;
+  /** The unique ID of the card currently being spoken, or null. */
+  speakingId: string | null;
+  /** Start speaking a script by card ID. */
+  onSpeak: (id: string, text: string) => void;
   /** Stop current speech. */
   onStopSpeaking: () => void;
   /** Whether TTS is supported in this browser. */
@@ -33,9 +35,10 @@ interface InlineScriptProps {
  */
 export function InlineScript({
   script,
+  scriptId,
   copiedScript,
   onCopy,
-  speakingScript,
+  speakingId,
   onSpeak,
   onStopSpeaking,
   ttsSupported,
@@ -45,14 +48,14 @@ export function InlineScript({
   const bodyClass = getTextSizeClass("body");
 
   const isCopied = copiedScript === script;
-  const isSpeaking = speakingScript === script;
+  const isSpeaking = speakingId === scriptId;
   const meaning = getScriptMeaning(script, lang);
 
   const handleSpeakerClick = () => {
     if (isSpeaking) {
       onStopSpeaking();
     } else {
-      onSpeak(script);
+      onSpeak(scriptId, script);
     }
   };
 

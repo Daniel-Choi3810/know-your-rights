@@ -20,8 +20,8 @@ interface ChecklistProps {
   situationTitle: string;
   copiedScript: string | null;
   onCopy: (script: string) => void;
-  speakingScript: string | null;
-  onSpeak: (script: string) => void;
+  speakingId: string | null;
+  onSpeak: (id: string, text: string) => void;
   onStopSpeaking: () => void;
   ttsSupported: boolean;
 }
@@ -34,7 +34,7 @@ export function Checklist({
   situationTitle,
   copiedScript,
   onCopy,
-  speakingScript,
+  speakingId,
   onSpeak,
   onStopSpeaking,
   ttsSupported,
@@ -152,6 +152,7 @@ export function Checklist({
                     {hasScript && (
                       <InlineScript
                         script={step.script!}
+                        scriptId={`s-${idx}`}
                         copiedScript={copiedScript}
                         onCopy={onCopy}
                         isOpen={openScriptIdx === idx}
@@ -160,7 +161,7 @@ export function Checklist({
                             prev === idx ? null : idx,
                           )
                         }
-                        speakingScript={speakingScript}
+                        speakingId={speakingId}
                         onSpeak={onSpeak}
                         onStopSpeaking={onStopSpeaking}
                         ttsSupported={ttsSupported}
@@ -172,7 +173,8 @@ export function Checklist({
                         inline
                         copiedScript={copiedScript}
                         onCopy={onCopy}
-                        speakingScript={speakingScript}
+                        scriptIdPrefix={`s-${idx}`}
+                        speakingId={speakingId}
                         onSpeak={onSpeak}
                         onStopSpeaking={onStopSpeaking}
                         ttsSupported={ttsSupported}

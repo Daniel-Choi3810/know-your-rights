@@ -21,10 +21,12 @@ interface ConditionalAccordionProps {
   copiedScript?: string | null;
   /** Script copy handler. */
   onCopy?: (script: string) => void;
-  /** The script currently being spoken, or null. */
-  speakingScript?: string | null;
-  /** Start speaking a script. */
-  onSpeak?: (script: string) => void;
+  /** Prefix for constructing unique script card IDs. */
+  scriptIdPrefix?: string;
+  /** The unique ID of the card currently being spoken, or null. */
+  speakingId?: string | null;
+  /** Start speaking a script by card ID. */
+  onSpeak?: (id: string, text: string) => void;
   /** Stop current speech. */
   onStopSpeaking?: () => void;
   /** Whether TTS is supported. */
@@ -38,7 +40,8 @@ export function ConditionalAccordion({
   onOpenChange,
   copiedScript,
   onCopy,
-  speakingScript,
+  scriptIdPrefix,
+  speakingId,
   onSpeak,
   onStopSpeaking,
   ttsSupported,
@@ -91,7 +94,8 @@ export function ConditionalAccordion({
             bodyClass={bodyClass}
             copiedScript={copiedScript}
             onCopy={onCopy}
-            speakingScript={speakingScript}
+            scriptIdPrefix={`${scriptIdPrefix ?? ""}-c-${idx}`}
+            speakingId={speakingId}
             onSpeak={onSpeak}
             onStopSpeaking={onStopSpeaking}
             ttsSupported={ttsSupported}
@@ -112,8 +116,9 @@ interface ConditionalAccordionItemProps {
   bodyClass: string;
   copiedScript?: string | null;
   onCopy?: (script: string) => void;
-  speakingScript?: string | null;
-  onSpeak?: (script: string) => void;
+  scriptIdPrefix: string;
+  speakingId?: string | null;
+  onSpeak?: (id: string, text: string) => void;
   onStopSpeaking?: () => void;
   ttsSupported?: boolean;
   depth: number;
@@ -126,7 +131,8 @@ function ConditionalAccordionItem({
   bodyClass,
   copiedScript,
   onCopy,
-  speakingScript,
+  scriptIdPrefix,
+  speakingId,
   onSpeak,
   onStopSpeaking,
   ttsSupported,
@@ -196,6 +202,7 @@ function ConditionalAccordionItem({
                     <div className="mx-5">
                       <InlineScript
                         script={step.script!}
+                        scriptId={`${scriptIdPrefix}-s-${stepIdx}`}
                         copiedScript={copiedScript ?? null}
                         onCopy={onCopy!}
                         isOpen={openScriptIdx === stepIdx}
@@ -204,7 +211,7 @@ function ConditionalAccordionItem({
                             prev === stepIdx ? null : stepIdx,
                           )
                         }
-                        speakingScript={speakingScript ?? null}
+                        speakingId={speakingId ?? null}
                         onSpeak={onSpeak ?? (() => {})}
                         onStopSpeaking={onStopSpeaking ?? (() => {})}
                         ttsSupported={ttsSupported ?? false}
@@ -231,7 +238,8 @@ function ConditionalAccordionItem({
                     bodyClass={bodyClass}
                     copiedScript={copiedScript}
                     onCopy={onCopy}
-                    speakingScript={speakingScript}
+                    scriptIdPrefix={`${scriptIdPrefix}-n-${cIdx}`}
+                    speakingId={speakingId}
                     onSpeak={onSpeak}
                     onStopSpeaking={onStopSpeaking}
                     ttsSupported={ttsSupported}

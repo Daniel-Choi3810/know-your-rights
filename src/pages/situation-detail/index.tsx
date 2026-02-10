@@ -34,11 +34,12 @@ export function SituationDetailPage() {
 
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
   const [copiedScript, setCopiedScript] = useState<string | null>(null);
-  const { speakingScript, speak, stop, isSupported: ttsSupported } = useTTS();
+  const { speakingId, speak, stop, isSupported: ttsSupported } = useTTS();
 
-  // Reset checklist when situation (or alias) changes
+  // Reset checklist and stop speech when situation (or alias) changes
   useEffect(() => {
     setCheckedItems({});
+    stop();
   }, [situationId]);
 
   // Clear copied state after delay
@@ -108,7 +109,7 @@ export function SituationDetailPage() {
             situationTitle={title}
             copiedScript={copiedScript}
             onCopy={handleCopyScript}
-            speakingScript={speakingScript}
+            speakingId={speakingId}
             onSpeak={speak}
             onStopSpeaking={stop}
             ttsSupported={ttsSupported}

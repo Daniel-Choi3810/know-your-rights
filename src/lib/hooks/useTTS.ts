@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 
 export interface UseTTSReturn {
-  /** The script string currently being spoken, or null */
-  speakingScript: string | null;
+  /** The unique ID of the card currently being spoken, or null */
+  speakingId: string | null;
   /** Start speaking a script (stops any current speech first) */
-  speak: (text: string) => void;
+  speak: (id: string, text: string) => void;
   /** Stop current speech */
   stop: () => void;
   /** Whether the browser supports speechSynthesis */
@@ -15,7 +15,7 @@ export function useTTS(): UseTTSReturn {
   const isSupported =
     typeof window !== "undefined" && "speechSynthesis" in window;
 
-  const [speakingScript, setSpeakingScript] = useState<string | null>(null);
+  const [speakingId, setSpeakingId] = useState<string | null>(null);
   const voiceRef = useRef<SpeechSynthesisVoice | null>(null);
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
@@ -37,15 +37,20 @@ export function useTTS(): UseTTSReturn {
     };
   }, [isSupported]);
 
-  // Cleanup on unmount
+  // Stop speech on page refresh/close and on unmount
   useEffect(() => {
     if (!isSupported) return;
+
+    const handleBeforeUnload = () => speechSynthesis.cancel();
+
+    window.addEventListener("beforeunload", handleBeforeUnload);
     return () => {
+      window.removeEventListener("beforeunload", handleBeforeUnload);
       speechSynthesis.cancel();
     };
   }, [isSupported]);
 
-  const speak = (text: string) => {
+  const speak = (id: string, text: string) => {
     if (!isSupported) return;
 
     speechSynthesis.cancel();
@@ -58,23 +63,23 @@ export function useTTS(): UseTTSReturn {
     utterance.rate = 0.9;
 
     utterance.onend = () => {
-      if (utteranceRef.current === utterance) setSpeakingScript(null);
+      if (utteranceRef.current === utterance) setSpeakingId(null);
     };
     utterance.onerror = () => {
-      if (utteranceRef.current === utterance) setSpeakingScript(null);
+      if (utteranceRef.current === utterance) setSpeakingId(null);
     };
 
     utteranceRef.current = utterance;
     speechSynthesis.speak(utterance);
-    setSpeakingScript(text);
+    setSpeakingId(id);
   };
 
   const stop = () => {
     if (!isSupported) return;
     utteranceRef.current = null;
     speechSynthesis.cancel();
-    setSpeakingScript(null);
+    setSpeakingId(null);
   };
 
-  return { speakingScript, speak, stop, isSupported };
+  return { speakingId, speak, stop, isSupported };
 }
