@@ -201,6 +201,44 @@ export const SCRIPT_REGISTRY: Record<
 
 export type ScriptPhrase = keyof typeof SCRIPT_REGISTRY;
 
+/** Maps script text → MP3 filename slug in public/audio/en/. */
+const SCRIPT_AUDIO_SLUGS: Record<string, string> = {
+  "I do not consent to a search.": "i-do-not-consent-to-a-search",
+  "I do not consent to your entry.": "i-do-not-consent-to-your-entry",
+  "I want to speak to a lawyer.": "i-want-to-speak-to-a-lawyer",
+  "I am exercising my right to remain silent.":
+    "i-am-exercising-my-right-to-remain-silent",
+  "I do not answer questions without my lawyer present.":
+    "i-do-not-answer-questions-without-my-lawyer-present",
+  "Who are you, and why are you here?": "who-are-you-and-why-are-you-here",
+  "Please show me a warrant signed by a judge.":
+    "please-show-me-a-warrant-signed-by-a-judge",
+  "Please show the warrant through the window, or slide it under the door so I can read it.":
+    "please-show-the-warrant",
+  "I do not consent to signing any documents.":
+    "i-do-not-consent-to-signing-any-documents",
+  "Am I free to leave?": "am-i-free-to-leave",
+  "Am I being detained?": "am-i-being-detained",
+  "Can you show me your badge or ID?": "can-you-show-me-your-badge-or-id",
+  "I will be reaching for my documents now. Please give me a moment.":
+    "i-will-be-reaching-for-my-documents-now",
+  "Am I free to drive away?": "am-i-free-to-drive-away",
+  "I am keeping my hands visible.": "i-am-keeping-my-hands-visible",
+  "Are they being detained?": "are-they-being-detained",
+  "Remember, you have the right to remain silent and ask for a lawyer.":
+    "remember-you-have-the-right-to",
+  "I am recording for everyone's safety.":
+    "i-am-recording-for-everyones-safety",
+};
+
+/**
+ * Returns the audio file path for a script phrase, or null if no audio exists.
+ */
+export function getScriptAudioSrc(script: string): string | null {
+  const slug = SCRIPT_AUDIO_SLUGS[script];
+  return slug ? `/audio/en/${slug}.mp3` : null;
+}
+
 /**
  * Look up the translated meaning for a script phrase.
  * Returns null for English (scripts are already in English) or if no translation exists.

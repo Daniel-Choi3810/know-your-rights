@@ -21,9 +21,8 @@ interface ChecklistProps {
   copiedScript: string | null;
   onCopy: (script: string) => void;
   speakingId: string | null;
-  onSpeak: (id: string, text: string) => void;
+  onSpeak: (id: string, audioSrc: string) => void;
   onStopSpeaking: () => void;
-  ttsSupported: boolean;
 }
 
 export function Checklist({
@@ -37,7 +36,6 @@ export function Checklist({
   speakingId,
   onSpeak,
   onStopSpeaking,
-  ttsSupported,
 }: ChecklistProps) {
   const { largeTextMode } = useAccessibility();
   const t = useT();
@@ -164,7 +162,6 @@ export function Checklist({
                         speakingId={speakingId}
                         onSpeak={onSpeak}
                         onStopSpeaking={onStopSpeaking}
-                        ttsSupported={ttsSupported}
                       />
                     )}
                     {hasConditionals && (
@@ -177,7 +174,6 @@ export function Checklist({
                         speakingId={speakingId}
                         onSpeak={onSpeak}
                         onStopSpeaking={onStopSpeaking}
-                        ttsSupported={ttsSupported}
                       />
                     )}
                   </div>

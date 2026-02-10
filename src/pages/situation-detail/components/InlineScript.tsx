@@ -1,6 +1,6 @@
 import { useLanguage } from "@/context/LanguageContext";
 import { useT } from "@/lib/i18n";
-import { getScriptMeaning } from "@/lib/scripts";
+import { getScriptAudioSrc, getScriptMeaning } from "@/lib/scripts";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
 import {
@@ -20,14 +20,12 @@ interface InlineScriptProps {
   isOpen?: boolean;
   /** Controlled toggle callback. */
   onToggle?: () => void;
-  /** The unique ID of the card currently being spoken, or null. */
+  /** The unique ID of the card currently playing, or null. */
   speakingId: string | null;
-  /** Start speaking a script by card ID. */
-  onSpeak: (id: string, text: string) => void;
-  /** Stop current speech. */
+  /** Start playing audio by card ID. */
+  onSpeak: (id: string, audioSrc: string) => void;
+  /** Stop current playback. */
   onStopSpeaking: () => void;
-  /** Whether TTS is supported in this browser. */
-  ttsSupported: boolean;
 }
 
 /**
@@ -41,7 +39,6 @@ export function InlineScript({
   speakingId,
   onSpeak,
   onStopSpeaking,
-  ttsSupported,
 }: InlineScriptProps) {
   const t = useT();
   const { lang } = useLanguage();
@@ -50,12 +47,13 @@ export function InlineScript({
   const isCopied = copiedScript === script;
   const isSpeaking = speakingId === scriptId;
   const meaning = getScriptMeaning(script, lang);
+  const audioSrc = getScriptAudioSrc(script);
 
   const handleSpeakerClick = () => {
     if (isSpeaking) {
       onStopSpeaking();
-    } else {
-      onSpeak(scriptId, script);
+    } else if (audioSrc) {
+      onSpeak(scriptId, audioSrc);
     }
   };
 
@@ -94,7 +92,7 @@ export function InlineScript({
               )}
             </div>
             <div className="flex gap-2 shrink-0">
-              {ttsSupported && (
+              {audioSrc && (
                 <button
                   type="button"
                   onClick={handleSpeakerClick}

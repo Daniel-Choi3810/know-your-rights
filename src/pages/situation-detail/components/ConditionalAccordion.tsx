@@ -25,12 +25,10 @@ interface ConditionalAccordionProps {
   scriptIdPrefix?: string;
   /** The unique ID of the card currently being spoken, or null. */
   speakingId?: string | null;
-  /** Start speaking a script by card ID. */
-  onSpeak?: (id: string, text: string) => void;
-  /** Stop current speech. */
+  /** Start playing audio by card ID. */
+  onSpeak?: (id: string, audioSrc: string) => void;
+  /** Stop current playback. */
   onStopSpeaking?: () => void;
-  /** Whether TTS is supported. */
-  ttsSupported?: boolean;
 }
 
 export function ConditionalAccordion({
@@ -44,7 +42,6 @@ export function ConditionalAccordion({
   speakingId,
   onSpeak,
   onStopSpeaking,
-  ttsSupported,
 }: ConditionalAccordionProps) {
   const t = useT();
   const { go } = useNavigate();
@@ -98,7 +95,6 @@ export function ConditionalAccordion({
             speakingId={speakingId}
             onSpeak={onSpeak}
             onStopSpeaking={onStopSpeaking}
-            ttsSupported={ttsSupported}
             depth={0}
           />
         ))}
@@ -118,9 +114,8 @@ interface ConditionalAccordionItemProps {
   onCopy?: (script: string) => void;
   scriptIdPrefix: string;
   speakingId?: string | null;
-  onSpeak?: (id: string, text: string) => void;
+  onSpeak?: (id: string, audioSrc: string) => void;
   onStopSpeaking?: () => void;
-  ttsSupported?: boolean;
   depth: number;
 }
 
@@ -135,7 +130,6 @@ function ConditionalAccordionItem({
   speakingId,
   onSpeak,
   onStopSpeaking,
-  ttsSupported,
   depth,
 }: ConditionalAccordionItemProps) {
   // Nested single-open state (independent from parent)
@@ -214,7 +208,6 @@ function ConditionalAccordionItem({
                         speakingId={speakingId ?? null}
                         onSpeak={onSpeak ?? (() => {})}
                         onStopSpeaking={onStopSpeaking ?? (() => {})}
-                        ttsSupported={ttsSupported ?? false}
                       />
                     </div>
                   )}
@@ -242,7 +235,6 @@ function ConditionalAccordionItem({
                     speakingId={speakingId}
                     onSpeak={onSpeak}
                     onStopSpeaking={onStopSpeaking}
-                    ttsSupported={ttsSupported}
                     depth={depth + 1}
                   />
                 ))}

@@ -19,7 +19,7 @@ export default defineConfig({
       manifest: false, // Use our own manifest.webmanifest in public/
       workbox: {
         globPatterns: [
-          "**/*.{js,css,html,svg,png,ico,json,woff,woff2,webmanifest}",
+          "**/*.{js,css,html,svg,png,ico,json,woff,woff2,webmanifest,mp3}",
         ],
         // SPA navigation fallback
         navigateFallback: "/index.html",
