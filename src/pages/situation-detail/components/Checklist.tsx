@@ -20,6 +20,10 @@ interface ChecklistProps {
   situationTitle: string;
   copiedScript: string | null;
   onCopy: (script: string) => void;
+  speakingScript: string | null;
+  onSpeak: (script: string) => void;
+  onStopSpeaking: () => void;
+  ttsSupported: boolean;
 }
 
 export function Checklist({
@@ -30,6 +34,10 @@ export function Checklist({
   situationTitle,
   copiedScript,
   onCopy,
+  speakingScript,
+  onSpeak,
+  onStopSpeaking,
+  ttsSupported,
 }: ChecklistProps) {
   const { largeTextMode } = useAccessibility();
   const t = useT();
@@ -152,6 +160,10 @@ export function Checklist({
                             prev === idx ? null : idx,
                           )
                         }
+                        speakingScript={speakingScript}
+                        onSpeak={onSpeak}
+                        onStopSpeaking={onStopSpeaking}
+                        ttsSupported={ttsSupported}
                       />
                     )}
                     {hasConditionals && (
@@ -160,6 +172,10 @@ export function Checklist({
                         inline
                         copiedScript={copiedScript}
                         onCopy={onCopy}
+                        speakingScript={speakingScript}
+                        onSpeak={onSpeak}
+                        onStopSpeaking={onStopSpeaking}
+                        ttsSupported={ttsSupported}
                       />
                     )}
                   </div>

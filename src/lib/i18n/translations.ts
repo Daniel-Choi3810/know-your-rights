@@ -59,6 +59,8 @@ const en = {
   "detail.scriptMeaning": "Means:",
   "detail.then": "Then:",
   "detail.navigateDetained": "Detained or in custody",
+  "detail.readAloud": "Read aloud",
+  "detail.stopReading": "Stop reading",
 
   // Search
   "search.heading": "What\u2019s happening right now?",
@@ -237,6 +239,8 @@ const es: Record<keyof typeof en, string> = {
   "detail.scriptMeaning": "Significa:",
   "detail.then": "Entonces:",
   "detail.navigateDetained": "Detenido o bajo custodia",
+  "detail.readAloud": "Leer en voz alta",
+  "detail.stopReading": "Dejar de leer",
 
   "search.heading": "\u00bfQu\u00e9 est\u00e1 pasando ahora?",
   "search.moreOptions": "M\u00e1s opciones a la derecha \u2192",
@@ -410,6 +414,8 @@ const zh: Record<keyof typeof en, string> = {
   "detail.scriptMeaning": "意思是：",
   "detail.then": "接下来：",
   "detail.navigateDetained": "被拘留或羁押",
+  "detail.readAloud": "朗读",
+  "detail.stopReading": "停止朗读",
 
   // Search
   "search.heading": "现在发生了什么？",
@@ -579,6 +585,8 @@ const ko: Record<keyof typeof en, string> = {
   "detail.scriptMeaning": "의미:",
   "detail.then": "그 다음:",
   "detail.navigateDetained": "구금 또는 체포됨",
+  "detail.readAloud": "소리 내어 읽기",
+  "detail.stopReading": "읽기 중지",
 
   // Search
   "search.heading": "지금 어떤 상황인가요?",
@@ -757,6 +765,8 @@ const vi: Record<keyof typeof en, string> = {
   "detail.scriptMeaning": "Có nghĩa là:",
   "detail.then": "Sau đó:",
   "detail.navigateDetained": "Bị tạm giữ hoặc giam giữ",
+  "detail.readAloud": "Đọc to",
+  "detail.stopReading": "Dừng đọc",
 
   // Search
   "search.heading": "Chuyện gì đang xảy ra?",

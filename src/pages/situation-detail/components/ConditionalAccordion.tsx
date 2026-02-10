@@ -21,6 +21,14 @@ interface ConditionalAccordionProps {
   copiedScript?: string | null;
   /** Script copy handler. */
   onCopy?: (script: string) => void;
+  /** The script currently being spoken, or null. */
+  speakingScript?: string | null;
+  /** Start speaking a script. */
+  onSpeak?: (script: string) => void;
+  /** Stop current speech. */
+  onStopSpeaking?: () => void;
+  /** Whether TTS is supported. */
+  ttsSupported?: boolean;
 }
 
 export function ConditionalAccordion({
@@ -30,6 +38,10 @@ export function ConditionalAccordion({
   onOpenChange,
   copiedScript,
   onCopy,
+  speakingScript,
+  onSpeak,
+  onStopSpeaking,
+  ttsSupported,
 }: ConditionalAccordionProps) {
   const t = useT();
   const { go } = useNavigate();
@@ -79,6 +91,10 @@ export function ConditionalAccordion({
             bodyClass={bodyClass}
             copiedScript={copiedScript}
             onCopy={onCopy}
+            speakingScript={speakingScript}
+            onSpeak={onSpeak}
+            onStopSpeaking={onStopSpeaking}
+            ttsSupported={ttsSupported}
             depth={0}
           />
         ))}
@@ -96,6 +112,10 @@ interface ConditionalAccordionItemProps {
   bodyClass: string;
   copiedScript?: string | null;
   onCopy?: (script: string) => void;
+  speakingScript?: string | null;
+  onSpeak?: (script: string) => void;
+  onStopSpeaking?: () => void;
+  ttsSupported?: boolean;
   depth: number;
 }
 
@@ -106,6 +126,10 @@ function ConditionalAccordionItem({
   bodyClass,
   copiedScript,
   onCopy,
+  speakingScript,
+  onSpeak,
+  onStopSpeaking,
+  ttsSupported,
   depth,
 }: ConditionalAccordionItemProps) {
   // Nested single-open state (independent from parent)
@@ -180,6 +204,10 @@ function ConditionalAccordionItem({
                             prev === stepIdx ? null : stepIdx,
                           )
                         }
+                        speakingScript={speakingScript ?? null}
+                        onSpeak={onSpeak ?? (() => {})}
+                        onStopSpeaking={onStopSpeaking ?? (() => {})}
+                        ttsSupported={ttsSupported ?? false}
                       />
                     </div>
                   )}
@@ -203,6 +231,10 @@ function ConditionalAccordionItem({
                     bodyClass={bodyClass}
                     copiedScript={copiedScript}
                     onCopy={onCopy}
+                    speakingScript={speakingScript}
+                    onSpeak={onSpeak}
+                    onStopSpeaking={onStopSpeaking}
+                    ttsSupported={ttsSupported}
                     depth={depth + 1}
                   />
                 ))}
