@@ -104,7 +104,7 @@
       },
       {
         "text": "Pídales que muestren su placa o identificación.",
-        "script": "Can you show me your badge or identification?"
+        "script": "Can you show me your badge or ID?"
       },
       {
         "text": "Pregunte si está detenido.",
@@ -258,7 +258,7 @@
       },
       {
         "text": "Pida que muestren su placa o identificación.",
-        "script": "Can you show me your badge or identification?"
+        "script": "Can you show me your badge or ID?"
       },
       {
         "text": "Pregunte si puede retirarse conduciendo.",

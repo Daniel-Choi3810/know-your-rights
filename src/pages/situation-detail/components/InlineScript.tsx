@@ -6,41 +6,58 @@ import { cn } from "@/lib/utils";
 import {
   CheckCircle2 as CheckCircle2Icon,
   Copy as CopyIcon,
+  Volume2 as Volume2Icon,
+  VolumeX as VolumeXIcon,
 } from "lucide-react";
-import { useState } from "preact/hooks";
 
 interface InlineScriptProps {
   script: string;
+  /** Unique identifier for this script card instance. */
+  scriptId: string;
   copiedScript: string | null;
   onCopy: (script: string) => void;
   /** Controlled open state — if provided with onToggle, component is controlled. */
   isOpen?: boolean;
   /** Controlled toggle callback. */
   onToggle?: () => void;
+  /** The unique ID of the card currently being spoken, or null. */
+  speakingId: string | null;
+  /** Start speaking a script by card ID. */
+  onSpeak: (id: string, text: string) => void;
+  /** Stop current speech. */
+  onStopSpeaking: () => void;
+  /** Whether TTS is supported in this browser. */
+  ttsSupported: boolean;
 }
 
 /**
- * Collapsible inline script reveal that sits under a checklist step.
- * Supports controlled mode (isOpen + onToggle) for single-open-per-group,
- * or uncontrolled mode (internal state) when used standalone.
+ * Inline script card with speaker and copy icon buttons.
  */
 export function InlineScript({
   script,
+  scriptId,
   copiedScript,
   onCopy,
-  isOpen: controlledIsOpen,
-  onToggle,
+  speakingId,
+  onSpeak,
+  onStopSpeaking,
+  ttsSupported,
 }: InlineScriptProps) {
-  const [internalOpen, setInternalOpen] = useState(false);
-  const isControlled = onToggle !== undefined;
-  const isOpen = isControlled ? !!controlledIsOpen : internalOpen;
   const t = useT();
   const { lang } = useLanguage();
   const bodyClass = getTextSizeClass("body");
-  const captionClass = getTextSizeClass("caption");
 
   const isCopied = copiedScript === script;
+  const isSpeaking = speakingId === scriptId;
   const meaning = getScriptMeaning(script, lang);
+
+  const handleSpeakerClick = () => {
+    if (isSpeaking) {
+      onStopSpeaking();
+    } else {
+      onSpeak(scriptId, script);
+    }
+  };
 
   return (
     <div>
@@ -49,82 +66,94 @@ export function InlineScript({
         {copiedScript && t("detail.copiedToClipboard")}
       </div>
 
-      {/* add conditonal rendering isOpen &&  if we want to bring back hidden text functionality*/}
-      {
-        <div className="mb-2">
-          <p className="mb-2 text-muted-foreground font-medium tracking-wide">
-            {t("detail.say")}
-          </p>
-          <button
-            type="button"
-            onClick={() => onCopy(script)}
-            aria-label={`Copy phrase: ${script}`}
-            className={cn(
-              "w-full text-start min-h-11",
-              "p-3 overflow-hidden rounded-md",
-              "border border-border/80 bg-muted/30",
-              "transition-colors motion-reduce:transition-none",
-              "hover:bg-muted/50 active:bg-muted/70",
-              "focus-visible:outline-none focus-visible:ring-2",
-              "focus-visible:ring-primary focus-visible:ring-offset-2",
-            )}
-          >
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <p
+      <div className="mb-2">
+        <p className="mb-2 text-muted-foreground font-medium tracking-wide">
+          {t("detail.say")}
+        </p>
+        <div
+          className={cn(
+            "w-full min-h-11",
+            "p-3 overflow-hidden rounded-md",
+            "border border-border/80 bg-muted/30",
+          )}
+        >
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0 flex-1">
+              <p
+                className={cn(
+                  "text-foreground font-medium leading-relaxed italic",
+                  bodyClass,
+                )}
+              >
+                &ldquo;{script}&rdquo;
+              </p>
+              {meaning && (
+                <p className="mt-1 text-sm text-muted-foreground">
+                  <span className="italic">{meaning}</span>
+                </p>
+              )}
+            </div>
+            <div className="flex gap-2 shrink-0">
+              {ttsSupported && (
+                <button
+                  type="button"
+                  onClick={handleSpeakerClick}
+                  aria-label={
+                    isSpeaking
+                      ? t("detail.stopReading")
+                      : `${t("detail.readAloud")}: ${script}`
+                  }
                   className={cn(
-                    "text-foreground font-medium leading-relaxed italic",
-                    bodyClass,
+                    "p-2 rounded-md min-h-11 min-w-11",
+                    "flex items-center justify-center",
+                    "transition-colors motion-reduce:transition-none",
+                    "hover:bg-muted/50 active:bg-muted/70",
+                    "focus-visible:outline-none focus-visible:ring-2",
+                    "focus-visible:ring-primary focus-visible:ring-offset-2",
                   )}
                 >
-                  &ldquo;{script}&rdquo;
-                </p>
-                {meaning && (
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    <span className="italic">{meaning}</span>
-                  </p>
+                  {isSpeaking ? (
+                    <VolumeXIcon
+                      className="h-5 w-5 text-primary animate-pulse motion-reduce:animate-none"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <Volume2Icon
+                      className="h-5 w-5 text-muted-foreground"
+                      aria-hidden="true"
+                    />
+                  )}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => onCopy(script)}
+                aria-label={`Copy phrase: ${script}`}
+                className={cn(
+                  "p-2 rounded-md min-h-11 min-w-11",
+                  "flex items-center justify-center",
+                  "transition-colors motion-reduce:transition-none",
+                  "hover:bg-muted/50 active:bg-muted/70",
+                  "focus-visible:outline-none focus-visible:ring-2",
+                  "focus-visible:ring-primary focus-visible:ring-offset-2",
                 )}
-              </div>
-              <span className="p-2 rounded-md shrink-0" aria-hidden="true">
+              >
                 {isCopied ? (
-                  <CheckCircle2Icon className="h-5 w-5 text-primary" />
+                  <CheckCircle2Icon
+                    className="h-5 w-5 text-primary"
+                    aria-hidden="true"
+                  />
                 ) : (
-                  <CopyIcon className="h-5 w-5 text-muted-foreground" />
+                  <CopyIcon
+                    className="h-5 w-5 text-muted-foreground"
+                    aria-hidden="true"
+                  />
                 )}
-              </span>
+              </button>
             </div>
-          </button>
+          </div>
         </div>
-      }
-
-      {/* add button here if we want to bring back hidden text functionality*/}
-
-      {/* <button
-        type="button"
-        onClick={() =>
-          isControlled ? onToggle!() : setInternalOpen(!internalOpen)
-        }
-        aria-expanded={isOpen}
-        className={cn(
-          "flex items-center gap-1 min-h-11 px-1",
-          "text-primary font-medium",
-          "transition-colors motion-reduce:transition-none",
-          "hover:text-primary/80",
-          "focus-visible:outline-none focus-visible:ring-2",
-          "focus-visible:ring-primary focus-visible:ring-offset-2",
-          "rounded-md touch-manipulation",
-          captionClass,
-        )}
-      >
-        <span>{isOpen ? t("detail.hideScript") : t("detail.showScript")}</span>
-        <ChevronRight
-          className={cn(
-            "h-4 w-4 transition-transform duration-200 motion-reduce:transition-none",
-            isOpen && "rotate-90",
-          )}
-          aria-hidden="true"
-        />
-      </button> */}
+      </div>
     </div>
   );
 }

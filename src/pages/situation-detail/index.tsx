@@ -7,6 +7,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useBackNavigate } from "@/lib/hooks/useBackNavigate";
 import { useSituations } from "@/lib/hooks/useContent";
 import { useNavigate } from "@/lib/hooks/useNavigate";
+import { useTTS } from "@/lib/hooks/useTTS";
 import { useT } from "@/lib/i18n";
 import { ROUTES } from "@/lib/routes";
 import { RememberCard } from "@/pages/rights/components/RememberCard";
@@ -33,10 +34,12 @@ export function SituationDetailPage() {
 
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
   const [copiedScript, setCopiedScript] = useState<string | null>(null);
+  const { speakingId, speak, stop, isSupported: ttsSupported } = useTTS();
 
-  // Reset checklist when situation (or alias) changes
+  // Reset checklist and stop speech when situation (or alias) changes
   useEffect(() => {
     setCheckedItems({});
+    stop();
   }, [situationId]);
 
   // Clear copied state after delay
@@ -106,6 +109,10 @@ export function SituationDetailPage() {
             situationTitle={title}
             copiedScript={copiedScript}
             onCopy={handleCopyScript}
+            speakingId={speakingId}
+            onSpeak={speak}
+            onStopSpeaking={stop}
+            ttsSupported={ttsSupported}
           />
           <RememberCard reminders={situation.remember?.items ?? []} />
           <ActionButtons
