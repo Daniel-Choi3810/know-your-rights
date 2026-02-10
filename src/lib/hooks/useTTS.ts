@@ -25,9 +25,18 @@ export function useTTS(): UseTTSReturn {
 
     const pickVoice = () => {
       const voices = speechSynthesis.getVoices();
-      const exact = voices.find((v) => v.lang === "en-US");
-      const fallback = voices.find((v) => v.lang.startsWith("en"));
-      voiceRef.current = exact ?? fallback ?? null;
+
+      const preferred = voices.filter(
+        (v) =>
+          v.lang.startsWith("en") &&
+          !/novelty|whisper|child|fred/i.test(v.name),
+      );
+
+      const enUS =
+        preferred.find((v) => v.lang === "en-US") ??
+        preferred.find((v) => v.lang === "en");
+
+      voiceRef.current = enUS ?? null;
     };
 
     pickVoice();
