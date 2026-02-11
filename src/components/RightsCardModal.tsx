@@ -43,7 +43,7 @@ export function RightsCardModal({
         )}
         style={{
           width: "min(calc(100vw - 2rem), 500px)",
-          height: "min(calc(80svh - 2rem), 800px)",
+          height: "min(calc(100svh - 2rem), 800px)",
         }}
       >
         {/* Close button — unrotated, pinned to top-right of visible card */}

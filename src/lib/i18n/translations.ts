@@ -178,6 +178,9 @@ const en = {
   // Language
   "lang.label": "Language",
 
+  // Rights Card FAB
+  "fab.showRightsCard": "Show Rights Card",
+
   // Footer
   "footer.educational": "Educational information only.",
   "footer.notLegalAdvice": "Not legal advice.",
@@ -349,6 +352,9 @@ const es: Record<keyof typeof en, string> = {
 
   "lang.label": "Idioma",
 
+  // Rights Card FAB
+  "fab.showRightsCard": "Mostrar tarjeta de derechos",
+
   // Footer
   "footer.educational": "Solo información educativa.",
   "footer.notLegalAdvice": "No es consejo legal.",
@@ -519,6 +525,9 @@ const zh: Record<keyof typeof en, string> = {
 
   // Language
   "lang.label": "语言",
+
+  // Rights Card FAB
+  "fab.showRightsCard": "显示权利卡",
 
   // Footer
   "footer.educational": "仅供教育用途。",
@@ -699,6 +708,9 @@ const ko: Record<keyof typeof en, string> = {
 
   // Language
   "lang.label": "언어",
+
+  // Rights Card FAB
+  "fab.showRightsCard": "권리 카드 보기",
 
   // Footer
   "footer.educational": "교육 목적의 정보입니다.",
@@ -884,6 +896,9 @@ const vi: Record<keyof typeof en, string> = {
 
   // Language
   "lang.label": "Ngôn ngữ",
+
+  // Rights Card FAB
+  "fab.showRightsCard": "Hiện th\u1ebb quy\u1ec1n l\u1ee3i",
 
   // Footer
   "footer.educational": "Chỉ dùng cho mục đích giáo dục.",

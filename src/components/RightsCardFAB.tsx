@@ -1,3 +1,4 @@
+import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { IdCard } from "lucide-react";
 import type { RefObject } from "preact";
@@ -12,6 +13,7 @@ interface RightsCardFABProps {
 }
 
 export function RightsCardFAB({ onClick, fabRef }: RightsCardFABProps) {
+  const t = useT();
   const [showTooltip, setShowTooltip] = useState(
     () => !localStorage.getItem(TOOLTIP_KEY),
   );
@@ -51,7 +53,7 @@ export function RightsCardFAB({ onClick, fabRef }: RightsCardFABProps) {
           )}
           onClick={dismissTooltip}
         >
-          Show Rights Card
+          {t("fab.showRightsCard")}
           {/* Arrow */}
           <div
             className="absolute top-full right-5 border-[6px] border-transparent border-t-background"
@@ -66,7 +68,7 @@ export function RightsCardFAB({ onClick, fabRef }: RightsCardFABProps) {
         ref={fabRef}
         type="button"
         onClick={handleClick}
-        aria-label="Show rights card"
+        aria-label={t("fab.showRightsCard")}
         aria-describedby={showTooltip ? TOOLTIP_ID : undefined}
         className={cn(
           "h-14 w-14 rounded-full",
@@ -79,7 +81,7 @@ export function RightsCardFAB({ onClick, fabRef }: RightsCardFABProps) {
           "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
         )}
       >
-        <IdCard className="h-9 w-9" aria-hidden="true" />
+        <IdCard className="h-8 w-8" aria-hidden="true" />
       </button>
     </div>
   );
