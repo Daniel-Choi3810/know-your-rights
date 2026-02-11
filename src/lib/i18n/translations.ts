@@ -711,7 +711,7 @@ const vi: Record<keyof typeof en, string> = {
   "nav.home": "Trang chủ",
   "nav.search": "Tìm kiếm",
   "nav.rights": "Quyền lợi",
-  "nav.resources": "Tài nguyên",
+  "nav.resources": "Tài Liệu Cung Cấp",
   "nav.about": "Giới thiệu",
   "nav.situations": "Tình huống",
   "nav.primary": "Điều hướng chính",
@@ -758,7 +758,7 @@ const vi: Record<keyof typeof en, string> = {
   "detail.rightsReference": "Tham khảo quyền lợi",
   "detail.knowYourRights": "Biết quyền của bạn",
   "detail.moreResources": "Tài nguyên thêm",
-  "detail.immediateRights": "Quyền áp dụng ngay",
+  "detail.immediateRights": "Quyền Áp Dụng Tức Thời",
   "detail.showScript": "Hiện câu nói",
   "detail.hideScript": "Ẩn câu nói",
   "detail.say": "Nói:",
@@ -803,7 +803,7 @@ const vi: Record<keyof typeof en, string> = {
   "filter.witness": "Giúp đỡ",
 
   // Rights page
-  "rights.title": "Quyền Áp Dụng Ngay",
+  "rights.title": "Quyền Áp Dụng Tức Thời",
   "rights.subtitle": "Áp dụng trong nhiều tình huống tại Hoa Kỳ.",
   "rights.searchesWarrants": "Khám xét & lệnh khám xét",
   "rights.rememberThis": "Hãy nhớ",
@@ -812,7 +812,7 @@ const vi: Record<keyof typeof en, string> = {
   "rights.amendments": "Tu chính án",
 
   // Resources
-  "resources.title": "Tài nguyên",
+  "resources.title": "Tài Liệu Cung Cấp",
   "resources.intro.title": "Hỗ trợ & thông tin đáng tin cậy",
   "resources.intro.body":
     "Các tài nguyên này giúp bạn kết nối với sự hỗ trợ bên ngoài ứng dụng.",
