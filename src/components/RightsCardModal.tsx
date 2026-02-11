@@ -2,6 +2,23 @@ import { RIGHTS_CARD_CONTENT } from "@/lib/constants/rightsCard";
 import { cn } from "@/lib/utils";
 import { X } from "lucide-react";
 import type { RefObject } from "preact";
+import { useEffect, useState } from "preact/hooks";
+
+function useIsLandscape(): boolean {
+  const [isLandscape, setIsLandscape] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return window.matchMedia("(orientation: landscape)").matches;
+  });
+
+  useEffect(() => {
+    const mql = window.matchMedia("(orientation: landscape)");
+    const handler = (e: MediaQueryListEvent) => setIsLandscape(e.matches);
+    mql.addEventListener("change", handler);
+    return () => mql.removeEventListener("change", handler);
+  }, []);
+
+  return isLandscape;
+}
 
 interface RightsCardModalProps {
   isOpen: boolean;
@@ -16,6 +33,8 @@ export function RightsCardModal({
   modalRef,
   closeBtnRef,
 }: RightsCardModalProps) {
+  const isLandscape = useIsLandscape();
+
   if (!isOpen) return null;
 
   return (
@@ -33,7 +52,7 @@ export function RightsCardModal({
         aria-hidden="true"
       />
 
-      {/* Card stage — sized to visual footprint on screen (portrait), unrotated */}
+      {/* Card stage */}
       <div
         className={cn(
           "relative",
@@ -41,10 +60,17 @@ export function RightsCardModal({
           "overflow-hidden",
           "flex items-center justify-center",
         )}
-        style={{
-          width: "min(calc(100vw - 2rem), 500px)",
-          height: "min(calc(100svh - 2rem), 800px)",
-        }}
+        style={
+          isLandscape
+            ? {
+                width: "min(calc(100vw - 2rem), 800px)",
+                height: "min(calc(100svh - 2rem), 500px)",
+              }
+            : {
+                width: "min(calc(100vw - 2rem), 500px)",
+                height: "min(calc(100svh - 2rem), 800px)",
+              }
+        }
       >
         {/* Close button — unrotated, pinned to top-right of visible card */}
         <button
@@ -65,29 +91,53 @@ export function RightsCardModal({
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
 
-        {/* Rotated content — swapped dimensions so text flows in landscape */}
+        {/* Content — rotated in portrait, normal in landscape */}
         <div
           className={cn(
-            "rotate-90",
+            !isLandscape && "rotate-90",
             "flex flex-col justify-center",
-            "px-6 py-4 sm:px-8 sm:py-6",
+            isLandscape
+              ? "px-6 py-2 sm:px-8 sm:py-4"
+              : "px-6 py-4 sm:px-8 sm:py-6",
           )}
-          style={{
-            width: "min(calc(100svh - 2rem), 800px)",
-            height: "min(calc(100vw - 2rem), 500px)",
-          }}
+          style={
+            isLandscape
+              ? { width: "100%", height: "100%" }
+              : {
+                  width: "min(calc(100svh - 2rem), 800px)",
+                  height: "min(calc(100vw - 2rem), 500px)",
+                }
+          }
         >
           {/* Title */}
-          <h2 className="text-lg sm:text-xl font-black uppercase text-center mb-3 sm:mb-4 leading-tight whitespace-nowrap">
+          <h2
+            className={cn(
+              "font-black uppercase text-center leading-tight whitespace-nowrap",
+              isLandscape
+                ? "text-base sm:text-lg mb-1.5 sm:mb-3"
+                : "text-lg sm:text-xl mb-3 sm:mb-4",
+            )}
+          >
             {RIGHTS_CARD_CONTENT.title}
           </h2>
 
           {/* Bullets */}
-          <ul className="space-y-1.5 sm:space-y-2 mb-3 sm:mb-4">
+          <ul
+            className={cn(
+              isLandscape
+                ? "space-y-0.5 sm:space-y-1.5 mb-1.5 sm:mb-3"
+                : "space-y-1.5 sm:space-y-2 mb-3 sm:mb-4",
+            )}
+          >
             {RIGHTS_CARD_CONTENT.bullets.map((bullet) => (
               <li
                 key={bullet}
-                className="text-sm sm:text-base font-medium flex items-start gap-2 leading-snug"
+                className={cn(
+                  "font-medium flex items-start gap-2 leading-snug",
+                  isLandscape
+                    ? "text-xs sm:text-sm"
+                    : "text-sm sm:text-base",
+                )}
               >
                 <span className="shrink-0 mt-0.5" aria-hidden="true">
                   &bull;
@@ -98,12 +148,26 @@ export function RightsCardModal({
           </ul>
 
           {/* Footer */}
-          <p className="text-xs sm:text-sm text-gray-700 text-center leading-snug mb-5">
+          <p
+            className={cn(
+              "text-gray-700 text-center leading-snug",
+              isLandscape
+                ? "text-[11px] sm:text-xs mb-1.5 sm:mb-3"
+                : "text-xs sm:text-sm mb-5",
+            )}
+          >
             {RIGHTS_CARD_CONTENT.footer}
           </p>
 
           {/* Disclaimer */}
-          <p className="text-[10px] sm:text-xs text-gray-500 italic text-center">
+          <p
+            className={cn(
+              "text-gray-500 italic text-center",
+              isLandscape
+                ? "text-[9px] sm:text-[11px]"
+                : "text-[10px] sm:text-xs",
+            )}
+          >
             {RIGHTS_CARD_CONTENT.disclaimer}
           </p>
         </div>
