@@ -180,6 +180,8 @@ const en = {
 
   // Rights Card FAB
   "fab.showRightsCard": "Show Rights Card",
+  "rightsCard.fabLabel": "Rights Card",
+  "rightsCard.showInstruction": "Show this screen to the officer.",
 
   // Footer
   "footer.educational": "Educational information only.",
@@ -354,6 +356,8 @@ const es: Record<keyof typeof en, string> = {
 
   // Rights Card FAB
   "fab.showRightsCard": "Mostrar tarjeta de derechos",
+  "rightsCard.fabLabel": "Tarjeta de Derechos",
+  "rightsCard.showInstruction": "Muestre esta pantalla al oficial.",
 
   // Footer
   "footer.educational": "Solo información educativa.",
@@ -528,6 +532,8 @@ const zh: Record<keyof typeof en, string> = {
 
   // Rights Card FAB
   "fab.showRightsCard": "显示权利卡",
+  "rightsCard.fabLabel": "权利卡",
+  "rightsCard.showInstruction": "请将此屏幕出示给执法人员。",
 
   // Footer
   "footer.educational": "仅供教育用途。",
@@ -711,6 +717,8 @@ const ko: Record<keyof typeof en, string> = {
 
   // Rights Card FAB
   "fab.showRightsCard": "권리 카드 보기",
+  "rightsCard.fabLabel": "권리 카드",
+  "rightsCard.showInstruction": "이 화면을 담당자에게 보여주세요.",
 
   // Footer
   "footer.educational": "교육 목적의 정보입니다.",
@@ -899,6 +907,8 @@ const vi: Record<keyof typeof en, string> = {
 
   // Rights Card FAB
   "fab.showRightsCard": "Hiện th\u1ebb quy\u1ec1n l\u1ee3i",
+  "rightsCard.fabLabel": "Thẻ Quyền Lợi",
+  "rightsCard.showInstruction": "Hãy đưa màn hình này cho viên chức xem.",
 
   // Footer
   "footer.educational": "Chỉ dùng cho mục đích giáo dục.",

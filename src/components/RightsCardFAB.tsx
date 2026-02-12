@@ -71,9 +71,9 @@ export function RightsCardFAB({ onClick, fabRef }: RightsCardFABProps) {
         aria-label={t("fab.showRightsCard")}
         aria-describedby={showTooltip ? TOOLTIP_ID : undefined}
         className={cn(
-          "h-14 w-14 rounded-full",
-          "bg-primary text-primary-foreground",
-          "flex items-center justify-center",
+          "h-10 px-2 rounded-full",
+          "bg-primary/95 text-primary-foreground",
+          "flex items-center justify-center gap-2",
           "shadow-lg",
           "transition-opacity duration-200 ease-out",
           "hover:opacity-90 active:opacity-80",
@@ -81,7 +81,10 @@ export function RightsCardFAB({ onClick, fabRef }: RightsCardFABProps) {
           "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
         )}
       >
-        <IdCard className="h-8 w-8" aria-hidden="true" />
+        <IdCard className="h-5 w-5 shrink-0" aria-hidden="true" />
+        <span className="text-sm font-semibold whitespace-nowrap">
+          {t("rightsCard.fabLabel")}
+        </span>
       </button>
     </div>
   );

@@ -1,4 +1,5 @@
 import { RIGHTS_CARD_CONTENT } from "@/lib/constants/rightsCard";
+import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { X } from "lucide-react";
 import type { RefObject } from "preact";
@@ -34,13 +35,14 @@ export function RightsCardModal({
   closeBtnRef,
 }: RightsCardModalProps) {
   const isLandscape = useIsLandscape();
+  const t = useT();
 
   if (!isOpen) return null;
 
   return (
     <div
       ref={modalRef}
-      className="fixed inset-0 z-60 flex items-center justify-center"
+      className="fixed inset-0 z-60 flex flex-col items-center justify-center"
       role="dialog"
       aria-modal="true"
       aria-label="Your rights card"
@@ -51,6 +53,11 @@ export function RightsCardModal({
         onClick={onClose}
         aria-hidden="true"
       />
+
+      {/* Localized instruction — unrotated, above the card */}
+      <p className="relative z-10 text-2xl font-bold text-white/90 text-center mb-4">
+        {t("rightsCard.showInstruction")}
+      </p>
 
       {/* Card stage */}
       <div
@@ -134,9 +141,7 @@ export function RightsCardModal({
                 key={bullet}
                 className={cn(
                   "font-medium flex items-start gap-2 leading-snug",
-                  isLandscape
-                    ? "text-xs sm:text-sm"
-                    : "text-sm sm:text-base",
+                  isLandscape ? "text-xs sm:text-sm" : "text-sm sm:text-base",
                 )}
               >
                 <span className="shrink-0 mt-0.5" aria-hidden="true">
