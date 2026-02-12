@@ -42,7 +42,7 @@ export function RightsCardModal({
   return (
     <div
       ref={modalRef}
-      className="fixed inset-0 z-60 flex flex-col items-center justify-center"
+      className="fixed inset-0 z-60 flex flex-col items-center justify-center pt-[env(safe-area-inset-top,0px)]"
       role="dialog"
       aria-modal="true"
       aria-label="Your rights card"
