@@ -1,6 +1,7 @@
 import { render } from "preact";
 import { LocationProvider, Route, Router } from "preact-iso";
 
+import { Analytics } from "@vercel/analytics/react";
 import { RightsCardFAB } from "./components/RightsCardFAB";
 import { RightsCardModal } from "./components/RightsCardModal";
 import { SWDebugGate } from "./components/SWDebugPanel";
@@ -52,6 +53,7 @@ export function App() {
       <LanguageProvider>
         <AccessibilityProvider>
           <AppContent />
+          <Analytics />
         </AccessibilityProvider>
       </LanguageProvider>
     </LocationProvider>
