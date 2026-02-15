@@ -739,13 +739,13 @@ const vi: Record<keyof typeof en, string> = {
 
   // Header
   "header.title": "Biết Quyền Của Bạn",
-  "header.tagline": "Riêng tư · Ngoại tuyến",
+  "header.tagline": "Riêng tư · Ngoại mạng",
   "header.finishSetup": "↻ Hoàn tất cài đặt",
-  "header.finishSetupAria": "Tải lại trang để hoàn tất cài đặt ngoại tuyến",
-  "header.offline.ready": "Sẵn sàng dùng ngoại tuyến",
+  "header.finishSetupAria": "Tải lại trang để hoàn tất cài đặt ngoại mạng",
+  "header.offline.ready": "Sẵn sàng dùng ngoại mạng",
   "header.offline.reload": "Cần tải lại",
-  "header.offline.limited": "Ngoại tuyến (giới hạn)",
-  "header.offline.loading": "Đang tải ngoại tuyến",
+  "header.offline.limited": "Ngoại mạng (giới hạn)",
+  "header.offline.loading": "Đang tải ngoại mạng",
 
   // Home
   "home.rightsCard.title": "Quyền Của Bạn",
@@ -837,7 +837,7 @@ const vi: Record<keyof typeof en, string> = {
   "resources.intro.body":
     "Các tài nguyên này giúp bạn kết nối với sự hỗ trợ bên ngoài ứng dụng.",
   "resources.offlineNotice":
-    "Một số liên kết có thể không mở được khi ngoại tuyến.",
+    "Một số liên kết có thể không mở được khi ngoại mạng.",
   "resources.callNow": "Gọi ngay",
   "resources.website": "Trang web",
   "resources.disclaimer":
@@ -848,14 +848,14 @@ const vi: Record<keyof typeof en, string> = {
 
   // About
   "about.title": "Giới thiệu",
-  "about.tagline": "Ngoại tuyến · Riêng tư · Giáo dục",
+  "about.tagline": "Ngoại mạng · Riêng tư · Giáo dục",
   "about.sourcesTitle": "Nguồn & cập nhật",
   "about.lastReviewed": "Xem xét lần cuối",
   "about.reviewedDate": "Tháng 1 năm 2026",
   "about.sourcedFrom": "Tham khảo từ",
   "about.feedbackTitle": "Góp ý",
   "about.feedbackBody":
-    "Có đề xuất hoặc phát hiện lỗi? Hãy gửi góp ý cho chúng tôi. (Liên kết có thể không hoạt động khi ngoại tuyến.)",
+    "Có đề xuất hoặc phát hiện lỗi? Hãy gửi góp ý cho chúng tôi. (Liên kết có thể không hoạt động khi ngoại mạng.)",
   "about.emailUs": "Gửi email",
   "about.emergencyNotice":
     "Nếu bạn đang gặp nguy hiểm ngay lập tức, hãy gọi dịch vụ khẩn cấp (911 tại Hoa Kỳ).",
@@ -866,7 +866,7 @@ const vi: Record<keyof typeof en, string> = {
   "about.info.whatThisIs.item2":
     "Hướng dẫn rõ ràng và câu nói mẫu để dùng trong tình huống căng thẳng.",
   "about.info.whatThisIs.item3":
-    "Hoạt động hoàn toàn ngoại tuyến — không thu thập hoặc lưu trữ dữ liệu.",
+    "Hoạt động hoàn toàn ngoại mạng — không thu thập hoặc lưu trữ dữ liệu.",
 
   "about.info.whatThisIsNot.title": "Ứng dụng này không phải là",
   "about.info.whatThisIsNot.item1":
