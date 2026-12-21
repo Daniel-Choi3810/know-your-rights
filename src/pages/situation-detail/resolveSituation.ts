@@ -15,7 +15,8 @@ export function resolveSituation(
   canonicalId: CanonicalSituationId;
 } | null {
   // Direct canonical route
-  if (situations[id]) {
+  const direct = situations[id];
+  if (direct) {
     // IMPORTANT: this assumes your canonical IDs exist as keys in situations
     // If some non-canonical situations exist too, see note below.
     if (
@@ -27,19 +28,19 @@ export function resolveSituation(
       id === "help"
     ) {
       return {
-        situation: situations[id],
-        title: situations[id].title,
+        situation: direct,
+        title: direct.title,
         canonicalId: id,
       };
     }
 
-    const canonicalId = CONTEXT_TO_CANONICAL[situations[id].context];
+    const canonicalId = CONTEXT_TO_CANONICAL[direct.context];
     if (!canonicalId) return null;
 
     // Non-canonical id: map by context to canonical scripts.
     return {
-      situation: situations[id],
-      title: situations[id].title,
+      situation: direct,
+      title: direct.title,
       canonicalId,
     };
   }

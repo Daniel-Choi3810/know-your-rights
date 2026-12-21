@@ -33,7 +33,6 @@ interface ConditionalAccordionProps {
 
 export function ConditionalAccordion({
   conditionals,
-  inline,
   openItemId,
   onOpenChange,
   copiedScript,
@@ -44,7 +43,6 @@ export function ConditionalAccordion({
   onStopSpeaking,
 }: ConditionalAccordionProps) {
   const t = useT();
-  const { go } = useNavigate();
   const headingClass = getTextSizeClass("heading");
   const bodyClass = getTextSizeClass("body");
 

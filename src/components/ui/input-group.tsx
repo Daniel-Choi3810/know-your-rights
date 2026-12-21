@@ -144,7 +144,11 @@ function InputGroupInput({
         className,
       )}
       // Override global :focus-visible outline from style.css
-      style={{ outline: "none", ...style }}
+      style={
+        style && typeof style === "object"
+          ? { outline: "none", ...style }
+          : { outline: "none" }
+      }
       {...props}
     />
   );

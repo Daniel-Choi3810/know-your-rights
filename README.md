@@ -55,6 +55,9 @@ npm run dev
 | `npm run preview`         | Preview production build at http://localhost:4173 |
 | `npm run storybook`       | Launch Storybook at http://localhost:6006         |
 | `npm run build-storybook` | Build static Storybook                            |
+| `npm run typecheck`       | Type-check with `tsc --noEmit`                    |
+| `npm run lint`            | Lint `src/` with ESLint                           |
+| `npm run test`            | Run unit tests                                    |
 
 ## Tech Stack
 

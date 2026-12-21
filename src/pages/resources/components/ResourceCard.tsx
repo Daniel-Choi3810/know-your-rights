@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import type { ResourceItemData } from "../constants";
 
-interface ResourceCardProps extends ResourceItemData {}
+type ResourceCardProps = ResourceItemData;
 
 export function ResourceCard({
   name,

@@ -6,6 +6,8 @@
     "noEmit": true,
     "allowJs": true,
     "checkJs": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
 
     /* Preact Config */
     "jsx": "react-jsx",
@@ -17,7 +19,8 @@
       "react": ["./node_modules/preact/compat/"],
       "react-dom": ["./node_modules/preact/compat/"]
     },
-    "types": ["node"]
+    "types": ["node", "vite/client"]
   },
-  "include": ["node_modules/vite/client.d.ts", "**/*"]
+  "include": ["src", "vite.config.ts"],
+  "exclude": ["dist", "node_modules", "storybook-static"]
 }
