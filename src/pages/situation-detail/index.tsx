@@ -131,10 +131,10 @@ export function SituationDetailPage() {
       try {
         await navigator.share({ title, url: shareUrl });
         trackShare("native");
+        return;
       } catch (shareError: unknown) {
         if (isAbortError(shareError)) return;
       }
-      return;
     }
 
     const copied = await copyShareUrl(shareUrl);
