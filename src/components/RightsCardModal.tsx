@@ -1,8 +1,9 @@
-import { RightsCardSurface } from "@/components/RightsCardSurface";
+import { RIGHTS_CARD_CONTENT } from "@/lib/constants/rightsCard";
 import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { X } from "lucide-react";
 import type { RefObject } from "preact";
-import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useState } from "preact/hooks";
 
 function useIsLandscape(): boolean {
   const [isLandscape, setIsLandscape] = useState(() => {
@@ -35,107 +36,145 @@ export function RightsCardModal({
 }: RightsCardModalProps) {
   const isLandscape = useIsLandscape();
   const t = useT();
-  const frameRef = useRef<HTMLDivElement>(null);
-  const [cardWidth, setCardWidth] = useState<number | null>(null);
-  const [sideWidth, setSideWidth] = useState(72);
-
-  useLayoutEffect(() => {
-    if (!isOpen) {
-      setCardWidth(null);
-      return;
-    }
-
-    const frame = frameRef.current;
-    const closeButton = closeBtnRef.current;
-    if (!frame) return;
-
-    const update = () => {
-      setCardWidth(frame.getBoundingClientRect().width);
-      if (closeButton) {
-        setSideWidth(Math.max(72, closeButton.getBoundingClientRect().width));
-      }
-    };
-
-    update();
-    const observer = new ResizeObserver(update);
-    observer.observe(frame);
-    if (closeButton) observer.observe(closeButton);
-    window.addEventListener("resize", update);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", update);
-    };
-  }, [isOpen, isLandscape, closeBtnRef]);
 
   if (!isOpen) return null;
 
   return (
     <div
       ref={modalRef}
-      className={cn(
-        "fixed inset-0 z-60 box-border flex w-full max-w-full flex-col overflow-hidden bg-white",
-        "pl-[max(1rem,env(safe-area-inset-left,0px))]",
-        "pr-[max(1rem,env(safe-area-inset-right,0px))]",
-        "pt-[max(0.5rem,env(safe-area-inset-top,0px))]",
-        "pb-[max(0.5rem,env(safe-area-inset-bottom,0px))]",
-      )}
+      className="fixed inset-0 z-60 flex flex-col items-center justify-center pt-[env(safe-area-inset-top,0px)] pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)]"
       role="dialog"
       aria-modal="true"
       aria-label={t("rightsCard.dialogLabel")}
     >
+      {/* Backdrop */}
       <div
-        className="relative z-10 mx-auto grid max-w-full items-center gap-2 py-1"
-        style={{
-          width: cardWidth ? `${cardWidth}px` : "100%",
-          gridTemplateColumns: `minmax(${sideWidth}px, auto) minmax(0, 1fr) minmax(${sideWidth}px, auto)`,
-        }}
+        className="absolute inset-0 bg-black/70"
+        onClick={onClose}
+        aria-hidden="true"
+      />
+
+      {/* Localized instruction — unrotated, above the card */}
+      <p className="relative z-10 text-2xl font-bold text-white/90 text-center mb-4">
+        {t("rightsCard.showInstruction")}
+      </p>
+
+      {/* Card stage */}
+      <div
+        className={cn(
+          "relative",
+          "bg-white text-black border-4 border-black rounded-lg",
+          "overflow-hidden",
+          "flex items-center justify-center",
+        )}
+        style={
+          isLandscape
+            ? {
+                width: "min(calc(100vw - 2rem), 800px)",
+                height: "min(calc(100svh - 2rem), 500px)",
+              }
+            : {
+                width: "min(calc(100vw - 2rem), 500px)",
+                height: "min(calc(100svh - 2rem), 800px)",
+              }
+        }
       >
-        <div aria-hidden="true" />
-        <p
-          className="min-w-0 text-center text-lg font-bold leading-snug"
-          style={{ color: "#1E293B" }}
-        >
-          {t("rightsCard.showInstruction")}
-        </p>
+        {/* Close button — unrotated, pinned to top-right of visible card */}
         <button
           ref={closeBtnRef}
           type="button"
           onClick={onClose}
           aria-label={t("rightsCard.close")}
           className={cn(
-            "justify-self-end shrink-0 min-h-11 min-w-11 h-11 px-3",
-            "rounded-md border font-bold text-base",
+            "absolute top-2 right-2 z-10",
+            "h-9 w-9 rounded-full",
+            "bg-gray-100 text-black",
             "flex items-center justify-center",
-            "focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E293B] focus-visible:ring-offset-2",
+            "hover:bg-gray-200",
+            "focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2",
             "motion-reduce:transition-none",
           )}
-          style={{
-            background: "#F1F5F9",
-            color: "#1E293B",
-            borderColor: "#CBD5E1",
-          }}
         >
-          {t("rightsCard.close")}
+          <X className="h-5 w-5" aria-hidden="true" />
         </button>
-      </div>
 
-      <div
-        className={cn(
-          "rights-card-stage relative z-10 min-h-0 w-full max-w-full flex-1",
-          isLandscape ? "rights-card-stage-landscape" : "rights-card-stage-portrait",
-        )}
-      >
+        {/* Content — rotated in portrait, normal in landscape */}
         <div
-          ref={frameRef}
           className={cn(
-            "rights-card-frame",
-            isLandscape ? "rights-card-frame-landscape" : "rights-card-frame-portrait",
+            !isLandscape && "rotate-90",
+            "flex flex-col justify-center",
+            isLandscape
+              ? "px-6 py-2 sm:px-8 sm:py-4"
+              : "px-6 py-4 sm:px-8 sm:py-6",
           )}
-          style={{ border: "2px solid #CBD5E1", background: "#ffffff" }}
+          style={
+            isLandscape
+              ? { width: "100%", height: "100%" }
+              : {
+                  width: "min(calc(100svh - 2rem), 800px)",
+                  height: "min(calc(100vw - 2rem), 500px)",
+                }
+          }
         >
-          <div className={cn("rights-card-fit", !isLandscape && "rights-card-fit-rotated")}>
-            <RightsCardSurface variant="modal" />
-          </div>
+          {/* Title */}
+          <h2
+            className={cn(
+              "font-black uppercase text-center leading-tight whitespace-nowrap",
+              isLandscape
+                ? "text-base sm:text-lg mb-1.5 sm:mb-3"
+                : "text-lg sm:text-xl mb-3 sm:mb-4",
+            )}
+          >
+            {RIGHTS_CARD_CONTENT.title}
+          </h2>
+
+          {/* Bullets */}
+          <ul
+            className={cn(
+              isLandscape
+                ? "space-y-0.5 sm:space-y-1.5 mb-1.5 sm:mb-3"
+                : "space-y-1.5 sm:space-y-2 mb-3 sm:mb-4",
+            )}
+          >
+            {RIGHTS_CARD_CONTENT.bullets.map((bullet) => (
+              <li
+                key={bullet}
+                className={cn(
+                  "font-medium flex items-start gap-2 leading-snug",
+                  isLandscape ? "text-xs sm:text-sm" : "text-sm sm:text-base",
+                )}
+              >
+                <span className="shrink-0 mt-0.5" aria-hidden="true">
+                  &bull;
+                </span>
+                <span>{bullet}</span>
+              </li>
+            ))}
+          </ul>
+
+          {/* Footer */}
+          <p
+            className={cn(
+              "text-gray-700 text-center leading-snug",
+              isLandscape
+                ? "text-[11px] sm:text-xs mb-1.5 sm:mb-3"
+                : "text-xs sm:text-sm mb-5",
+            )}
+          >
+            {RIGHTS_CARD_CONTENT.footer}
+          </p>
+
+          {/* Disclaimer */}
+          <p
+            className={cn(
+              "text-gray-500 italic text-center",
+              isLandscape
+                ? "text-[9px] sm:text-[11px]"
+                : "text-[10px] sm:text-xs",
+            )}
+          >
+            {RIGHTS_CARD_CONTENT.disclaimer}
+          </p>
         </div>
       </div>
     </div>
