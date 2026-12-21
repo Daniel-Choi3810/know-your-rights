@@ -1,3 +1,5 @@
+import type { CanonicalSituationId } from "@/lib/scripts";
+
 /** A single bullet-point inside a conditional or checklist step. */
 export interface StepItem {
   text: string;
@@ -11,18 +13,10 @@ export interface ChecklistStep extends StepItem {
   note?: string;
 }
 
-export interface ActionMeta {
-  type: string;
-  to: string;
-}
+export type ActionMeta = { type: "route"; to: CanonicalSituationId };
 
 export interface RememberItem {
   items: string[];
-}
-
-export interface ActionMeta {
-  type: string;
-  to: string;
 }
 
 export interface ConditionalItem {
@@ -67,3 +61,7 @@ export type SituationContext =
   | "work"
   | "custody"
   | "witness";
+
+export function isSituationContext(value: string): value is SituationContext {
+  return Object.prototype.hasOwnProperty.call(SITUATION_CONTEXT_KEYS, value);
+}

@@ -1,6 +1,10 @@
 // resolveSituation.ts
 import type { SupportedLang } from "@/lib/content";
-import { CONTEXT_TO_CANONICAL, type CanonicalSituationId } from "@/lib/scripts";
+import {
+  CONTEXT_TO_CANONICAL,
+  isCanonicalSituationId,
+  type CanonicalSituationId,
+} from "@/lib/scripts";
 import { SITUATION_ALIASES } from "./situationAliases";
 import type { SituationData } from "./types";
 
@@ -19,14 +23,7 @@ export function resolveSituation(
   if (direct) {
     // IMPORTANT: this assumes your canonical IDs exist as keys in situations
     // If some non-canonical situations exist too, see note below.
-    if (
-      id === "door" ||
-      id === "public" ||
-      id === "work" ||
-      id === "vehicle" ||
-      id === "detained" ||
-      id === "help"
-    ) {
+    if (isCanonicalSituationId(id)) {
       return {
         situation: direct,
         title: direct.title,
