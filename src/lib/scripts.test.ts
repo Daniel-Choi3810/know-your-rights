@@ -4,10 +4,13 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 import {
+  CANONICAL_SITUATION_IDS,
   CONTEXT_TO_CANONICAL,
   SCRIPT_REGISTRY,
   getScriptAudioSrc,
   getScriptMeaning,
+  isCanonicalSituationId,
+  isScriptPhrase,
 } from "./scripts";
 
 const audioDir = path.resolve(
@@ -84,5 +87,33 @@ describe("CONTEXT_TO_CANONICAL", () => {
       custody: "detained",
       witness: "help",
     });
+  });
+});
+
+describe("isCanonicalSituationId", () => {
+  it("accepts every canonical situation id", () => {
+    for (const id of CANONICAL_SITUATION_IDS) {
+      expect(isCanonicalSituationId(id)).toBe(true);
+    }
+  });
+
+  it("rejects unknown ids, aliases, and empty strings", () => {
+    expect(isCanonicalSituationId("airport")).toBe(false);
+    expect(isCanonicalSituationId("home")).toBe(false);
+    expect(isCanonicalSituationId("not-a-situation")).toBe(false);
+    expect(isCanonicalSituationId("")).toBe(false);
+  });
+});
+
+describe("isScriptPhrase", () => {
+  it("accepts every registered script phrase", () => {
+    for (const phrase of Object.keys(SCRIPT_REGISTRY)) {
+      expect(isScriptPhrase(phrase)).toBe(true);
+    }
+  });
+
+  it("rejects unknown phrases", () => {
+    expect(isScriptPhrase("This phrase is not registered.")).toBe(false);
+    expect(isScriptPhrase("")).toBe(false);
   });
 });

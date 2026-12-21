@@ -16,12 +16,14 @@ const ORDER: readonly Amendment[] = [
   "14th",
 ];
 
-function sortAmendments(amendments: readonly string[]): Amendment[] {
+function isAmendment(value: string): value is Amendment {
+  return ORDER.some((amendment) => amendment === value);
+}
+
+function sortAmendments(amendments: readonly string[]): string[] {
   const set = new Set(amendments);
   const known = ORDER.filter((a) => set.has(a));
-  const unknown = amendments
-    .filter((a) => !ORDER.includes(a as Amendment))
-    .map((a) => a as Amendment);
+  const unknown = amendments.filter((a) => !isAmendment(a));
   return [...known, ...unknown];
 }
 

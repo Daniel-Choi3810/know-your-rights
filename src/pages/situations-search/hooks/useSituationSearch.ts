@@ -7,10 +7,13 @@ import type {
   SituationContext,
   SituationData,
 } from "../../situation-detail/types";
-import { SITUATION_CONTEXT_KEYS } from "../../situation-detail/types";
+import {
+  isSituationContext,
+  SITUATION_CONTEXT_KEYS,
+} from "../../situation-detail/types";
 
 interface UseSituationSearchResult {
-  filteredSituations: Record<string, SituationHit[]>;
+  filteredSituations: Partial<Record<SituationContext, SituationHit[]>>;
   hasResults: boolean;
   totalResults: number;
 }
@@ -113,7 +116,7 @@ export function useSituationSearch(
   const t = useT();
   const situationsByContext = useMemo(() => {
     if (!situationsData) return {};
-    const grouped: Record<string, SituationHit[]> = {};
+    const grouped: Partial<Record<SituationContext, SituationHit[]>> = {};
 
     Object.entries(situationsData).forEach(([id, situation]) => {
       const hits = grouped[situation.context] ?? [];
@@ -128,9 +131,14 @@ export function useSituationSearch(
     // Step 1: apply context filters (OR logic)
     let base = situationsByContext;
     if (activeFilters && activeFilters.size > 0) {
-      const contextFiltered: Record<string, SituationHit[]> = {};
+      const contextFiltered: Partial<Record<SituationContext, SituationHit[]>> =
+        {};
       for (const [context, situations] of Object.entries(base)) {
-        if (activeFilters.has(context as SituationContext)) {
+        if (
+          situations &&
+          isSituationContext(context) &&
+          activeFilters.has(context)
+        ) {
           contextFiltered[context] = situations;
         }
       }
@@ -145,9 +153,11 @@ export function useSituationSearch(
 
     const baseQuery = trimmedQuery.toLowerCase();
     const queries = expandQuery(baseQuery);
-    const filtered: Record<string, SituationHit[]> = {};
+    const filtered: Partial<Record<SituationContext, SituationHit[]>> = {};
 
     Object.entries(base).forEach(([context, hits]) => {
+      if (!hits || !isSituationContext(context)) return;
+
       const matches = hits.filter(({ situation }) => {
         // Check if any query variant matches
         return queries.some((query) => {
@@ -155,8 +165,7 @@ export function useSituationSearch(
           if (situation.title.toLowerCase().includes(query)) return true;
 
           // Check context label
-          const contextKey =
-            SITUATION_CONTEXT_KEYS[context as SituationContext];
+          const contextKey = SITUATION_CONTEXT_KEYS[context];
           const contextLabel = contextKey ? t(contextKey) : undefined;
           if (contextLabel?.toLowerCase().includes(query)) return true;
 

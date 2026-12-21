@@ -2,17 +2,27 @@
 // Goals: calm, respectful, easy to read fast (older users), not legalese.
 
 import type { SupportedLang } from "@/lib/content";
+import type { SituationContext } from "@/pages/situation-detail/types";
 
-export type CanonicalSituationId =
-  | "door"
-  | "public"
-  | "work"
-  | "vehicle"
-  | "detained"
-  | "help";
+export const CANONICAL_SITUATION_IDS = [
+  "door",
+  "public",
+  "work",
+  "vehicle",
+  "detained",
+  "help",
+] as const;
+
+export type CanonicalSituationId = (typeof CANONICAL_SITUATION_IDS)[number];
+
+export function isCanonicalSituationId(
+  value: string,
+): value is CanonicalSituationId {
+  return CANONICAL_SITUATION_IDS.some((id) => id === value);
+}
 
 export const CONTEXT_TO_CANONICAL: Record<
-  "home" | "public" | "work" | "vehicle" | "custody" | "witness",
+  SituationContext,
   CanonicalSituationId
 > = {
   home: "door",
@@ -23,10 +33,7 @@ export const CONTEXT_TO_CANONICAL: Record<
   witness: "help",
 };
 
-export const SCRIPT_REGISTRY: Record<
-  string,
-  { meanings: Partial<Record<SupportedLang, string>> }
-> = {
+export const SCRIPT_REGISTRY = {
   // -----------------------------------------
   // Universal core (used in multiple scenarios)
   // -----------------------------------------
@@ -197,12 +204,19 @@ export const SCRIPT_REGISTRY: Record<
       vi: "Tôi đang ghi hình vì sự an toàn của mọi người.",
     },
   },
-};
+} satisfies Record<
+  string,
+  { meanings: Partial<Record<SupportedLang, string>> }
+>;
 
 export type ScriptPhrase = keyof typeof SCRIPT_REGISTRY;
 
+export function isScriptPhrase(value: string): value is ScriptPhrase {
+  return Object.prototype.hasOwnProperty.call(SCRIPT_REGISTRY, value);
+}
+
 /** Maps script text → MP3 filename slug in public/audio/en/. */
-const SCRIPT_AUDIO_SLUGS: Record<string, string> = {
+const SCRIPT_AUDIO_SLUGS: Record<ScriptPhrase, string> = {
   "I do not consent to a search.": "i-do-not-consent-to-a-search",
   "I do not consent to your entry.": "i-do-not-consent-to-your-entry",
   "I want to speak to a lawyer.": "i-want-to-speak-to-a-lawyer",
@@ -235,6 +249,7 @@ const SCRIPT_AUDIO_SLUGS: Record<string, string> = {
  * Returns the audio file path for a script phrase, or null if no audio exists.
  */
 export function getScriptAudioSrc(script: string): string | null {
+  if (!isScriptPhrase(script)) return null;
   const slug = SCRIPT_AUDIO_SLUGS[script];
   return slug ? `/audio/en/${slug}.mp3` : null;
 }
@@ -248,5 +263,6 @@ export function getScriptMeaning(
   lang: SupportedLang,
 ): string | null {
   if (lang === "en") return null;
-  return SCRIPT_REGISTRY[script]?.meanings[lang] ?? null;
+  if (!isScriptPhrase(script)) return null;
+  return SCRIPT_REGISTRY[script].meanings[lang] ?? null;
 }
