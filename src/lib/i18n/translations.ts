@@ -36,7 +36,7 @@ const en = {
   "situation.public.hint": "What to do",
   "situation.work.title": "Someone stopped me at work",
   "situation.work.hint": "Your workplace rights",
-  "situation.vehicle.title": "Someone stopped me in my car ",
+  "situation.vehicle.title": "Someone stopped me in my car",
   "situation.vehicle.hint": "Traffic stops & more",
   "situation.detained.title": "Someone detained me",
   "situation.detained.hint": "Your rights matter",
@@ -187,6 +187,41 @@ const en = {
   "footer.educational": "Educational information only.",
   "footer.notLegalAdvice": "Not legal advice.",
   "footer.lawsVary": "Laws vary by location.",
+
+  // QR page
+  "qr.title": "Know Your Rights",
+  "qr.tagline": "OFFLINE. PRIVATE. EDUCATIONAL.",
+  "qr.imageAlt": "QR code linking to Know Your Rights",
+  "qr.scanHint":
+    "Scan for step-by-step guidance on what to do and what to say.",
+  "qr.openApp": "Open the Know Your Rights app",
+  "qr.downloadPdf": "Download printable PDF",
+  "qr.saveAsApp": "Save this as an app (optional)",
+  "qr.saveAsAppHint": "Saving it lets the app work offline.",
+  "qr.iphone": "On iPhone",
+  "qr.iphone.safari": "Open in Safari",
+  "qr.iphone.share": "Tap the Share button",
+  "qr.iphone.addToHome": "Add to Home Screen",
+  "qr.android": "On Android",
+  "qr.android.chrome": "Open in Chrome",
+  "qr.android.menu": "Tap the menu (⋮)",
+  "qr.android.addToHome": "Add to Home screen",
+
+  // Content status
+  "content.loading": "Loading…",
+  "content.error": "Unable to load content.",
+  "content.retry": "Retry",
+
+  // Rights card modal
+  "rightsCard.dialogLabel": "Your rights card",
+  "rightsCard.close": "Close",
+
+  // Inline script
+  "detail.copyPhrase": "Copy phrase",
+
+  // Checklist
+  "checklist.steps": "Checklist steps",
+  "checklist.step": "Step",
 } as const;
 
 const es: Record<keyof typeof en, string> = {
@@ -363,6 +398,41 @@ const es: Record<keyof typeof en, string> = {
   "footer.educational": "Solo información educativa.",
   "footer.notLegalAdvice": "No es consejo legal.",
   "footer.lawsVary": "Las leyes varían según la ubicación.",
+
+  // QR page
+  "qr.title": "Conoce Tus Derechos",
+  "qr.tagline": "SIN CONEXIÓN. PRIVADA. EDUCATIVA.",
+  "qr.imageAlt": "Código QR que abre Conoce Tus Derechos",
+  "qr.scanHint":
+    "Escanee para ver orientación paso a paso sobre qué hacer y qué decir.",
+  "qr.openApp": "Abrir la app Conoce Tus Derechos",
+  "qr.downloadPdf": "Descargar PDF imprimible",
+  "qr.saveAsApp": "Guardar esto como aplicación (opcional)",
+  "qr.saveAsAppHint": "Guardarla permite que la app funcione sin conexión.",
+  "qr.iphone": "En iPhone",
+  "qr.iphone.safari": "Abrir en Safari",
+  "qr.iphone.share": "Toque el botón Compartir",
+  "qr.iphone.addToHome": "Añadir a pantalla de inicio",
+  "qr.android": "En Android",
+  "qr.android.chrome": "Abrir en Chrome",
+  "qr.android.menu": "Toque el menú (⋮)",
+  "qr.android.addToHome": "Añadir a pantalla de inicio",
+
+  // Content status
+  "content.loading": "Cargando…",
+  "content.error": "No se pudo cargar el contenido.",
+  "content.retry": "Reintentar",
+
+  // Rights card modal
+  "rightsCard.dialogLabel": "Su tarjeta de derechos",
+  "rightsCard.close": "Cerrar",
+
+  // Inline script
+  "detail.copyPhrase": "Copiar frase",
+
+  // Checklist
+  "checklist.steps": "Pasos de la lista",
+  "checklist.step": "Paso",
 };
 
 const zh: Record<keyof typeof en, string> = {
@@ -539,6 +609,40 @@ const zh: Record<keyof typeof en, string> = {
   "footer.educational": "仅供教育用途。",
   "footer.notLegalAdvice": "非法律建议。",
   "footer.lawsVary": "法律因地区而异。",
+
+  // QR page
+  "qr.title": "了解你的权利",
+  "qr.tagline": "离线。私密。教育用途。",
+  "qr.imageAlt": "打开了解你的权利的二维码",
+  "qr.scanHint": "扫描即可查看该做什么、该说什么的分步指引。",
+  "qr.openApp": "打开了解你的权利应用",
+  "qr.downloadPdf": "下载可打印的 PDF",
+  "qr.saveAsApp": "将此保存为应用（可选）",
+  "qr.saveAsAppHint": "保存后，应用可离线使用。",
+  "qr.iphone": "在 iPhone 上",
+  "qr.iphone.safari": "在 Safari 中打开",
+  "qr.iphone.share": "点击分享按钮",
+  "qr.iphone.addToHome": "添加到主屏幕",
+  "qr.android": "在 Android 上",
+  "qr.android.chrome": "在 Chrome 中打开",
+  "qr.android.menu": "点击菜单 (⋮)",
+  "qr.android.addToHome": "添加到主屏幕",
+
+  // Content status
+  "content.loading": "加载中…",
+  "content.error": "无法加载内容。",
+  "content.retry": "重试",
+
+  // Rights card modal
+  "rightsCard.dialogLabel": "你的权利卡",
+  "rightsCard.close": "关闭",
+
+  // Inline script
+  "detail.copyPhrase": "复制语句",
+
+  // Checklist
+  "checklist.steps": "清单步骤",
+  "checklist.step": "步骤",
 };
 
 const ko: Record<keyof typeof en, string> = {
@@ -724,6 +828,40 @@ const ko: Record<keyof typeof en, string> = {
   "footer.educational": "교육 목적의 정보입니다.",
   "footer.notLegalAdvice": "법률 자문이 아닙니다.",
   "footer.lawsVary": "법은 지역마다 다를 수 있습니다.",
+
+  // QR page
+  "qr.title": "당신의 권리를 아세요",
+  "qr.tagline": "오프라인. 비공개. 교육용.",
+  "qr.imageAlt": "당신의 권리를 아세요로 연결되는 QR 코드",
+  "qr.scanHint": "무엇을 하고 무엇을 말할지 단계별 안내를 보려면 스캔하세요.",
+  "qr.openApp": "당신의 권리를 아세요 앱 열기",
+  "qr.downloadPdf": "인쇄용 PDF 다운로드",
+  "qr.saveAsApp": "앱으로 저장하기 (선택)",
+  "qr.saveAsAppHint": "저장하면 앱을 오프라인에서 사용할 수 있습니다.",
+  "qr.iphone": "iPhone에서",
+  "qr.iphone.safari": "Safari에서 열기",
+  "qr.iphone.share": "공유 버튼을 누르세요",
+  "qr.iphone.addToHome": "홈 화면에 추가",
+  "qr.android": "Android에서",
+  "qr.android.chrome": "Chrome에서 열기",
+  "qr.android.menu": "메뉴(⋮)를 누르세요",
+  "qr.android.addToHome": "홈 화면에 추가",
+
+  // Content status
+  "content.loading": "로딩 중…",
+  "content.error": "콘텐츠를 불러올 수 없습니다.",
+  "content.retry": "다시 시도",
+
+  // Rights card modal
+  "rightsCard.dialogLabel": "권리 카드",
+  "rightsCard.close": "닫기",
+
+  // Inline script
+  "detail.copyPhrase": "문장 복사",
+
+  // Checklist
+  "checklist.steps": "체크리스트 단계",
+  "checklist.step": "단계",
 };
 
 const vi: Record<keyof typeof en, string> = {
@@ -914,11 +1052,49 @@ const vi: Record<keyof typeof en, string> = {
   "footer.educational": "Chỉ dùng cho mục đích giáo dục.",
   "footer.notLegalAdvice": "Không phải tư vấn pháp lý.",
   "footer.lawsVary": "Luật pháp khác nhau tùy địa phương.",
+
+  // QR page
+  "qr.title": "Biết Quyền Của Bạn",
+  "qr.tagline": "NGOẠI MẠNG. RIÊNG TƯ. GIÁO DỤC.",
+  "qr.imageAlt": "Mã QR dẫn đến Biết Quyền Của Bạn",
+  "qr.scanHint":
+    "Quét để xem hướng dẫn từng bước về việc cần làm và cần nói.",
+  "qr.openApp": "Mở ứng dụng Biết Quyền Của Bạn",
+  "qr.downloadPdf": "Tải PDF để in",
+  "qr.saveAsApp": "Lưu thành ứng dụng (không bắt buộc)",
+  "qr.saveAsAppHint": "Lưu lại giúp ứng dụng hoạt động khi ngoại mạng.",
+  "qr.iphone": "Trên iPhone",
+  "qr.iphone.safari": "Mở trong Safari",
+  "qr.iphone.share": "Nhấn nút Chia sẻ",
+  "qr.iphone.addToHome": "Thêm vào Màn hình chính",
+  "qr.android": "Trên Android",
+  "qr.android.chrome": "Mở trong Chrome",
+  "qr.android.menu": "Nhấn menu (⋮)",
+  "qr.android.addToHome": "Thêm vào Màn hình chính",
+
+  // Content status
+  "content.loading": "Đang tải…",
+  "content.error": "Không thể tải nội dung.",
+  "content.retry": "Thử lại",
+
+  // Rights card modal
+  "rightsCard.dialogLabel": "Thẻ quyền lợi của bạn",
+  "rightsCard.close": "Đóng",
+
+  // Inline script
+  "detail.copyPhrase": "Sao chép câu nói",
+
+  // Checklist
+  "checklist.steps": "Các bước danh sách kiểm tra",
+  "checklist.step": "Bước",
 };
 
 export type TranslationKey = keyof typeof en;
 
-const translations: Record<SupportedLang, Record<TranslationKey, string>> = {
+export const translations: Record<
+  SupportedLang,
+  Record<TranslationKey, string>
+> = {
   en,
   es,
   zh,
