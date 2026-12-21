@@ -126,7 +126,7 @@ export function InlineScript({
               <button
                 type="button"
                 onClick={() => onCopy(script)}
-                aria-label={`Copy phrase: ${script}`}
+                aria-label={`${t("detail.copyPhrase")}: ${script}`}
                 className={cn(
                   "p-2 rounded-md min-h-11 min-w-11",
                   "flex items-center justify-center",

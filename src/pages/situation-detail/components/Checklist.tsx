@@ -66,7 +66,11 @@ export function Checklist({
           <ArrowDownIcon width="15px" aria-hidden="true" />
         </div>
       </div>
-      <div className="space-y-2" role="group" aria-label="Checklist steps">
+      <div
+        className="space-y-2"
+        role="group"
+        aria-label={t("checklist.steps")}
+      >
         {steps.map((step, idx) => {
           const key = `${situationId}-${idx}`;
           const isChecked = !!checkedItems[key];
@@ -107,7 +111,7 @@ export function Checklist({
                   onClick={() => onToggle(key)}
                   role="checkbox"
                   aria-checked={isChecked}
-                  aria-label={`Step ${idx + 1}: ${step.text}`}
+                  aria-label={`${t("checklist.step")} ${idx + 1}: ${step.text}`}
                   className={cn(
                     "w-full text-start p-4 rounded-xl",
                     "flex gap-3 items-start min-h-11",

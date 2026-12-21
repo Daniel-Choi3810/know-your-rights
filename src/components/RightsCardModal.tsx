@@ -45,7 +45,7 @@ export function RightsCardModal({
       className="fixed inset-0 z-60 flex flex-col items-center justify-center pt-[env(safe-area-inset-top,0px)]"
       role="dialog"
       aria-modal="true"
-      aria-label="Your rights card"
+      aria-label={t("rightsCard.dialogLabel")}
     >
       {/* Backdrop */}
       <div
@@ -84,7 +84,7 @@ export function RightsCardModal({
           ref={closeBtnRef}
           type="button"
           onClick={onClose}
-          aria-label="Close"
+          aria-label={t("rightsCard.close")}
           className={cn(
             "absolute top-2 right-2 z-10",
             "h-9 w-9 rounded-full",
