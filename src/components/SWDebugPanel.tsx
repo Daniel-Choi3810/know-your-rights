@@ -38,17 +38,12 @@ function useSWDiagnostics(): SWDiagnostics | null {
     async function collect() {
       const reg = await navigator.serviceWorker.getRegistration("/");
       const sw = reg?.active ?? reg?.waiting ?? reg?.installing;
-      const isWorkboxPrecache = (name: string) =>
-        name.startsWith("workbox-precache");
-
       let cacheNames: string[] = [];
       let cachedAssets: { url: string; found: boolean }[] = [];
       try {
         cacheNames = await caches.keys();
         cachedAssets = await Promise.all(
           ASSETS_TO_CHECK.map(async (url) => {
-            const namesToCheck = cacheNames.filter(isWorkboxPrecache);
-
             for (const name of cacheNames) {
               const cache = await caches.open(name);
               const match =

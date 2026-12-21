@@ -1,10 +1,7 @@
 import { PageLayout } from "@/components/Layout/PageLayout";
-import { useT } from "@/lib/i18n";
 import { ROUTES } from "@/lib/routes";
 
 export default function QrPage() {
-  const t = useT();
-
   return (
     <PageLayout>
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center px-6 py-8 text-center sm:max-w-2xl sm:px-6">

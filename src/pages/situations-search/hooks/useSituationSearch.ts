@@ -3,6 +3,7 @@ import { useT } from "@/lib/i18n";
 import { useMemo } from "preact/hooks";
 import type {
   ChecklistStep,
+  ConditionalItem,
   SituationContext,
   SituationData,
 } from "../../situation-detail/types";
@@ -66,10 +67,7 @@ function includesQuery(value: string | undefined, query: string): boolean {
  * Recursively match a conditional (including nested children).
  * New data model supports `children` for nested accordions.
  */
-function matchConditional(
-  cond: ChecklistStep["conditionals"][number],
-  query: string,
-): boolean {
+function matchConditional(cond: ConditionalItem, query: string): boolean {
   if (includesQuery(cond.heading, query)) return true;
 
   if (
@@ -118,8 +116,9 @@ export function useSituationSearch(
     const grouped: Record<string, SituationHit[]> = {};
 
     Object.entries(situationsData).forEach(([id, situation]) => {
-      if (!grouped[situation.context]) grouped[situation.context] = [];
-      grouped[situation.context].push({ id, situation });
+      const hits = grouped[situation.context] ?? [];
+      hits.push({ id, situation });
+      grouped[situation.context] = hits;
     });
 
     return grouped;
