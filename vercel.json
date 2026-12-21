@@ -3,6 +3,11 @@
     { "source": "/assets/(.*)", "destination": "/assets/$1" },
     { "source": "/icons/(.*)", "destination": "/icons/$1" },
     { "source": "/content/(.*)", "destination": "/content/$1" },
+    { "source": "/audio/(.*)", "destination": "/audio/$1" },
+    { "source": "/qr/(.*)", "destination": "/qr/$1" },
+    { "source": "/robots.txt", "destination": "/robots.txt" },
+    { "source": "/sitemap.xml", "destination": "/sitemap.xml" },
+    { "source": "/og-card.png", "destination": "/og-card.png" },
     {
       "source": "/manifest.webmanifest",
       "destination": "/manifest.webmanifest"
@@ -11,9 +16,37 @@
     { "source": "/registerSW.js", "destination": "/registerSW.js" },
     { "source": "/workbox-(.*)", "destination": "/workbox-$1" },
 
+    { "source": "/situations", "destination": "/situations/index.html" },
+    { "source": "/situations/door", "destination": "/situations/door/index.html" },
+    { "source": "/situations/public", "destination": "/situations/public/index.html" },
+    { "source": "/situations/work", "destination": "/situations/work/index.html" },
+    { "source": "/situations/vehicle", "destination": "/situations/vehicle/index.html" },
+    { "source": "/situations/detained", "destination": "/situations/detained/index.html" },
+    { "source": "/situations/help", "destination": "/situations/help/index.html" },
+    { "source": "/rights", "destination": "/rights/index.html" },
+    { "source": "/resources", "destination": "/resources/index.html" },
+    { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/qr", "destination": "/qr/index.html" },
+
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://va.vercel-scripts.com; connect-src 'self' https://va.vercel-scripts.com https://vitals.vercel-insights.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'"
+        }
+      ]
+    },
     {
       "source": "/sw.js",
       "headers": [

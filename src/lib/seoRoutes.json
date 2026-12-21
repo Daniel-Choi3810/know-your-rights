@@ -1,0 +1,78 @@
+{
+  "siteOrigin": "https://knowyourrights.guide",
+  "defaultImage": "/og-card.png",
+  "routes": {
+    "/": {
+      "title": "Know Your Rights",
+      "description": "Private, offline-first guidance for encounters with law enforcement.",
+      "path": "/",
+      "image": "/og-card.png"
+    },
+    "/situations": {
+      "title": "Situations | Know Your Rights",
+      "description": "Find step-by-step guidance for encounters at your door, in public, at work, in a vehicle, during detention, or when helping someone else.",
+      "path": "/situations",
+      "image": "/og-card.png"
+    },
+    "/situations/door": {
+      "title": "Someone is at my door | Know Your Rights",
+      "description": "What to do if officers are at your door, including warrants, consent, and what to say.",
+      "path": "/situations/door",
+      "image": "/og-card.png"
+    },
+    "/situations/public": {
+      "title": "Stopped in public | Know Your Rights",
+      "description": "What to do if you are stopped in public, including whether you are free to leave and what to say.",
+      "path": "/situations/public",
+      "image": "/og-card.png"
+    },
+    "/situations/work": {
+      "title": "Stopped at work | Know Your Rights",
+      "description": "Workplace encounter guidance, including your rights, what to ask, and what to say.",
+      "path": "/situations/work",
+      "image": "/og-card.png"
+    },
+    "/situations/vehicle": {
+      "title": "Stopped in a vehicle | Know Your Rights",
+      "description": "Traffic-stop guidance, including keeping hands visible, documents, and what to say.",
+      "path": "/situations/vehicle",
+      "image": "/og-card.png"
+    },
+    "/situations/detained": {
+      "title": "Detained or in custody | Know Your Rights",
+      "description": "What to do if you are detained, including remaining silent and asking for a lawyer.",
+      "path": "/situations/detained",
+      "image": "/og-card.png"
+    },
+    "/situations/help": {
+      "title": "Helping someone else | Know Your Rights",
+      "description": "How to help as a witness, including what to ask, what to record, and what to say.",
+      "path": "/situations/help",
+      "image": "/og-card.png"
+    },
+    "/rights": {
+      "title": "Immediate Rights | Know Your Rights",
+      "description": "A condensed guide to core rights, searches, warrants, and reminders during encounters with law enforcement.",
+      "path": "/rights",
+      "image": "/og-card.png"
+    },
+    "/resources": {
+      "title": "Resources | Know Your Rights",
+      "description": "Legal help, hotlines, and community organizations for support during and after encounters with law enforcement.",
+      "path": "/resources",
+      "image": "/og-card.png"
+    },
+    "/about": {
+      "title": "About | Know Your Rights",
+      "description": "How Know Your Rights works, privacy practices, sources, and how to send feedback.",
+      "path": "/about",
+      "image": "/og-card.png"
+    },
+    "/qr": {
+      "title": "QR Code | Know Your Rights",
+      "description": "Scan or share the Know Your Rights QR code to open this offline-first guide on another device.",
+      "path": "/qr",
+      "image": "/og-card.png"
+    }
+  }
+}
