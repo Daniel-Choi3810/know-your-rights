@@ -1,3 +1,4 @@
+import { ContentError, ContentLoading } from "@/components/ContentStatus";
 import { PageLayout } from "@/components/Layout/PageLayout";
 import { useNavigate } from "@/lib/hooks/useNavigate";
 import { useT } from "@/lib/i18n";
@@ -28,10 +29,10 @@ export default function SituationsSearchPage() {
   const headingClass = getTextSizeClass("heading");
   const captionClass = getTextSizeClass("caption");
   const { lang } = useLanguage();
-  const situations = useSituations();
+  const { data: situations, loading, error, retry } = useSituations();
 
   const situationsForSearch = useMemo(
-    () => withAliasesForSearch(situations, lang),
+    () => (situations ? withAliasesForSearch(situations, lang) : {}),
     [situations, lang],
   );
 
@@ -97,47 +98,54 @@ export default function SituationsSearchPage() {
       <main className="w-full mx-auto max-w-md px-6 py-6 sm:max-w-2xl sm:px-6 pb-8">
         <SearchDisclosure value={searchQuery} onChange={handleSearchChange} />
 
-        {/* Result count when actively filtering */}
-        {isFiltering && hasResults && (
-          <p
-            className={cn("text-muted-foreground mt-4", captionClass)}
-            aria-live="polite"
-          >
-            {t("search.showingResults")} {totalResults}{" "}
-            {totalResults === 1 ? t("search.result") : t("search.results")}
-          </p>
-        )}
+        {loading && <ContentLoading />}
+        {error && <ContentError onRetry={retry} />}
 
-        {searchQuery === "" && (
-          <p className={cn("mt-4 mb-2 text-muted-foreground", captionClass)}>
-            {t("search.chooseText")}
-          </p>
-        )}
+        {situations && (
+          <>
+            {/* Result count when actively filtering */}
+            {isFiltering && hasResults && (
+              <p
+                className={cn("text-muted-foreground mt-4", captionClass)}
+                aria-live="polite"
+              >
+                {t("search.showingResults")} {totalResults}{" "}
+                {totalResults === 1 ? t("search.result") : t("search.results")}
+              </p>
+            )}
 
-        {/* Grouped situation cards or empty state */}
-        {hasResults ? (
-          <div className="mt-2">
-            {/* Cards */}
-            <div className="space-y-3">
-              {Object.values(filteredSituations)
-                .flat()
-                .map(({ id, situation }) => {
-                  return (
-                    <SituationCard
-                      key={id}
-                      title={situation.title}
-                      // preview={situation.checklist[0] ?? ""}
-                      onClick={() => handleSituationSelect(id)}
-                    />
-                  );
-                })}
-            </div>
+            {searchQuery === "" && (
+              <p className={cn("mt-4 mb-2 text-muted-foreground", captionClass)}>
+                {t("search.chooseText")}
+              </p>
+            )}
 
-            {/* ✅ Sticky fade that creates the “cutoff” cue */}
-            <div className="pointer-events-none sticky bottom-0 h-24 bg-linear-to-t from-background to-transparent" />
-          </div>
-        ) : (
-          <EmptyState />
+            {/* Grouped situation cards or empty state */}
+            {hasResults ? (
+              <div className="mt-2">
+                {/* Cards */}
+                <div className="space-y-3">
+                  {Object.values(filteredSituations)
+                    .flat()
+                    .map(({ id, situation }) => {
+                      return (
+                        <SituationCard
+                          key={id}
+                          title={situation.title}
+                          // preview={situation.checklist[0] ?? ""}
+                          onClick={() => handleSituationSelect(id)}
+                        />
+                      );
+                    })}
+                </div>
+
+                {/* ✅ Sticky fade that creates the “cutoff” cue */}
+                <div className="pointer-events-none sticky bottom-0 h-24 bg-linear-to-t from-background to-transparent" />
+              </div>
+            ) : (
+              <EmptyState />
+            )}
+          </>
         )}
       </main>
     </PageLayout>

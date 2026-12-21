@@ -1,6 +1,7 @@
 import { useRoute } from "preact-iso";
 import { useEffect, useMemo, useState } from "preact/hooks";
 
+import { ContentError, ContentLoading } from "@/components/ContentStatus";
 import { PageLayout } from "@/components/Layout/PageLayout";
 import { SecondaryPageHeader } from "@/components/SecondaryPageHeader";
 import { useLanguage } from "@/context/LanguageContext";
@@ -23,12 +24,13 @@ export function SituationDetailPage() {
 
   const t = useT();
   const handleBack = useBackNavigate();
-  const situations = useSituations();
+  const { data: situations, loading, error, retry } = useSituations();
 
   const situationId = params.id ?? "";
 
   const resolved = useMemo(
-    () => resolveSituation(situations, situationId, lang),
+    () =>
+      situations ? resolveSituation(situations, situationId, lang) : null,
     [situations, situationId, lang],
   );
 
@@ -49,16 +51,10 @@ export function SituationDetailPage() {
     return () => clearTimeout(timer);
   }, [copiedScript]);
 
-  if (!resolved) {
-    return <NotFoundPage />;
-  }
-
-  const { situation, title } = resolved;
-
   // Build the inline flow: steps + inline scripts + inline conditionals
   const flowSteps = useMemo(
-    () => buildInlineFlow(situation.checklist),
-    [situation.checklist],
+    () => (resolved ? buildInlineFlow(resolved.situation.checklist) : []),
+    [resolved],
   );
 
   const handleToggleChecklistItem = (key: string) => {
@@ -95,6 +91,38 @@ export function SituationDetailPage() {
   const handleEmergencyChecklist = () => {
     go(ROUTES.rights);
   };
+
+  if (loading) {
+    return (
+      <PageLayout>
+        <div className="min-h-screen bg-background text-foreground font-sans">
+          <main className="mx-auto max-w-md px-6 sm:max-w-2xl sm:px-6 pb-12">
+            <SecondaryPageHeader title={t("detail.header")} onBack={handleBack} />
+            <ContentLoading />
+          </main>
+        </div>
+      </PageLayout>
+    );
+  }
+
+  if (error) {
+    return (
+      <PageLayout>
+        <div className="min-h-screen bg-background text-foreground font-sans">
+          <main className="mx-auto max-w-md px-6 sm:max-w-2xl sm:px-6 pb-12">
+            <SecondaryPageHeader title={t("detail.header")} onBack={handleBack} />
+            <ContentError onRetry={retry} />
+          </main>
+        </div>
+      </PageLayout>
+    );
+  }
+
+  if (!situations || !resolved) {
+    return <NotFoundPage />;
+  }
+
+  const { situation, title } = resolved;
 
   return (
     <PageLayout>

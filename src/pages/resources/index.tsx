@@ -1,3 +1,4 @@
+import { ContentError, ContentLoading } from "@/components/ContentStatus";
 import { GhostBackButton } from "@/components/GhostBackButton";
 import { PageLayout } from "@/components/Layout/PageLayout";
 import { SecondaryPageHeader } from "@/components/SecondaryPageHeader";
@@ -11,7 +12,7 @@ import { Disclaimer, OfflineNotice, ResourceSection } from "./components";
 export default function ResourcesPage() {
   const handleBack = useBackNavigate(ROUTES.rights);
   const t = useT();
-  const resources = useEnrichedResources();
+  const { data: resources, loading, error, retry } = useEnrichedResources();
 
   return (
     <PageLayout>
@@ -20,7 +21,9 @@ export default function ResourcesPage() {
 
         <OfflineNotice />
 
-        {resources.map((section) => (
+        {loading && <ContentLoading />}
+        {error && <ContentError onRetry={retry} />}
+        {resources?.map((section) => (
           <ResourceSection key={section.id} section={section} />
         ))}
         <section className="mt-10 rounded-2xl border border-border/50 bg-card p-4">
