@@ -5,7 +5,7 @@ import { useT } from "@/lib/i18n";
 import { ROUTES } from "@/lib/routes";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
-import { BookOpen, ChevronRight, Info, Shield } from "lucide-react";
+import { ArrowDownCircle, BookOpen, ChevronRight, Info, Shield } from "lucide-react";
 import { DirectionalIcon } from "@/components/DirectionalIcon";
 
 import { useRights } from "@/lib/hooks/useContent";
@@ -32,7 +32,7 @@ export default function RightsPage() {
             "sticky z-10",
             "bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80",
             "border-b border-border/30",
-            "px-4 py-3 -mx-4 mb-6",
+            "px-4 py-3 -mx-4 mb-3",
             "sm:px-6 sm:-mx-6",
           )}
         >
@@ -52,33 +52,34 @@ export default function RightsPage() {
               </h1>
             </div>
             <p className="italic">{t("rights.subtitle")}</p>
-            <button
-              type="button"
-              onClick={() => {
-                const reduceMotion = window.matchMedia(
-                  "(prefers-reduced-motion: reduce)",
-                ).matches;
-                document.getElementById("wallet-card")?.scrollIntoView({
-                  behavior: reduceMotion ? "auto" : "smooth",
-                  block: "start",
-                });
-              }}
-              className={cn(
-                "mt-3 w-full h-12 min-h-12 px-4",
-                "font-bold text-base rounded-md border-2",
-                "focus-visible:outline-none focus-visible:ring-2",
-                "focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2",
-              )}
-              style={{
-                background: "#EFF6FF",
-                color: "#1E3A8A",
-                borderColor: "#BFDBFE",
-              }}
-            >
-              {t("walletCard.jump")}
-            </button>
           </div>
         </div>
+        <button
+          type="button"
+          onClick={() => {
+            const reduceMotion = window.matchMedia(
+              "(prefers-reduced-motion: reduce)",
+            ).matches;
+            document.getElementById("wallet-rights-card")?.scrollIntoView({
+              behavior: reduceMotion ? "auto" : "smooth",
+              block: "start",
+            });
+          }}
+          className={cn(
+            "mb-6 w-full min-h-16 px-5 py-4",
+            "flex items-center justify-between gap-3",
+            "rounded-3xl bg-primary text-primary-foreground shadow-md",
+            "font-bold",
+            "transition-colors motion-reduce:transition-none",
+            "hover:bg-primary/90 active:bg-primary/85",
+            "focus-visible:outline-none focus-visible:ring-2",
+            "focus-visible:ring-primary focus-visible:ring-offset-2",
+            headingClass,
+          )}
+        >
+          <span>{t("walletCard.jump")}</span>
+          <ArrowDownCircle className="h-10 w-10 shrink-0" aria-hidden="true" />
+        </button>
         {loading && <ContentLoading />}
         {error && <ContentError onRetry={retry} />}
         {data && (

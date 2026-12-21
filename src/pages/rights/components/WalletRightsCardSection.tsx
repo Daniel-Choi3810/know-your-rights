@@ -7,6 +7,8 @@ import {
   saveRightsCardPng,
 } from "@/lib/rightsCardExport";
 import { cn } from "@/lib/utils";
+import { DirectionalIcon } from "@/components/DirectionalIcon";
+import { ChevronRight, Download, Printer } from "lucide-react";
 import { useEffect, useRef, useState } from "preact/hooks";
 
 export function WalletRightsCardSection() {
@@ -79,15 +81,15 @@ export function WalletRightsCardSection() {
   return (
     <>
       <section
-        id="wallet-card"
+        id="wallet-rights-card"
         className="wallet-card-screen mt-8 mb-4 scroll-mt-24"
-        aria-labelledby="wallet-card-heading"
+        aria-labelledby="wallet-rights-card-heading"
       >
         <h2
-          id="wallet-card-heading"
+          id="wallet-rights-card-heading"
           className="text-xl font-bold text-foreground mb-3"
         >
-          {t("walletCard.heading")}
+          {t("walletCard.title")}
         </h2>
 
         <div className="bg-white" style={{ border: "2px solid #CBD5E1" }}>
@@ -101,35 +103,41 @@ export function WalletRightsCardSection() {
               void handleSaveImage();
             }}
             className={cn(
-              "w-full min-h-14 h-14 px-4",
-              "font-bold text-lg rounded-md border-2",
+              "w-full min-h-14 px-4",
+              "flex items-center justify-between gap-3",
+              "rounded-2xl bg-primary text-primary-foreground shadow-md",
+              "font-bold text-lg",
+              "transition-colors motion-reduce:transition-none",
+              "hover:bg-primary/90 active:bg-primary/85",
               "focus-visible:outline-none focus-visible:ring-2",
-              "focus-visible:ring-[#1E293B] focus-visible:ring-offset-2",
+              "focus-visible:ring-primary focus-visible:ring-offset-2",
             )}
-            style={{
-              background: "#1E293B",
-              color: "#ffffff",
-              borderColor: "#1E293B",
-            }}
           >
-            {t("walletCard.saveImage")}
+            <span className="flex items-center gap-3">
+              <Download className="h-6 w-6 shrink-0" aria-hidden="true" />
+              {t("walletCard.saveImage")}
+            </span>
+            <DirectionalIcon icon={ChevronRight} className="h-6 w-6 shrink-0" />
           </button>
           <button
             type="button"
             onClick={handlePrint}
             className={cn(
-              "w-full min-h-14 h-14 px-4",
-              "font-bold text-lg rounded-md border-2",
+              "w-full min-h-14 px-4",
+              "flex items-center justify-between gap-3",
+              "rounded-2xl bg-white border-2 border-primary text-primary shadow-sm",
+              "font-bold text-lg",
+              "transition-colors motion-reduce:transition-none",
+              "hover:bg-primary/5 active:bg-primary/10",
               "focus-visible:outline-none focus-visible:ring-2",
-              "focus-visible:ring-[#1E293B] focus-visible:ring-offset-2",
+              "focus-visible:ring-primary focus-visible:ring-offset-2",
             )}
-            style={{
-              background: "#F1F5F9",
-              color: "#1E293B",
-              borderColor: "#CBD5E1",
-            }}
           >
-            {t("walletCard.printCard")}
+            <span className="flex items-center gap-3">
+              <Printer className="h-6 w-6 shrink-0" aria-hidden="true" />
+              {t("walletCard.printCard")}
+            </span>
+            <DirectionalIcon icon={ChevronRight} className="h-6 w-6 shrink-0" />
           </button>
         </div>
 
