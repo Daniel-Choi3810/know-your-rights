@@ -26,9 +26,8 @@ export default defineConfig({
         navigateFallbackDenylist: [
           /^\/api/,
           /\.[^/]+$/,
-          /^\/qr\/?$/, // /qr or /qr/
           /^\/qr\.html$/,
-        ], // optional, but harmless],
+        ],
         clientsClaim: true,
         skipWaiting: true,
         runtimeCaching: [

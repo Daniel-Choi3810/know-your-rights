@@ -8,6 +8,7 @@
     "checkJs": true,
     "strict": true,
     "noUncheckedIndexedAccess": true,
+    "resolveJsonModule": true,
 
     /* Preact Config */
     "jsx": "react-jsx",

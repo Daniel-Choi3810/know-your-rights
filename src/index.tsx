@@ -1,5 +1,6 @@
 import { render } from "preact";
-import { LocationProvider, Route, Router } from "preact-iso";
+import { LocationProvider, Route, Router, useLocation } from "preact-iso";
+import { useEffect } from "preact/hooks";
 
 import { Analytics } from "@vercel/analytics/react";
 import { RightsCardFAB } from "./components/RightsCardFAB";
@@ -9,6 +10,7 @@ import { AccessibilityProvider } from "./context/AccessibilityContext";
 import { LanguageProvider } from "./context/LanguageContext";
 import { useRightsCard } from "./lib/hooks/useRightsCard";
 import { ROUTES } from "./lib/routes";
+import { getRouteSeo } from "./lib/seo";
 import { NotFoundPage } from "./pages/_404";
 import AboutPage from "./pages/about";
 import { HomePage } from "./pages/home";
@@ -19,12 +21,33 @@ import { SituationDetailPage } from "./pages/situation-detail";
 import SituationsSearchPage from "./pages/situations-search";
 import "./style.css";
 
+function applyRouteSeo(pathname: string): void {
+  const seo = getRouteSeo(pathname);
+  document.title = seo.title;
+
+  const description = document.querySelector('meta[name="description"]');
+  if (description instanceof HTMLMetaElement) {
+    description.content = seo.description;
+  }
+}
+
+function RouteSeo() {
+  const { path } = useLocation();
+
+  useEffect(() => {
+    applyRouteSeo(path);
+  }, [path]);
+
+  return null;
+}
+
 function AppContent() {
   const { isOpen, open, close, fabRef, modalRef, closeBtnRef } =
     useRightsCard();
 
   return (
     <>
+      <RouteSeo />
       <Router>
         <Route path={ROUTES.home} component={HomePage} />
         <Route path={ROUTES.situations} component={SituationsSearchPage} />
