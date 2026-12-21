@@ -7,7 +7,8 @@ import { RightsCardFAB } from "./components/RightsCardFAB";
 import { RightsCardModal } from "./components/RightsCardModal";
 import { SWDebugGate } from "./components/SWDebugPanel";
 import { AccessibilityProvider } from "./context/AccessibilityContext";
-import { LanguageProvider } from "./context/LanguageContext";
+import { LanguageProvider, useLanguage } from "./context/LanguageContext";
+import { trackEvent } from "./lib/analytics";
 import { useRightsCard } from "./lib/hooks/useRightsCard";
 import { ROUTES } from "./lib/routes";
 import { getRouteSeo } from "./lib/seo";
@@ -42,8 +43,14 @@ function RouteSeo() {
 }
 
 function AppContent() {
+  const { lang } = useLanguage();
   const { isOpen, open, close, fabRef, modalRef, closeBtnRef } =
     useRightsCard();
+
+  const handleOpenRightsCard = () => {
+    open();
+    trackEvent("rights_card_opened", { lang });
+  };
 
   return (
     <>
@@ -58,7 +65,7 @@ function AppContent() {
         <Route path="/qr" component={QrPage} />
         <Route default component={NotFoundPage} />
       </Router>
-      <RightsCardFAB onClick={open} fabRef={fabRef} />
+      <RightsCardFAB onClick={handleOpenRightsCard} fabRef={fabRef} />
       <RightsCardModal
         isOpen={isOpen}
         onClose={close}

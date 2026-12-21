@@ -61,6 +61,8 @@ const en = {
   "detail.navigateDetained": "Detained or in custody",
   "detail.readAloud": "Read aloud",
   "detail.stopReading": "Stop reading",
+  "detail.share": "Share",
+  "detail.linkCopied": "Link copied",
 
   // Search
   "search.heading": "What\u2019s happening right now?",
@@ -151,7 +153,7 @@ const en = {
 
   "about.info.privacy.title": "Privacy",
   "about.info.privacy.item1":
-    "No tracking, analytics, or third-party services.",
+    "Cookie-free, anonymous aggregate analytics with no personal data.",
   "about.info.privacy.item2":
     "No accounts, logins, or personal information collection.",
   "about.info.privacy.item3":
@@ -281,6 +283,8 @@ const es: Record<keyof typeof en, string> = {
   "detail.navigateDetained": "Detenido o bajo custodia",
   "detail.readAloud": "Leer en voz alta",
   "detail.stopReading": "Dejar de leer",
+  "detail.share": "Compartir",
+  "detail.linkCopied": "Enlace copiado",
 
   "search.heading": "\u00bfQu\u00e9 est\u00e1 pasando ahora?",
   "search.moreOptions": "M\u00e1s opciones a la derecha \u2192",
@@ -366,7 +370,8 @@ const es: Record<keyof typeof en, string> = {
     "Esta información es de carácter educativo y puede no aplicarse a todas las situaciones.",
 
   "about.info.privacy.title": "Privacidad",
-  "about.info.privacy.item1": "Sin rastreo, análisis ni servicios de terceros.",
+  "about.info.privacy.item1":
+    "Analítica anónima y agregada, sin cookies y sin datos personales.",
   "about.info.privacy.item2":
     "Sin cuentas, inicios de sesión ni recopilación de información personal.",
   "about.info.privacy.item3":
@@ -496,6 +501,8 @@ const zh: Record<keyof typeof en, string> = {
   "detail.navigateDetained": "被拘留或羁押",
   "detail.readAloud": "朗读",
   "detail.stopReading": "停止朗读",
+  "detail.share": "分享",
+  "detail.linkCopied": "链接已复制",
 
   // Search
   "search.heading": "现在发生了什么？",
@@ -579,7 +586,7 @@ const zh: Record<keyof typeof en, string> = {
     "内容仅用于教育用途，可能不适用于所有情况。",
 
   "about.info.privacy.title": "隐私",
-  "about.info.privacy.item1": "无追踪、无分析、无第三方服务。",
+  "about.info.privacy.item1": "使用无 Cookie 的匿名汇总分析，不包含个人数据。",
   "about.info.privacy.item2": "无需账号、登录或提供个人信息。",
   "about.info.privacy.item3": "仅在设备本地保存无障碍设置（如语言）。",
 
@@ -706,6 +713,8 @@ const ko: Record<keyof typeof en, string> = {
   "detail.navigateDetained": "구금 또는 체포됨",
   "detail.readAloud": "소리 내어 읽기",
   "detail.stopReading": "읽기 중지",
+  "detail.share": "공유",
+  "detail.linkCopied": "링크가 복사되었습니다",
 
   // Search
   "search.heading": "지금 어떤 상황인가요?",
@@ -795,7 +804,8 @@ const ko: Record<keyof typeof en, string> = {
     "교육 목적의 정보이며 모든 상황에 적용되지는 않습니다.",
 
   "about.info.privacy.title": "개인정보 보호",
-  "about.info.privacy.item1": "추적, 분석, 제3자 서비스가 없습니다.",
+  "about.info.privacy.item1":
+    "쿠키 없이 익명의 집계 분석만 사용하며 개인정보는 포함하지 않습니다.",
   "about.info.privacy.item2": "계정, 로그인, 개인정보 수집이 없습니다.",
   "about.info.privacy.item3": "언어와 같은 접근성 설정만 기기에 저장됩니다.",
 
@@ -925,6 +935,8 @@ const vi: Record<keyof typeof en, string> = {
   "detail.navigateDetained": "Bị tạm giữ hoặc giam giữ",
   "detail.readAloud": "Đọc to",
   "detail.stopReading": "Dừng đọc",
+  "detail.share": "Chia sẻ",
+  "detail.linkCopied": "Đã sao chép liên kết",
 
   // Search
   "search.heading": "Chuyện gì đang xảy ra?",
@@ -1016,7 +1028,7 @@ const vi: Record<keyof typeof en, string> = {
 
   "about.info.privacy.title": "Quyền riêng tư",
   "about.info.privacy.item1":
-    "Không theo dõi, không phân tích, không dịch vụ bên thứ ba.",
+    "Phân tích tổng hợp ẩn danh, không dùng cookie và không có dữ liệu cá nhân.",
   "about.info.privacy.item2":
     "Không tài khoản, không đăng nhập, không thu thập thông tin cá nhân.",
   "about.info.privacy.item3":

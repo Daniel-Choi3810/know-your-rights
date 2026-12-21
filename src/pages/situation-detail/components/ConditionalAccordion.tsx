@@ -2,6 +2,7 @@ import { AccordionItem } from "@/components/Accordion";
 import { useNavigate } from "@/lib/hooks/useNavigate";
 import { useT } from "@/lib/i18n";
 import { ROUTES } from "@/lib/routes";
+import type { CanonicalSituationId } from "@/lib/scripts";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
 import { Lightbulb } from "lucide-react";
@@ -21,6 +22,8 @@ interface ConditionalAccordionProps {
   copiedScript?: string | null;
   /** Script copy handler. */
   onCopy?: (script: string) => void;
+  /** Canonical situation id for privacy-safe analytics. */
+  situationId: CanonicalSituationId;
   /** Prefix for constructing unique script card IDs. */
   scriptIdPrefix?: string;
   /** The unique ID of the card currently being spoken, or null. */
@@ -37,6 +40,7 @@ export function ConditionalAccordion({
   onOpenChange,
   copiedScript,
   onCopy,
+  situationId,
   scriptIdPrefix,
   speakingId,
   onSpeak,
@@ -89,6 +93,7 @@ export function ConditionalAccordion({
             bodyClass={bodyClass}
             copiedScript={copiedScript}
             onCopy={onCopy}
+            situationId={situationId}
             scriptIdPrefix={`${scriptIdPrefix ?? ""}-c-${idx}`}
             speakingId={speakingId}
             onSpeak={onSpeak}
@@ -110,6 +115,7 @@ interface ConditionalAccordionItemProps {
   bodyClass: string;
   copiedScript?: string | null;
   onCopy?: (script: string) => void;
+  situationId: CanonicalSituationId;
   scriptIdPrefix: string;
   speakingId?: string | null;
   onSpeak?: (id: string, audioSrc: string) => void;
@@ -124,6 +130,7 @@ function ConditionalAccordionItem({
   bodyClass,
   copiedScript,
   onCopy,
+  situationId,
   scriptIdPrefix,
   speakingId,
   onSpeak,
@@ -194,6 +201,7 @@ function ConditionalAccordionItem({
                     <div className="mx-5">
                       <InlineScript
                         script={step.script!}
+                        situationId={situationId}
                         scriptId={`${scriptIdPrefix}-s-${stepIdx}`}
                         copiedScript={copiedScript ?? null}
                         onCopy={onCopy!}
@@ -229,6 +237,7 @@ function ConditionalAccordionItem({
                     bodyClass={bodyClass}
                     copiedScript={copiedScript}
                     onCopy={onCopy}
+                    situationId={situationId}
                     scriptIdPrefix={`${scriptIdPrefix}-n-${cIdx}`}
                     speakingId={speakingId}
                     onSpeak={onSpeak}

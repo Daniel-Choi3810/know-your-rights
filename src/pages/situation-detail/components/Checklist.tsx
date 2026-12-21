@@ -1,5 +1,6 @@
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { useT } from "@/lib/i18n";
+import type { CanonicalSituationId } from "@/lib/scripts";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
 import {
@@ -17,6 +18,7 @@ interface ChecklistProps {
   checkedItems: Record<string, boolean>;
   onToggle: (key: string) => void;
   situationId: string;
+  canonicalSituationId: CanonicalSituationId;
   situationTitle: string;
   copiedScript: string | null;
   onCopy: (script: string) => void;
@@ -30,6 +32,7 @@ export function Checklist({
   checkedItems,
   onToggle,
   situationId,
+  canonicalSituationId,
   situationTitle,
   copiedScript,
   onCopy,
@@ -154,6 +157,7 @@ export function Checklist({
                     {hasScript && (
                       <InlineScript
                         script={step.script!}
+                        situationId={canonicalSituationId}
                         scriptId={`s-${idx}`}
                         copiedScript={copiedScript}
                         onCopy={onCopy}
@@ -174,6 +178,7 @@ export function Checklist({
                         inline
                         copiedScript={copiedScript}
                         onCopy={onCopy}
+                        situationId={canonicalSituationId}
                         scriptIdPrefix={`s-${idx}`}
                         speakingId={speakingId}
                         onSpeak={onSpeak}

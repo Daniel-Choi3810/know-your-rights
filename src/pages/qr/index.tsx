@@ -1,9 +1,12 @@
 import { PageLayout } from "@/components/Layout/PageLayout";
+import { useLanguage } from "@/context/LanguageContext";
+import { trackEvent } from "@/lib/analytics";
 import { useT } from "@/lib/i18n";
 import { ROUTES } from "@/lib/routes";
 
 export default function QrPage() {
   const t = useT();
+  const { lang } = useLanguage();
 
   return (
     <PageLayout>
@@ -35,6 +38,9 @@ export default function QrPage() {
           target="_blank"
           rel="noopener noreferrer"
           className="mt-3 inline-block text-sm underline"
+          onClick={() => {
+            trackEvent("qr_pdf_downloaded", { lang });
+          }}
         >
           {t("qr.downloadPdf")}
         </a>

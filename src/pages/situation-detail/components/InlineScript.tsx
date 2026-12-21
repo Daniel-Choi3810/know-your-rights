@@ -1,6 +1,11 @@
 import { useLanguage } from "@/context/LanguageContext";
+import { trackEvent } from "@/lib/analytics";
 import { useT } from "@/lib/i18n";
-import { getScriptAudioSrc, getScriptMeaning } from "@/lib/scripts";
+import {
+  getScriptAudioSrc,
+  getScriptMeaning,
+  type CanonicalSituationId,
+} from "@/lib/scripts";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
 import {
@@ -12,6 +17,8 @@ import {
 
 interface InlineScriptProps {
   script: string;
+  /** Canonical situation id for privacy-safe analytics. */
+  situationId: CanonicalSituationId;
   /** Unique identifier for this script card instance. */
   scriptId: string;
   copiedScript: string | null;
@@ -33,6 +40,7 @@ interface InlineScriptProps {
  */
 export function InlineScript({
   script,
+  situationId,
   scriptId,
   copiedScript,
   onCopy,
@@ -54,6 +62,7 @@ export function InlineScript({
       onStopSpeaking();
     } else if (audioSrc) {
       onSpeak(scriptId, audioSrc);
+      trackEvent("script_audio_played", { lang, id: situationId });
     }
   };
 
