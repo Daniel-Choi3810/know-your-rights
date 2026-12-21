@@ -62,11 +62,15 @@ export function getLangDir(lang: SupportedLang): "ltr" | "rtl" {
 
 const LANG_STORAGE_KEY = "kyr-lang";
 
+function isSupportedLang(value: string): value is SupportedLang {
+  return SUPPORTED_LANGS.some((lang) => lang === value);
+}
+
 export function getLang(): SupportedLang {
   try {
     const stored = localStorage.getItem(LANG_STORAGE_KEY);
-    if (stored && SUPPORTED_LANGS.includes(stored as SupportedLang)) {
-      return stored as SupportedLang;
+    if (stored && isSupportedLang(stored)) {
+      return stored;
     }
     return DEFAULT_LANG;
   } catch {
@@ -104,7 +108,8 @@ async function fetchJSON<T>(path: string, schema: ZodType<T>): Promise<T> {
  */
 export async function loadSituations(lang?: SupportedLang): Promise<SituationsContent> {
   const targetLang = lang ?? getLang();
-  if (cachedSituations[targetLang]) return cachedSituations[targetLang]!;
+  const cached = cachedSituations[targetLang];
+  if (cached) return cached;
 
   const data = await fetchJSON(
     `/content/${targetLang}/situations.json`,
@@ -121,7 +126,8 @@ export async function loadSituations(lang?: SupportedLang): Promise<SituationsCo
  */
 export async function loadRights(lang?: SupportedLang): Promise<RightsContent> {
   const targetLang = lang ?? getLang();
-  if (cachedRights[targetLang]) return cachedRights[targetLang]!;
+  const cached = cachedRights[targetLang];
+  if (cached) return cached;
 
   const data = await fetchJSON(`/content/${targetLang}/rights.json`, rightsContentSchema);
   cachedRights[targetLang] = data;
@@ -135,7 +141,8 @@ export async function loadRights(lang?: SupportedLang): Promise<RightsContent> {
  */
 export async function loadResources(lang?: SupportedLang): Promise<ResourcesContent> {
   const targetLang = lang ?? getLang();
-  if (cachedResources[targetLang]) return cachedResources[targetLang]!;
+  const cached = cachedResources[targetLang];
+  if (cached) return cached;
 
   const data = await fetchJSON(
     `/content/${targetLang}/resources.json`,
