@@ -9,7 +9,7 @@ In high-stress encounters, people need clear answers to "what do I do right now?
 - **Step-by-step checklists** for common situations (Someone is at my door, traffic stops, workplace, detention)
 - **Copyable scripts** — exact phrases to say
 - **Works offline** — all content cached for when you need it most
-- **No data collection** — your safety is the priority
+- **No personal data stored** — your safety is the priority
 
 ## Features
 
@@ -19,10 +19,10 @@ In high-stress encounters, people need clear answers to "what do I do right now?
 - **Quick Rights**: Condensed guide with core rights, warrants info, and reminders
 - **Resources**: External legal help, hotlines, and community support
 - **About**: App info, privacy policy, sources, and feedback contact
-- **Multilingual**: English and Spanish support
+- **Multilingual**: English (`en`), Spanish (`es`), Chinese (`zh`), Korean (`ko`), and Vietnamese (`vi`)
 - **Offline-First**: Full functionality without internet connection
 - **Accessibility**: Large text by default, screen reader support, reduced motion support
-- **Privacy-Focused**: No tracking, no logging, no personal data stored
+- **Privacy-Focused**: No logging of viewed situations, no personal data stored; page-view analytics via `@vercel/analytics`
 - **Calm UI**: Designed for high-stress situations with minimal visual noise
 
 ## Getting Started
@@ -55,7 +55,6 @@ npm run dev
 | `npm run preview`         | Preview production build at http://localhost:4173 |
 | `npm run storybook`       | Launch Storybook at http://localhost:6006         |
 | `npm run build-storybook` | Build static Storybook                            |
-| `npm run test`            | Run unit tests                                    |
 
 ## Tech Stack
 
@@ -70,57 +69,48 @@ npm run dev
 
 ```
 src/
-├── components/          # Reusable UI components
-│   ├── BottomNav/       # Bottom navigation
-│   ├── Header/          # Shared header component
-│   ├── Layout/          # Page layout wrapper
-│   └── ui/              # shadcn/ui components
-├── context/             # React contexts (accessibility)
-├── lib/                 # Utilities (routes, text sizing, etc.)
-├── pages/               # Route-level components
-│   ├── home/            # Situation picker with grid
-│   │   ├── components/  # SituationGrid, QuickRightsCard, etc.
-│   │   └── constants.ts # Situation data
-│   ├── situations-search/ # Searchable situation list
-│   │   ├── components/  # SearchBar, SituationCard, SituationGroup
-│   │   ├── hooks/       # useSituationSearch
-│   │   └── constants.ts # Pre-computed data
-│   ├── situation-detail/ # Individual situation view
-│   │   ├── components/  # Checklist, InlineScriptReveal, ConditionalAccordion, ActionButtons
-│   │   ├── buildInlineFlow.ts # Normalises ChecklistStep[] → InlineFlowStep[]
-│   │   ├── types.ts     # StepItem, ChecklistStep, ConditionalItem, SituationData
-│   │   └── constants.ts # Inline fallback situation data
-│   ├── quick-rights/    # Condensed rights reference
-│   │   ├── components/  # RightsList, WarrantGrid, RememberCard
-│   │   └── constants.ts # Rights data
-│   ├── resources/       # External help links
-│   │   ├── components/  # ResourceCard, ResourceSection
-│   │   └── constants.ts # Resource data
-│   ├── about/           # App info, privacy, sources
-│   │   ├── components/  # InfoSection, FeedbackSection, etc.
-│   │   └── constants.ts # Content data
-│   └── settings/
-├── lib/
-│   ├── content.ts       # Async content loaders (JSON fetch + in-memory cache) - now includes loaders for situations, rights, resources, and about content
-│   ├── hooks/
-│   │   ├── useContent.ts # useSituations(), useRights(), useResources(), useAbout() hooks (initialize from inline fallback then fetch JSON)
-│   │   └── useEnrichedResources.ts # Combines resources JSON with translation metadata into pre-translated sections
+├── components/              # Reusable UI components
+│   ├── Accordion/           # Live accordion used by the app
+│   ├── Layout/              # Page layout wrapper
+│   ├── TopNav/              # App header and segmented navigation
+│   ├── ui/                  # shadcn/ui components
+│   ├── LanguageSwitcher.tsx
+│   ├── RightsCardFAB.tsx
+│   ├── RightsCardModal.tsx
 │   └── ...
-└── types/               # TypeScript definitions
+├── context/                 # Preact contexts
+│   ├── AccessibilityContext.tsx
+│   └── LanguageContext.tsx
+├── lib/                     # Utilities, content loaders, i18n
+│   ├── content.ts           # Async JSON loaders + in-memory cache
+│   ├── i18n/                # UI string dictionaries and useT()
+│   ├── hooks/               # useContent, useNavigate, useRightsCard, etc.
+│   ├── routes.ts
+│   ├── scripts.ts
+│   └── ...
+├── pages/                   # Route-level components
+│   ├── home/                # Situation picker
+│   ├── situations-search/   # Searchable situation list
+│   ├── situation-detail/    # Individual situation view
+│   ├── rights/              # Condensed rights reference
+│   ├── resources/           # External help links
+│   ├── about/               # App info, privacy, sources
+│   ├── qr/                  # QR code page
+│   └── _404.tsx
+├── types/                   # TypeScript definitions
+├── index.tsx                # App entry point
+└── style.css                # Global styles
 
 public/
 ├── content/
-│   ├── en/
-│   │   ├── situations.json  # All situation data (precached by SW)
-│   │   ├── rights.json      # Core rights, warrants, reminders (precached by SW)
-│   │   ├── resources.json   # Resource items (structural content)
-│   │   └── about.json       # About page sources/metadata
-│   └── es/
-│       ├── situations.json  # Spanish situation data (precached by SW)
-│       ├── rights.json      # Spanish rights data (precached by SW)
-│       ├── resources.json   # Spanish resource items
-│       └── about.json       # Spanish about sources
+│   ├── en/                  # situations.json, rights.json, resources.json
+│   ├── es/
+│   ├── zh/
+│   ├── ko/
+│   └── vi/
+├── audio/                   # Script audio
 ├── icons/                   # PWA icons (192, 512, maskable)
+├── qr/                      # QR code image and PDF
 ├── favicon.svg
 └── manifest.webmanifest     # PWA manifest
 ```
@@ -131,7 +121,7 @@ public/
 
 1. Add the situation entry to `public/content/en/situations.json`
 2. Add the inline fallback in `src/pages/situation-detail/constants.ts`
-3. Add Spanish translation in `public/content/es/situations.json` (`script` values stay in English as keys into `SCRIPT_REGISTRY`)
+3. Add translations in `public/content/{es,zh,ko,vi}/situations.json` (`script` values stay in English as keys into `SCRIPT_REGISTRY`)
 4. Follow the `ChecklistStep` type in `src/pages/situation-detail/types.ts`
 5. Test offline functionality after `npm run build && npm run preview`
 
@@ -195,9 +185,9 @@ Content is reviewed periodically but may not reflect the most recent legal devel
 This app is designed with user safety as the top priority:
 
 - No personal information collected
-- No analytics or tracking
+- Page-view analytics via `@vercel/analytics`
 - No logging of which situations you view
-- Only accessibility preferences stored locally
+- Language and accessibility preferences stored locally
 - All content stored locally on your device
 
 ## License

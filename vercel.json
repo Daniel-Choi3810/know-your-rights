@@ -1,7 +1,5 @@
 {
   "rewrites": [
-    { "source": "/qr", "destination": "/qr.html" },
-
     { "source": "/assets/(.*)", "destination": "/assets/$1" },
     { "source": "/icons/(.*)", "destination": "/icons/$1" },
     { "source": "/content/(.*)", "destination": "/content/$1" },
