@@ -9,11 +9,13 @@ export const ANALYTICS_EVENT_NAMES = [
   "script_audio_played",
   "situation_shared",
   "qr_pdf_downloaded",
+  "rights_card_exported",
 ] as const;
 
 export type AnalyticsEventName = (typeof ANALYTICS_EVENT_NAMES)[number];
 
 export type ShareMethod = "native" | "clipboard";
+export type RightsCardExportMethod = "png" | "print";
 
 type LangProperty = {
   readonly lang: SupportedLang;
@@ -30,6 +32,9 @@ export type AnalyticsEventProperties = {
   readonly situation_shared: LangProperty &
     SituationProperty & { readonly method: ShareMethod };
   readonly qr_pdf_downloaded: LangProperty;
+  readonly rights_card_exported: LangProperty & {
+    readonly method: RightsCardExportMethod;
+  };
 };
 
 function toTrackProperties(

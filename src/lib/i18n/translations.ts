@@ -218,6 +218,18 @@ const en = {
   "rightsCard.dialogLabel": "Your rights card",
   "rightsCard.close": "Close",
 
+  // Wallet rights card
+  "walletCard.jump": "Save Rights",
+  "walletCard.title": "Save Rights Card",
+  "walletCard.saveImage": "Save Photo",
+  "walletCard.printCard": "Print Card",
+  "walletCard.saved": "Card saved. You can keep it on your phone.",
+  "walletCard.pressAndHold":
+    "Press and hold the card, then tap Save to Photos.",
+  "walletCard.saveFailed": "Could not save the card. Try again.",
+  "walletCard.previewAlt": "Rights card preview",
+  "walletCard.qrAlt": "QR code that opens Know Your Rights",
+
   // Inline script
   "detail.copyPhrase": "Copy phrase",
 
@@ -432,6 +444,17 @@ const es: Record<keyof typeof en, string> = {
   "rightsCard.dialogLabel": "Su tarjeta de derechos",
   "rightsCard.close": "Cerrar",
 
+  "walletCard.jump": "Guardar derechos",
+  "walletCard.title": "Guardar tarjeta de derechos",
+  "walletCard.saveImage": "Guardar foto",
+  "walletCard.printCard": "Imprimir tarjeta",
+  "walletCard.saved": "Tarjeta guardada. Puede conservarla en su teléfono.",
+  "walletCard.pressAndHold":
+    "Mantenga presionada la tarjeta y luego toque Guardar en Fotos.",
+  "walletCard.saveFailed": "No se pudo guardar la tarjeta. Inténtelo de nuevo.",
+  "walletCard.previewAlt": "Vista previa de la tarjeta de derechos",
+  "walletCard.qrAlt": "Código QR que abre Conoce Tus Derechos",
+
   // Inline script
   "detail.copyPhrase": "Copiar frase",
 
@@ -643,6 +666,16 @@ const zh: Record<keyof typeof en, string> = {
   // Rights card modal
   "rightsCard.dialogLabel": "你的权利卡",
   "rightsCard.close": "关闭",
+
+  "walletCard.jump": "保存权利",
+  "walletCard.title": "保存权利卡",
+  "walletCard.saveImage": "保存照片",
+  "walletCard.printCard": "打印卡片",
+  "walletCard.saved": "卡片已保存。您可以留在手机里。",
+  "walletCard.pressAndHold": "请按住卡片，然后点“存储到照片”。",
+  "walletCard.saveFailed": "无法保存卡片。请再试一次。",
+  "walletCard.previewAlt": "权利卡预览",
+  "walletCard.qrAlt": "打开了解你的权利的二维码",
 
   // Inline script
   "detail.copyPhrase": "复制语句",
@@ -865,6 +898,17 @@ const ko: Record<keyof typeof en, string> = {
   // Rights card modal
   "rightsCard.dialogLabel": "권리 카드",
   "rightsCard.close": "닫기",
+
+  "walletCard.jump": "권리 저장",
+  "walletCard.title": "권리 카드 저장",
+  "walletCard.saveImage": "사진 저장",
+  "walletCard.printCard": "카드 인쇄",
+  "walletCard.saved": "카드가 저장되었습니다. 휴대전화에 보관하세요.",
+  "walletCard.pressAndHold":
+    "카드를 길게 누른 다음 사진에 저장을 누르세요.",
+  "walletCard.saveFailed": "카드를 저장하지 못했습니다. 다시 시도하세요.",
+  "walletCard.previewAlt": "권리 카드 미리보기",
+  "walletCard.qrAlt": "당신의 권리를 아세요로 연결되는 QR 코드",
 
   // Inline script
   "detail.copyPhrase": "문장 복사",
@@ -1092,6 +1136,16 @@ const vi: Record<keyof typeof en, string> = {
   // Rights card modal
   "rightsCard.dialogLabel": "Thẻ quyền lợi của bạn",
   "rightsCard.close": "Đóng",
+
+  "walletCard.jump": "Lưu quyền",
+  "walletCard.title": "Lưu thẻ quyền",
+  "walletCard.saveImage": "Lưu ảnh",
+  "walletCard.printCard": "In thẻ",
+  "walletCard.saved": "Đã lưu thẻ. Bạn có thể giữ trên điện thoại.",
+  "walletCard.pressAndHold": "Nhấn giữ thẻ, rồi nhấn Lưu vào Ảnh.",
+  "walletCard.saveFailed": "Không lưu được thẻ. Hãy thử lại.",
+  "walletCard.previewAlt": "Xem trước thẻ quyền lợi",
+  "walletCard.qrAlt": "Mã QR dẫn đến Biết Quyền Của Bạn",
 
   // Inline script
   "detail.copyPhrase": "Sao chép câu nói",

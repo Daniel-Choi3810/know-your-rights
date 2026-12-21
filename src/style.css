@@ -258,3 +258,57 @@ button {
     scrollbar-width: none;
   }
 }
+
+.rights-card-surface {
+  width: 100%;
+  height: 100%;
+  container-type: inline-size;
+}
+
+.wallet-print-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.5in;
+  }
+
+  body.printing-wallet-card .app-chrome,
+  body.printing-wallet-card .rights-card-fab,
+  body.printing-wallet-card .wallet-card-screen,
+  body.printing-wallet-card main > :not(.wallet-print-sheet) {
+    display: none !important;
+  }
+
+  body.printing-wallet-card .wallet-print-sheet {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35in;
+    background: #fff;
+    color: #000;
+  }
+
+  body.printing-wallet-card .wallet-print-card {
+    width: 3.5in;
+    height: 2.25in;
+    border: 1.5pt dashed #000;
+    overflow: hidden;
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body.printing-wallet-card .wallet-print-card .rights-card-surface {
+    width: 100%;
+    height: 100%;
+  }
+
+  body.printing-wallet-card .wallet-print-qr {
+    width: 1.35in;
+    height: 1.35in;
+    margin-top: 0.15in;
+  }
+}

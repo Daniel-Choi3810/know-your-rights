@@ -36,7 +36,7 @@ export function RightsCardFAB({ onClick, fabRef }: RightsCardFABProps) {
   }, [showTooltip, dismissTooltip]);
 
   return (
-    <div className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-40">
+    <div className="rights-card-fab fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-40">
       {/* Tooltip */}
       {showTooltip && (
         <div
