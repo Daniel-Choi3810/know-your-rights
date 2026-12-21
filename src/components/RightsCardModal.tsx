@@ -2,7 +2,7 @@ import { RightsCardSurface } from "@/components/RightsCardSurface";
 import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import type { RefObject } from "preact";
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 
 function useIsLandscape(): boolean {
   const [isLandscape, setIsLandscape] = useState(() => {
@@ -35,20 +35,64 @@ export function RightsCardModal({
 }: RightsCardModalProps) {
   const isLandscape = useIsLandscape();
   const t = useT();
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [cardWidth, setCardWidth] = useState<number | null>(null);
+  const [sideWidth, setSideWidth] = useState(72);
+
+  useLayoutEffect(() => {
+    if (!isOpen) {
+      setCardWidth(null);
+      return;
+    }
+
+    const frame = frameRef.current;
+    const closeButton = closeBtnRef.current;
+    if (!frame) return;
+
+    const update = () => {
+      setCardWidth(frame.getBoundingClientRect().width);
+      if (closeButton) {
+        setSideWidth(Math.max(72, closeButton.getBoundingClientRect().width));
+      }
+    };
+
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(frame);
+    if (closeButton) observer.observe(closeButton);
+    window.addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, [isOpen, isLandscape, closeBtnRef]);
 
   if (!isOpen) return null;
 
   return (
     <div
       ref={modalRef}
-      className="fixed inset-0 z-60 flex flex-col bg-white px-3 pt-[max(0.5rem,env(safe-area-inset-top,0px))] pb-[max(0.5rem,env(safe-area-inset-bottom,0px))]"
+      className={cn(
+        "fixed inset-0 z-60 box-border flex w-full max-w-full flex-col overflow-hidden bg-white",
+        "pl-[max(1rem,env(safe-area-inset-left,0px))]",
+        "pr-[max(1rem,env(safe-area-inset-right,0px))]",
+        "pt-[max(0.5rem,env(safe-area-inset-top,0px))]",
+        "pb-[max(0.5rem,env(safe-area-inset-bottom,0px))]",
+      )}
       role="dialog"
       aria-modal="true"
       aria-label={t("rightsCard.dialogLabel")}
     >
-      <div className="relative z-10 flex items-center gap-3 py-1">
+      <div
+        className="relative z-10 mx-auto grid max-w-full items-center gap-2 py-1"
+        style={{
+          width: cardWidth ? `${cardWidth}px` : "100%",
+          gridTemplateColumns: `minmax(${sideWidth}px, auto) minmax(0, 1fr) minmax(${sideWidth}px, auto)`,
+        }}
+      >
+        <div aria-hidden="true" />
         <p
-          className="min-w-0 flex-1 text-lg font-bold leading-snug"
+          className="min-w-0 text-center text-lg font-bold leading-snug"
           style={{ color: "#1E293B" }}
         >
           {t("rightsCard.showInstruction")}
@@ -59,7 +103,7 @@ export function RightsCardModal({
           onClick={onClose}
           aria-label={t("rightsCard.close")}
           className={cn(
-            "shrink-0 min-h-11 min-w-11 h-11 px-4",
+            "justify-self-end shrink-0 min-h-11 min-w-11 h-11 px-3",
             "rounded-md border font-bold text-base",
             "flex items-center justify-center",
             "focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E293B] focus-visible:ring-offset-2",
@@ -77,11 +121,12 @@ export function RightsCardModal({
 
       <div
         className={cn(
-          "rights-card-stage relative z-10 flex-1 min-h-0 w-full",
+          "rights-card-stage relative z-10 min-h-0 w-full max-w-full flex-1",
           isLandscape ? "rights-card-stage-landscape" : "rights-card-stage-portrait",
         )}
       >
         <div
+          ref={frameRef}
           className={cn(
             "rights-card-frame",
             isLandscape ? "rights-card-frame-landscape" : "rights-card-frame-portrait",
