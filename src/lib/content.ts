@@ -66,6 +66,18 @@ function isSupportedLang(value: string): value is SupportedLang {
   return SUPPORTED_LANGS.some((lang) => lang === value);
 }
 
+/**
+ * Parse a `lang` query parameter from a location search string.
+ * Returns the language only when it is a supported code after trim/lowercase.
+ */
+export function parseLangParam(search: string): SupportedLang | null {
+  const raw = new URLSearchParams(search).get("lang");
+  if (raw === null) return null;
+
+  const normalized = raw.trim().toLowerCase();
+  return isSupportedLang(normalized) ? normalized : null;
+}
+
 export function getLang(): SupportedLang {
   try {
     const stored = localStorage.getItem(LANG_STORAGE_KEY);
