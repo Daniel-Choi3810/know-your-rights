@@ -9,7 +9,12 @@ import { BookOpen, ChevronRight, Info, Shield } from "lucide-react";
 import { DirectionalIcon } from "@/components/DirectionalIcon";
 
 import { useRights } from "@/lib/hooks/useContent";
-import { RememberCard, RightsList, WarrantGrid } from "./components";
+import {
+  RememberCard,
+  RightsList,
+  WalletRightsCardSection,
+  WarrantGrid,
+} from "./components";
 
 export default function RightsPage() {
   const { go } = useNavigate();
@@ -47,6 +52,27 @@ export default function RightsPage() {
               </h1>
             </div>
             <p className="italic">{t("rights.subtitle")}</p>
+            <button
+              type="button"
+              onClick={() => {
+                const reduceMotion = window.matchMedia(
+                  "(prefers-reduced-motion: reduce)",
+                ).matches;
+                document.getElementById("wallet-card")?.scrollIntoView({
+                  behavior: reduceMotion ? "auto" : "smooth",
+                  block: "start",
+                });
+              }}
+              className={cn(
+                "mt-3 w-full h-12 min-h-12 px-4",
+                "bg-black text-white font-bold text-base",
+                "border-2 border-black rounded-md",
+                "focus-visible:outline-none focus-visible:ring-2",
+                "focus-visible:ring-black focus-visible:ring-offset-2",
+              )}
+            >
+              {t("walletCard.jump")}
+            </button>
           </div>
         </div>
         {loading && <ContentLoading />}
@@ -58,6 +84,8 @@ export default function RightsPage() {
             <RememberCard reminders={data.reminders} />
           </>
         )}
+
+        <WalletRightsCardSection />
 
         {/* More help section */}
         <section className="mt-10 pt-6 border-t border-border/50">

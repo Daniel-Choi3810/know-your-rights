@@ -25,7 +25,7 @@ export function PageLayout({ children }: PageLayoutProps) {
   return (
     <div className="flex min-h-dvh flex-col bg-background text-foreground font-sans">
       {/* Persistent top navigation */}
-      <div className="sticky top-0 z-20 pt-[env(safe-area-inset-top)] bg-background">
+      <div className="app-chrome sticky top-0 z-20 pt-[env(safe-area-inset-top)] bg-background">
         <AppHeader />
         <TopSegmentedNav />
       </div>
@@ -37,7 +37,7 @@ export function PageLayout({ children }: PageLayoutProps) {
 
       {/* Footer with disclaimer - hidden on about page */}
       {!isAboutPage && (
-        <footer className="flex flex-col items-center px-8 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <footer className="app-chrome flex flex-col items-center px-8 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <p className="text-center text-xs text-muted-foreground">
             {t("footer.educational")}{" "}
           </p>
