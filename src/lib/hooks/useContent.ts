@@ -1,6 +1,5 @@
 import { useLanguage } from "@/context/LanguageContext";
 import {
-  ResourcesContent,
   getCachedResources,
   getCachedRights,
   getCachedSituations,
@@ -8,134 +7,123 @@ import {
   loadRights,
   loadSituations,
   type AboutContent,
+  type ResourcesContent,
   type RightsContent,
   type SituationsContent,
+  type SupportedLang,
 } from "@/lib/content";
 import { SOURCES } from "@/pages/about/constants";
-import { RESOURCE_SECTIONS } from "@/pages/resources/constants";
-import {
-  CORE_RIGHTS,
-  REMINDERS,
-  SEARCHES_AND_WARRANTS,
-} from "@/pages/rights/constants";
-import { SITUATION_DATA } from "@/pages/situation-detail/constants";
-import { useEffect, useState } from "preact/hooks";
+import { useCallback, useEffect, useState } from "preact/hooks";
 
-/**
- * Load situations content from JSON with inline fallback.
- * Uses synchronous cache check to avoid wrong-language flash.
- * English inline constants are used only when no cached data exists.
- */
-export function useSituations(): SituationsContent {
+export interface ContentQuery<T> {
+  data: T | null;
+  loading: boolean;
+  error: Error | null;
+  retry: () => void;
+}
+
+interface ContentResult<T> {
+  lang: SupportedLang;
+  data: T | null;
+  loading: boolean;
+  error: Error | null;
+}
+
+function toError(caught: unknown): Error {
+  return caught instanceof Error ? caught : new Error("Failed to load content");
+}
+
+function useContentQuery<T>(
+  getCached: (lang: SupportedLang) => T | undefined,
+  load: (lang: SupportedLang) => Promise<T>,
+): ContentQuery<T> {
   const { lang } = useLanguage();
-  const [data, setData] = useState<SituationsContent>(
-    () => getCachedSituations(lang) ?? SITUATION_DATA,
-  );
+  const cached = getCached(lang);
+  const [result, setResult] = useState<ContentResult<T>>(() => {
+    const initial = getCached(lang);
+    return {
+      lang,
+      data: initial ?? null,
+      loading: !initial,
+      error: null,
+    };
+  });
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
-
-    // Synchronously use cached data if available (avoids stale-language flash)
-    const cached = getCachedSituations(lang);
-    if (cached) {
-      setData(cached);
+    const cachedNow = getCached(lang);
+    if (cachedNow) {
+      setResult({ lang, data: cachedNow, loading: false, error: null });
+      return;
     }
 
-    loadSituations(lang)
-      .then((result) => {
+    setResult({ lang, data: null, loading: true, error: null });
+    load(lang)
+      .then((data) => {
         if (!cancelled) {
-          setData(result);
+          setResult({ lang, data, loading: false, error: null });
         }
       })
-      .catch(() => {
-        // Inline fallback already set as initial state
+      .catch((caught: unknown) => {
+        if (!cancelled) {
+          setResult({
+            lang,
+            data: null,
+            loading: false,
+            error: toError(caught),
+          });
+        }
       });
 
     return () => {
       cancelled = true;
     };
+  }, [lang, retryCount, getCached, load]);
+
+  const retry = useCallback(() => {
+    setResult({ lang, data: null, loading: true, error: null });
+    setRetryCount((count) => count + 1);
   }, [lang]);
 
-  return data;
-}
+  if (cached) {
+    return { data: cached, loading: false, error: null, retry };
+  }
 
-/**
- * Load rights content from JSON with inline fallback.
- * Uses synchronous cache check to avoid wrong-language flash.
- * English inline constants are used only when no cached data exists.
- */
-export function useRights(): RightsContent {
-  const { lang } = useLanguage();
-  const fallback: RightsContent = {
-    coreRights: [...CORE_RIGHTS],
-    searchesAndWarrants: [...SEARCHES_AND_WARRANTS],
-    reminders: [...REMINDERS],
+  if (result.lang !== lang) {
+    return { data: null, loading: true, error: null, retry };
+  }
+
+  return {
+    data: result.data,
+    loading: result.loading,
+    error: result.error,
+    retry,
   };
-  const [data, setData] = useState<RightsContent>(
-    () => getCachedRights(lang) ?? fallback,
-  );
-
-  useEffect(() => {
-    let cancelled = false;
-
-    const cached = getCachedRights(lang);
-    if (cached) {
-      setData(cached);
-    }
-
-    loadRights(lang)
-      .then((result) => {
-        if (!cancelled) {
-          setData(result);
-        }
-      })
-      .catch(() => {
-        // Inline fallback already set as initial state
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [lang]);
-
-  return data;
 }
 
 /**
- * Load resources content from JSON with inline fallback.
- * Uses synchronous cache check to avoid wrong-language flash.
- * English inline constants are used only when no cached data exists.
+ * Load situations content from JSON.
+ * Uses synchronous cache reads so cached languages render with loading: false.
  */
-export function useResources(): ResourcesContent {
-  const { lang } = useLanguage();
-  const [data, setData] = useState<ResourcesContent>(
-    () => getCachedResources(lang) ?? RESOURCE_SECTIONS,
-  );
+export function useSituations(): ContentQuery<SituationsContent> {
+  return useContentQuery(getCachedSituations, loadSituations);
+}
 
-  useEffect(() => {
-    let cancelled = false;
+/**
+ * Load rights content from JSON.
+ * Uses synchronous cache reads so cached languages render with loading: false.
+ */
+export function useRights(): ContentQuery<RightsContent> {
+  return useContentQuery(getCachedRights, loadRights);
+}
 
-    const cached = getCachedResources(lang);
-    if (cached) {
-      setData(cached);
-    }
-
-    loadResources(lang)
-      .then((result) => {
-        if (!cancelled) {
-          setData(result);
-        }
-      })
-      .catch(() => {
-        // Inline fallback already set as initial state
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [lang]);
-
-  return data;
+/**
+ * Load resources content from JSON.
+ * Uses synchronous cache reads so cached languages render with loading: false.
+ */
+export function useResources(): ContentQuery<ResourcesContent> {
+  return useContentQuery(getCachedResources, loadResources);
 }
 
 /**

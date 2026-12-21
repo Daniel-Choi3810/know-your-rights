@@ -1,4 +1,5 @@
 import { PageLayout } from "@/components/Layout/PageLayout";
+import { ContentError, ContentLoading } from "@/components/ContentStatus";
 import { useNavigate } from "@/lib/hooks/useNavigate";
 import { useT } from "@/lib/i18n";
 import { ROUTES } from "@/lib/routes";
@@ -16,7 +17,7 @@ export default function RightsPage() {
   const headingClass = getTextSizeClass("heading");
   const captionClass = getTextSizeClass("caption");
   const bodyClass = getTextSizeClass("body");
-  const { coreRights, searchesAndWarrants, reminders } = useRights();
+  const { data, loading, error, retry } = useRights();
 
   return (
     <PageLayout>
@@ -48,9 +49,15 @@ export default function RightsPage() {
             <p className="italic">{t("rights.subtitle")}</p>
           </div>
         </div>
-        <RightsList rights={coreRights} />
-        <WarrantGrid items={searchesAndWarrants} />
-        <RememberCard reminders={reminders} />
+        {loading && <ContentLoading />}
+        {error && <ContentError onRetry={retry} />}
+        {data && (
+          <>
+            <RightsList rights={data.coreRights} />
+            <WarrantGrid items={data.searchesAndWarrants} />
+            <RememberCard reminders={data.reminders} />
+          </>
+        )}
 
         {/* More help section */}
         <section className="mt-10 pt-6 border-t border-border/50">

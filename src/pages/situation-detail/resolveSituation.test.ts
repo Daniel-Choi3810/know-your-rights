@@ -1,9 +1,20 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
-import { SITUATION_DATA } from "./constants";
+import { situationsContentSchema } from "@/lib/contentSchemas";
 import { resolveSituation } from "./resolveSituation";
 import { SITUATION_ALIASES } from "./situationAliases";
 import type { SituationData } from "./types";
+
+const situationsPath = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../../../public/content/en/situations.json",
+);
+
+const situationsRaw: unknown = JSON.parse(readFileSync(situationsPath, "utf8"));
+const SITUATION_DATA = situationsContentSchema.parse(situationsRaw);
 
 function requireSituation(
   situations: Record<string, SituationData>,

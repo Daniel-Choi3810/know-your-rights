@@ -4,7 +4,7 @@ import { useT } from "@/lib/i18n";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
 import { Lock } from "lucide-react";
-import type { RightItem } from "../constants";
+import type { RightItem } from "@/lib/content";
 import { AmendmentsBadge } from "./AmendmentsBadge";
 
 interface WarrantGridProps {

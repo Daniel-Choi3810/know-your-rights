@@ -1,10 +1,17 @@
 /**
  * Content loading utilities for fetching JSON content.
- * Falls back to inline data if fetch fails (offline without cache, etc.)
+ * Payloads are validated at this boundary; callers handle fetch/validation errors.
  */
 
+import type { ZodType } from "zod";
+
+import {
+  resourcesContentSchema,
+  rightsContentSchema,
+  situationsContentSchema,
+} from "@/lib/contentSchemas";
 import type { SourceItem } from "@/pages/about/constants";
-import { ResourceSectionData } from "@/pages/resources/constants";
+import type { ResourceSectionData } from "@/pages/resources/constants";
 import type { SituationData } from "@/pages/situation-detail/types";
 
 // -- Types --
@@ -86,11 +93,12 @@ export function setLang(lang: SupportedLang): void {
 
 // -- Fetch helpers --
 
-async function fetchJSON<T>(path: string): Promise<T> {
+async function fetchJSON<T>(path: string, schema: ZodType<T>): Promise<T> {
   const response = await fetch(path);
   if (!response.ok)
     throw new Error(`Failed to fetch ${path}: ${response.status}`);
-  return response.json();
+  const raw: unknown = await response.json();
+  return schema.parse(raw);
 }
 
 /**
@@ -103,8 +111,9 @@ export async function loadSituations(lang?: SupportedLang): Promise<SituationsCo
   const cached = cachedSituations[targetLang];
   if (cached) return cached;
 
-  const data = await fetchJSON<SituationsContent>(
+  const data = await fetchJSON(
     `/content/${targetLang}/situations.json`,
+    situationsContentSchema,
   );
   cachedSituations[targetLang] = data;
   return data;
@@ -120,7 +129,7 @@ export async function loadRights(lang?: SupportedLang): Promise<RightsContent> {
   const cached = cachedRights[targetLang];
   if (cached) return cached;
 
-  const data = await fetchJSON<RightsContent>(`/content/${targetLang}/rights.json`);
+  const data = await fetchJSON(`/content/${targetLang}/rights.json`, rightsContentSchema);
   cachedRights[targetLang] = data;
   return data;
 }
@@ -135,8 +144,9 @@ export async function loadResources(lang?: SupportedLang): Promise<ResourcesCont
   const cached = cachedResources[targetLang];
   if (cached) return cached;
 
-  const data = await fetchJSON<ResourcesContent>(
+  const data = await fetchJSON(
     `/content/${targetLang}/resources.json`,
+    resourcesContentSchema,
   );
   cachedResources[targetLang] = data;
   return data;

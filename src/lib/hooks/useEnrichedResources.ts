@@ -3,7 +3,7 @@ import { useT } from "@/lib/i18n";
 import type { ResourceItemData } from "@/pages/resources/constants";
 import { RESOURCE_SECTION_METADATA } from "@/pages/resources/constants";
 import { useMemo } from "preact/hooks";
-import { useResources } from "./useContent";
+import { useResources, type ContentQuery } from "./useContent";
 
 export interface EnrichedResourceSection {
   id: string;
@@ -19,13 +19,17 @@ export interface EnrichedResourceSection {
  * Combines JSON content data with translation keys from constants.
  * Re-computes when language changes (via useT dependency).
  */
-export function useEnrichedResources(): readonly EnrichedResourceSection[] {
+export function useEnrichedResources(): ContentQuery<
+  readonly EnrichedResourceSection[]
+> {
   const { lang } = useLanguage();
   const t = useT();
-  const resourcesData = useResources();
+  const { data, loading, error, retry } = useResources();
 
-  return useMemo(() => {
-    return resourcesData.map((section) => {
+  const enriched = useMemo(() => {
+    if (!data) return null;
+
+    return data.map((section) => {
       const metadata = RESOURCE_SECTION_METADATA[section.id];
 
       if (!metadata) {
@@ -49,5 +53,7 @@ export function useEnrichedResources(): readonly EnrichedResourceSection[] {
         items: section.items,
       };
     });
-  }, [resourcesData, lang, t]);
+  }, [data, lang, t]);
+
+  return { data: enriched, loading, error, retry };
 }

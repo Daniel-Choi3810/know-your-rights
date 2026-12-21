@@ -1,7 +1,7 @@
 import { useAccessibility } from "@/context/AccessibilityContext";
 import { getTextSizeClass } from "@/lib/textSize";
 import { cn } from "@/lib/utils";
-import type { RightItem } from "../constants";
+import type { RightItem } from "@/lib/content";
 import { AmendmentsBadge } from "./AmendmentsBadge";
 
 interface RightsListProps {
