@@ -7,7 +7,7 @@ import {
   saveRightsCardPng,
 } from "@/lib/rightsCardExport";
 import { cn } from "@/lib/utils";
-import { useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 
 export function WalletRightsCardSection() {
   const t = useT();
@@ -15,14 +15,31 @@ export function WalletRightsCardSection() {
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [fallbackImageUrl, setFallbackImageUrl] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const fallbackImageUrlRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (fallbackImageUrlRef.current) {
+        URL.revokeObjectURL(fallbackImageUrlRef.current);
+        fallbackImageUrlRef.current = null;
+      }
+      document.body.classList.remove("printing-wallet-card");
+    };
+  }, []);
+
+  const replaceFallbackImage = (nextUrl: string | null) => {
+    if (fallbackImageUrlRef.current) {
+      URL.revokeObjectURL(fallbackImageUrlRef.current);
+    }
+    fallbackImageUrlRef.current = nextUrl;
+    setFallbackImageUrl(nextUrl);
+  };
 
   const handleSaveImage = async () => {
     if (saving) return;
     setSaving(true);
-    setFallbackImageUrl((current) => {
-      if (current) URL.revokeObjectURL(current);
-      return null;
-    });
+    replaceFallbackImage(null);
+    setStatusMessage(null);
 
     try {
       const result = await saveRightsCardPng({
@@ -34,15 +51,15 @@ export function WalletRightsCardSection() {
         return;
       }
 
-      trackEvent("rights_card_exported", { lang, method: "png" });
-      setStatusMessage(t("walletCard.saved"));
-
-      if (result.status === "fallback") {
-        setFallbackImageUrl(result.imageUrl);
-        setStatusMessage(t("walletCard.pressAndHold"));
+      if (result.status === "saved") {
+        trackEvent("rights_card_exported", { lang, method: "png" });
+        setStatusMessage(t("walletCard.saved"));
+        return;
       }
+
+      replaceFallbackImage(result.imageUrl);
     } catch {
-      setStatusMessage(t("walletCard.pressAndHold"));
+      setStatusMessage(t("walletCard.saveFailed"));
     } finally {
       setSaving(false);
     }
@@ -73,8 +90,8 @@ export function WalletRightsCardSection() {
           {t("walletCard.heading")}
         </h2>
 
-        <div className="border-4 border-black bg-white">
-          <RightsCardSurface />
+        <div className="bg-white" style={{ border: "2px solid #CBD5E1" }}>
+          <RightsCardSurface variant="export" />
         </div>
 
         <div className="mt-4 flex flex-col gap-3">
@@ -85,11 +102,15 @@ export function WalletRightsCardSection() {
             }}
             className={cn(
               "w-full min-h-14 h-14 px-4",
-              "bg-black text-white font-bold text-lg",
-              "border-2 border-black rounded-md",
+              "font-bold text-lg rounded-md border-2",
               "focus-visible:outline-none focus-visible:ring-2",
-              "focus-visible:ring-black focus-visible:ring-offset-2",
+              "focus-visible:ring-[#1E293B] focus-visible:ring-offset-2",
             )}
+            style={{
+              background: "#1E293B",
+              color: "#ffffff",
+              borderColor: "#1E293B",
+            }}
           >
             {t("walletCard.saveImage")}
           </button>
@@ -98,11 +119,15 @@ export function WalletRightsCardSection() {
             onClick={handlePrint}
             className={cn(
               "w-full min-h-14 h-14 px-4",
-              "bg-white text-black font-bold text-lg",
-              "border-2 border-black rounded-md",
+              "font-bold text-lg rounded-md border-2",
               "focus-visible:outline-none focus-visible:ring-2",
-              "focus-visible:ring-black focus-visible:ring-offset-2",
+              "focus-visible:ring-[#1E293B] focus-visible:ring-offset-2",
             )}
+            style={{
+              background: "#F1F5F9",
+              color: "#1E293B",
+              borderColor: "#CBD5E1",
+            }}
           >
             {t("walletCard.printCard")}
           </button>
@@ -127,9 +152,11 @@ export function WalletRightsCardSection() {
             <img
               src={fallbackImageUrl}
               alt={t("walletCard.previewAlt")}
-              className="w-full h-auto border-4 border-black"
+              className="w-full h-auto"
+              style={{ border: "2px solid #CBD5E1" }}
             />
             <p
+              role="status"
               className="mt-2 text-base font-medium"
               lang={lang}
               style={{
@@ -145,10 +172,10 @@ export function WalletRightsCardSection() {
 
       <div className="wallet-print-sheet" aria-hidden="true">
         <div className="wallet-print-card">
-          <RightsCardSurface />
+          <RightsCardSurface variant="export" />
         </div>
         <div className="wallet-print-card">
-          <RightsCardSurface />
+          <RightsCardSurface variant="export" />
         </div>
         <img
           className="wallet-print-qr"

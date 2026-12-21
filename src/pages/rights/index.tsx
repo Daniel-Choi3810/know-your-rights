@@ -65,11 +65,15 @@ export default function RightsPage() {
               }}
               className={cn(
                 "mt-3 w-full h-12 min-h-12 px-4",
-                "bg-black text-white font-bold text-base",
-                "border-2 border-black rounded-md",
+                "font-bold text-base rounded-md border-2",
                 "focus-visible:outline-none focus-visible:ring-2",
-                "focus-visible:ring-black focus-visible:ring-offset-2",
+                "focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2",
               )}
+              style={{
+                background: "#EFF6FF",
+                color: "#1E3A8A",
+                borderColor: "#BFDBFE",
+              }}
             >
               {t("walletCard.jump")}
             </button>

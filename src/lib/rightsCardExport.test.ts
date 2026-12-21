@@ -10,6 +10,7 @@ import {
   RIGHTS_CARD_HEIGHT_IN,
   RIGHTS_CARD_HEIGHT_PX,
   RIGHTS_CARD_LAYOUT,
+  RIGHTS_CARD_COLORS,
   RIGHTS_CARD_WIDTH_IN,
   RIGHTS_CARD_WIDTH_PX,
 } from "./rightsCardExport";
@@ -28,6 +29,11 @@ describe("rights card export helpers", () => {
     expect(RIGHTS_CARD_LAYOUT.heightPx).toBe(675);
     expect(RIGHTS_CARD_LAYOUT.titleTopPx).toBeGreaterThan(RIGHTS_CARD_LAYOUT.stripHeightPx);
     expect(RIGHTS_CARD_LAYOUT.footerDividerYPx).toBeLessThan(RIGHTS_CARD_LAYOUT.heightPx);
+    expect(RIGHTS_CARD_COLORS).toEqual({
+      strip: "#F1F5F9",
+      ink: "#1E293B",
+      divider: "#CBD5E1",
+    });
   });
 
   it.each(SUPPORTED_LANGS)("builds a language-specific PNG filename for %s", (lang) => {

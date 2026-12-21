@@ -226,6 +226,7 @@ const en = {
   "walletCard.saved": "Card saved. You can keep it on your phone.",
   "walletCard.pressAndHold":
     "Press and hold the card, then tap Save to Photos.",
+  "walletCard.saveFailed": "Could not save the card. Try again.",
   "walletCard.previewAlt": "Wallet rights card preview",
   "walletCard.qrAlt": "QR code that opens Know Your Rights",
 
@@ -450,6 +451,7 @@ const es: Record<keyof typeof en, string> = {
   "walletCard.saved": "Tarjeta guardada. Puede conservarla en su teléfono.",
   "walletCard.pressAndHold":
     "Mantenga presionada la tarjeta y luego toque Guardar en Fotos.",
+  "walletCard.saveFailed": "No se pudo guardar la tarjeta. Inténtelo de nuevo.",
   "walletCard.previewAlt": "Vista previa de la tarjeta de derechos",
   "walletCard.qrAlt": "Código QR que abre Conoce Tus Derechos",
 
@@ -671,6 +673,7 @@ const zh: Record<keyof typeof en, string> = {
   "walletCard.printCard": "打印卡片",
   "walletCard.saved": "卡片已保存。您可以留在手机里。",
   "walletCard.pressAndHold": "请按住卡片，然后点“存储到照片”。",
+  "walletCard.saveFailed": "无法保存卡片。请再试一次。",
   "walletCard.previewAlt": "权利卡预览",
   "walletCard.qrAlt": "打开了解你的权利的二维码",
 
@@ -903,6 +906,7 @@ const ko: Record<keyof typeof en, string> = {
   "walletCard.saved": "카드가 저장되었습니다. 휴대전화에 보관하세요.",
   "walletCard.pressAndHold":
     "카드를 길게 누른 다음 사진에 저장을 누르세요.",
+  "walletCard.saveFailed": "카드를 저장하지 못했습니다. 다시 시도하세요.",
   "walletCard.previewAlt": "권리 카드 미리보기",
   "walletCard.qrAlt": "당신의 권리를 아세요로 연결되는 QR 코드",
 
@@ -1139,6 +1143,7 @@ const vi: Record<keyof typeof en, string> = {
   "walletCard.printCard": "In thẻ",
   "walletCard.saved": "Đã lưu thẻ. Bạn có thể giữ trên điện thoại.",
   "walletCard.pressAndHold": "Nhấn giữ thẻ, rồi nhấn Lưu vào Ảnh.",
+  "walletCard.saveFailed": "Không lưu được thẻ. Hãy thử lại.",
   "walletCard.previewAlt": "Xem trước thẻ quyền lợi",
   "walletCard.qrAlt": "Mã QR dẫn đến Biết Quyền Của Bạn",
 

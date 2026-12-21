@@ -262,6 +262,26 @@ button {
 .rights-card-stage {
   container-type: size;
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rights-card-frame {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  container-type: size;
+}
+
+.rights-card-frame-landscape {
+  width: min(100cqw, calc(100cqh * 3.5 / 2.25));
+  height: min(100cqh, calc(100cqw * 2.25 / 3.5));
+}
+
+.rights-card-frame-portrait {
+  width: min(100cqw, calc(100cqh * 2.25 / 3.5));
+  height: min(100cqh, calc(100cqw * 3.5 / 2.25));
 }
 
 .rights-card-fit,

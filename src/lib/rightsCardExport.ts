@@ -29,10 +29,14 @@ export const RIGHTS_CARD_LAYOUT = {
   disclaimerSizePx: 15,
 } as const;
 
+export const RIGHTS_CARD_COLORS = {
+  strip: "#F1F5F9",
+  ink: "#1E293B",
+  divider: "#CBD5E1",
+} as const;
+
 const FONT_STACK =
   '"Noto Sans CJK SC", "Noto Sans CJK KR", "Noto Sans", "WenQuanYi Micro Hei", system-ui, sans-serif';
-
-export type RightsCardExportMethod = "png" | "print";
 
 export type RightsCardSaveResult =
   | { readonly status: "saved" }
@@ -154,6 +158,7 @@ function drawRuns(
   let cursor = x;
   for (const run of runs) {
     ctx.font = run.strong ? boldFont : regularFont;
+    ctx.fillStyle = RIGHTS_CARD_COLORS.ink;
     ctx.fillText(run.text, cursor, y);
     cursor += ctx.measureText(run.text).width;
   }
@@ -181,12 +186,12 @@ export function drawRightsCardOnCanvas(
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, widthPx, heightPx);
 
-  ctx.fillStyle = "#000000";
+  ctx.fillStyle = RIGHTS_CARD_COLORS.strip;
   ctx.fillRect(0, 0, widthPx, stripHeightPx);
 
   const instructionSize = 30;
   ctx.font = instructionFont(instructionSize);
-  ctx.fillStyle = "#ffffff";
+  ctx.fillStyle = RIGHTS_CARD_COLORS.ink;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   const instructionLines = wrapInstruction(
@@ -206,7 +211,7 @@ export function drawRightsCardOnCanvas(
 
   ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
-  ctx.fillStyle = "#000000";
+  ctx.fillStyle = RIGHTS_CARD_COLORS.ink;
   ctx.font = `800 ${titleSizePx}px ${FONT_STACK}`;
   ctx.textAlign = "center";
   ctx.fillText(RIGHTS_CARD_CONTENT.title, widthPx / 2, RIGHTS_CARD_LAYOUT.titleTopPx);
@@ -226,7 +231,7 @@ export function drawRightsCardOnCanvas(
       boldBullet,
     );
     ctx.font = regularBullet;
-    ctx.fillStyle = "#000000";
+    ctx.fillStyle = RIGHTS_CARD_COLORS.ink;
     ctx.fillText("•", paddingXPx, bulletY);
     for (const line of lines) {
       drawRuns(ctx, line, paddingXPx + 28, bulletY, regularBullet, boldBullet);
@@ -235,14 +240,14 @@ export function drawRightsCardOnCanvas(
     bulletY += 6;
   }
 
-  ctx.strokeStyle = "#000000";
+  ctx.strokeStyle = RIGHTS_CARD_COLORS.divider;
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.moveTo(paddingXPx, footerDividerYPx);
   ctx.lineTo(widthPx - paddingXPx, footerDividerYPx);
   ctx.stroke();
 
-  ctx.fillStyle = "#000000";
+  ctx.fillStyle = RIGHTS_CARD_COLORS.ink;
   ctx.textAlign = "center";
   ctx.font = `700 ${siteSizePx}px ${FONT_STACK}`;
   ctx.fillText(RIGHTS_CARD_CONTENT.site, widthPx / 2, footerDividerYPx + 32);
@@ -303,7 +308,9 @@ function canSharePngFile(file: File): boolean {
 function prefersPressAndHoldFallback(): boolean {
   if (typeof navigator === "undefined") return false;
   const ua = navigator.userAgent;
-  return /iPad|iPhone|iPod/.test(ua);
+  const iPadOsDesktopUa =
+    navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+  return /iPad|iPhone|iPod/.test(ua) || iPadOsDesktopUa;
 }
 
 function triggerFileDownload(blob: Blob, filename: string): boolean {
@@ -342,9 +349,12 @@ export async function saveRightsCardPng(options: {
 
   const imageUrl = URL.createObjectURL(blob);
 
+  if (prefersPressAndHoldFallback()) {
+    return { status: "fallback", imageUrl };
+  }
+
   try {
-    const downloaded = triggerFileDownload(blob, filename);
-    if (downloaded && !prefersPressAndHoldFallback()) {
+    if (triggerFileDownload(blob, filename)) {
       URL.revokeObjectURL(imageUrl);
       return { status: "saved" };
     }

@@ -41,58 +41,58 @@ export function RightsCardModal({
   return (
     <div
       ref={modalRef}
-      className="fixed inset-0 z-60 flex flex-col items-center justify-center px-4 pt-[env(safe-area-inset-top,0px)] pb-[env(safe-area-inset-bottom,0px)]"
+      className="fixed inset-0 z-60 flex flex-col bg-white px-3 pt-[max(0.5rem,env(safe-area-inset-top,0px))] pb-[max(0.5rem,env(safe-area-inset-bottom,0px))]"
       role="dialog"
       aria-modal="true"
       aria-label={t("rightsCard.dialogLabel")}
     >
-      <div
-        className="absolute inset-0 bg-black/70"
-        onClick={onClose}
-        aria-hidden="true"
-      />
-
-      <p className="relative z-10 text-2xl font-bold text-white text-center mb-4 px-2">
-        {t("rightsCard.showInstruction")}
-      </p>
-
-      <div
-        className="rights-card-stage relative z-10 bg-white text-black border-4 border-black overflow-hidden"
-        style={
-          isLandscape
-            ? {
-                width: "min(calc(100vw - 2rem), calc((100svh - 9rem) * 3.5 / 2.25))",
-                aspectRatio: "3.5 / 2.25",
-              }
-            : {
-                width: "min(calc(100vw - 2rem), calc((100svh - 12rem) * 2.25 / 3.5))",
-                aspectRatio: "2.25 / 3.5",
-              }
-        }
-      >
-        <div className={cn("rights-card-fit", !isLandscape && "rights-card-fit-rotated")}>
-          <RightsCardSurface />
-        </div>
+      <div className="relative z-10 flex items-center gap-3 py-1">
+        <p
+          className="min-w-0 flex-1 text-lg font-bold leading-snug"
+          style={{ color: "#1E293B" }}
+        >
+          {t("rightsCard.showInstruction")}
+        </p>
+        <button
+          ref={closeBtnRef}
+          type="button"
+          onClick={onClose}
+          aria-label={t("rightsCard.close")}
+          className={cn(
+            "shrink-0 min-h-11 min-w-11 h-11 px-4",
+            "rounded-md border font-bold text-base",
+            "flex items-center justify-center",
+            "focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E293B] focus-visible:ring-offset-2",
+            "motion-reduce:transition-none",
+          )}
+          style={{
+            background: "#F1F5F9",
+            color: "#1E293B",
+            borderColor: "#CBD5E1",
+          }}
+        >
+          {t("rightsCard.close")}
+        </button>
       </div>
 
-      <button
-        ref={closeBtnRef}
-        type="button"
-        onClick={onClose}
-        aria-label={t("rightsCard.close")}
+      <div
         className={cn(
-          "relative z-10 mt-4",
-          "min-h-11 min-w-11 h-12 px-8",
-          "rounded-md border-2 border-black",
-          "bg-white text-black font-bold text-lg",
-          "flex items-center justify-center",
-          "hover:bg-gray-100",
-          "focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black",
-          "motion-reduce:transition-none",
+          "rights-card-stage relative z-10 flex-1 min-h-0 w-full",
+          isLandscape ? "rights-card-stage-landscape" : "rights-card-stage-portrait",
         )}
       >
-        {t("rightsCard.close")}
-      </button>
+        <div
+          className={cn(
+            "rights-card-frame",
+            isLandscape ? "rights-card-frame-landscape" : "rights-card-frame-portrait",
+          )}
+          style={{ border: "2px solid #CBD5E1", background: "#ffffff" }}
+        >
+          <div className={cn("rights-card-fit", !isLandscape && "rights-card-fit-rotated")}>
+            <RightsCardSurface variant="modal" />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
